@@ -535,6 +535,8 @@ to UGREEN with the pstore record. The mitigation stays the same.
 
 The measurements, the rules in their wording and the checker plugin: [docs/agent.md](docs/agent.md).
 
+**The agent's memory (29 Nov 2026):** my agent uses Hindsight as its memory. A query took about 40 seconds, almost all of it in the reranker. It now takes 2.6 seconds: the reranker runs as a separate llama.cpp service on the iDX's built-in Intel graphics, and the card in the dock stays free. Without the graphics, three settings alone take 40 seconds down to 12.7. No memory is freed by this. Measurement, traps and Compose excerpt: [docs/gedaechtnis.md](docs/gedaechtnis.md).
+
 **The agent can use any of the models, including an uncensored one.** Which model it takes is a setting. `liber` is the same 125B model with its refusals removed by a steering vector (abliteration). It answers whatever it is asked, including what the original model declines: all 15 of my test tasks that models often refuse, instead of 11. There is no filter left; the responsibility lies with whoever runs it. Tasks, German and speed stay the same, and it does not measurably make up more than the original (25 against 20 of 150 things that do not exist treated as real; 5 against 6 with a short rule). How it works, the config, all numbers and what you take on: [docs/steuervektor.md](docs/steuervektor.md).
 
 ## Pictures on the same card: ComfyUI through llama-swap
@@ -576,6 +578,7 @@ Models, seconds per picture, what I learned on gfx1100 and the image backend for
   konfig/strata-xtx-0.2.17/     the same for the build on 0.2.17 (20 to 22 Nov 2026)
   konfig/strata-xtx-0.2.16/     the same for the build on 0.2.16 (19 to 20 Nov 2026)
   konfig/hermes-pruefer/        plugin for Hermes Agent: checks every answer with fixed rules, no language model
+  konfig/hindsight-rerank/      reranker of the agent's memory on the Intel graphics: Compose excerpt and check script for updates
   konfig/stack/                 chat and web search: Compose file for Open WebUI and SearXNG, tested on the NAS (EN/DE)
   konfig/opencode/              OpenCode 2 with the local models, as a service in the home network or in the terminal: example config and what I learned (EN/DE)
 ```

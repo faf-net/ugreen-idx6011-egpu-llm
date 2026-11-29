@@ -538,6 +538,8 @@ Die Gegenmaßnahme bleibt dieselbe.
 
 Die Messungen, die Regeln im Wortlaut und das Prüfer-Plugin: [docs/agent.de.md](docs/agent.de.md).
 
+**Das Gedächtnis des Agenten (29.11.2026):** Mein Agent nutzt Hindsight als Gedächtnis. Eine Abfrage brauchte rund 40 Sekunden, fast alles davon im Sortiermodell (Reranker). Jetzt sind es 2,6 Sekunden: Das Sortiermodell läuft als eigener llama.cpp-Dienst auf der eingebauten Intel-Grafik der iDX, die Karte im Dock bleibt frei. Ohne Grafik bringen schon drei Einstellungen 40 auf 12,7 Sekunden. Arbeitsspeicher wird dabei keiner frei. Messung, Fallen und Compose-Ausschnitt: [docs/gedaechtnis.de.md](docs/gedaechtnis.de.md).
+
 **Der Agent kann jedes der Modelle nutzen, auch ein unzensiertes.** Welches Modell er nimmt, ist eine Einstellung. `liber` ist dasselbe 125B-Modell, dem ein Steuervektor die Ablehnungen entfernt (Abliteration). Es beantwortet, was man es fragt, auch das, was das Originalmodell verweigert: alle 15 meiner Testaufgaben, die Modelle oft ablehnen, statt 11. Einen Filter gibt es nicht mehr; die Verantwortung liegt bei dem, der es betreibt. Aufgaben, Deutsch und Tempo bleiben gleich, und es erfindet nicht messbar mehr als das Original (25 gegen 20 von 150 Dingen, die es nicht gibt, als echt behandelt; mit einer kurzen Regel 5 gegen 6). Wie es funktioniert, die Konfiguration, alle Zahlen und was man damit auf sich nimmt: [docs/steuervektor.de.md](docs/steuervektor.de.md).
 
 ## Bilder auf derselben Karte: ComfyUI über llama-swap
@@ -579,6 +581,7 @@ Modelle, Sekunden je Bild, was ich auf gfx1100 gelernt habe, und der Bild-Anbiet
   konfig/strata-xtx-0.2.17/     dasselbe für den Bau auf 0.2.17 (20. bis 22.11.2026)
   konfig/strata-xtx-0.2.16/     dasselbe für den Bau auf 0.2.16 (19. bis 20.11.2026)
   konfig/hermes-pruefer/        Plugin für Hermes Agent: prüft jede Antwort mit festen Regeln, ohne Sprachmodell
+  konfig/hindsight-rerank/      Sortiermodell des Agenten-Gedächtnisses auf der Intel-Grafik: Compose-Ausschnitt und Prüfskript für Updates
   konfig/stack/                 Chat und Websuche: Compose-Datei für Open WebUI und SearXNG, auf dem NAS getestet (EN/DE)
   konfig/opencode/              OpenCode 2 mit den lokalen Modellen, als Dienst im Heimnetz oder im Terminal: Beispielkonfiguration und was ich gelernt habe (EN/DE)
 ```

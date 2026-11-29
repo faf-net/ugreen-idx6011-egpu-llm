@@ -1,0 +1,43 @@
+# Ausschnitt für den Compose-Stack von Hindsight: das Sortiermodell (Reranker) als eigener
+# llama.cpp-Dienst auf der eingebauten Intel-Grafik. Gemessen am 29.11.2026, siehe docs/gedaechtnis.de.md.
+#
+# Das Gerät ist über den PCI-Pfad der Intel-Grafik gebunden, nicht über renderD128/129.
+# So landet der Dienst nie auf der zweiten Karte, auch wenn sich die Nummern beim Start drehen.
+# Den Pfad zeigt `ls -l /dev/dri/by-path/`. Die lange Schreibweise ist nötig: Die kurze
+# scheitert an den Doppelpunkten im Pfad. Die Gruppe ist die Nummer von `render` auf dem Wirt.
+services:
+  rerank:
+    image: ghcr.io/ggml-org/llama.cpp:server-vulkan   # im Betrieb per Digest festgelegt
+    container_name: hindsight-rerank                  # so erwartet ihn pruefe-rerank.sh
+    restart: unless-stopped
+    # -t 4: gerechnet wird auf der Grafik, die Threads bedienen nur die Anfragen
+    command: >-
+      -m /m/bge-reranker-v2-m3-Q8_0.gguf --host 0.0.0.0 --port 8080 -t 4 -ngl 99
+      --reranking -np 8 -c 16384 -b 2048 -ub 2048 -a bge-reranker-v2-m3
+    devices:
+      - source: /dev/dri/by-path/pci-0000:00:02.0-render
+        target: /dev/dri/renderD128
+        permissions: rwm
+    group_add: ["105"]
+    volumes:
+      - ./gguf:/m:ro
+    mem_limit: 2g
+    memswap_limit: 2g
+    security_opt: ["no-new-privileges:true"]
+
+  hindsight:
+    environment:
+      # llama.cpp spricht die Cohere-kompatible Form (/v1/rerank). Der Schlüssel ist ein Platzhalter.
+      # Nicht den Anbieter "tei" nehmen: Er fragt beim Start /info ab, das llama.cpp nicht hat.
+      - HINDSIGHT_API_RERANKER_PROVIDER=cohere
+      - HINDSIGHT_API_RERANKER_COHERE_API_KEY=lokal
+      - HINDSIGHT_API_RERANKER_COHERE_MODEL=bge-reranker-v2-m3
+      - HINDSIGHT_API_RERANKER_COHERE_BASE_URL=http://rerank:8080/v1/rerank
+      # Ohne Grafik (Sortiermodell bleibt in Hindsight) helfen diese drei Schalter:
+      # - HINDSIGHT_API_RERANKER_PROVIDER=local
+      # - HINDSIGHT_API_RERANKER_LOCAL_BUCKET_BATCHING=true
+      # - HINDSIGHT_API_RERANKER_LOCAL_BATCH_SIZE=4
+      # - OMP_NUM_THREADS=6        # nur bei gemischten Kernen: Zahl der schnellen Kerne
+    depends_on:
+      rerank:
+        condition: service_started
