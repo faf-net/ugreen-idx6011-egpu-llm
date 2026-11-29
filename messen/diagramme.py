@@ -444,10 +444,15 @@ def versionen(d, sp):
         for k, (schl, farbe, hohl, name) in enumerate(reihen):
             ys = [w[schl] for w in werte]
             s.zug([(X(i), p.Y(v)) for i, v in enumerate(ys)], farbe)
+            vorher = None   # Zahlen ausweichen lassen: liegt die Zahl davor fast auf derselben Höhe, eine Zeile weiter weg (ab 18 Versionen zu eng, 29.11.2026)
             for i, v in enumerate(ys):
                 s.punkt(X(i), p.Y(v), farbe, hohl, r=3.5)
                 if jeder:
-                    s.text(X(i), p.Y(v) + (-9 if k == 0 else 17), z(v, sp), 8.5, farbe, "mono", "middle")
+                    y = p.Y(v) + (-9 if k == 0 else 17)
+                    if vorher is not None and abs(y - vorher) < 10:
+                        y = (min(y, vorher) - 10) if k == 0 else (max(y, vorher) + 10)
+                    s.text(X(i), y, z(v, sp), 8.5, farbe, "mono", "middle")
+                    vorher = y
             if jeder:
                 marken.append((p.Y(ys[-1]), farbe, name, None))
             else:                                  # der Eigenbau auf derselben Basis: Raute über dem letzten Release
