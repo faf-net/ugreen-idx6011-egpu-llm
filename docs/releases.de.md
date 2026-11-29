@@ -6,6 +6,23 @@ In Konfigurationen, Skripten und Dateinamen tragen die drei Fassungen des Modell
 
 Die neueste zuerst. Jede Version ist gegen ihre Vorgängerin gemessen, mit identischer Laufkonfiguration, nur Engine und Control getauscht. Übersichtstabelle und Diagramm: [README](../README.de.md#strata-versionen-auf-dieser-karte).
 
+## Nachtrag 29.11.2026: Strata 0.2.23 bringt für Linux kein neues Engine-Paket, der Eigenbau läuft darauf als `0.2.23-xtx3`
+
+Control 0.1.70; für Linux und die RX 7900 liefert das Release kein neues Engine-Paket, die Qwen-Engine bleibt 0.1.69 aus 0.2.22. Das Release habe ich deshalb als Engine 0.1.69 mit Control 0.1.70 gemessen. Control ändert für diese Karte wenig: Absturzmeldungen der Engine (#7245), die Slot-Verteilung bei `--parallel` (#7226, hier nicht genutzt) und eigene Modelldateien; der Rest betrifft Inkling, Windows und CUDA. Mein Eigenbau entsteht aus dem Quelltext von 0.2.23 und meldet deshalb Engine 0.1.70. Darin steckt eine Änderung, die auch diese Karte trifft: [#7075](https://github.com/Niko1221/Strata/issues/7075) schaltet die 4-Zeilen-Kernel für die Experten im RAM ein, sobald zwei oder mehr Token im selben Aufruf denselben Experten nutzen (bis 0.2.22 aus).
+
+| Median | Release 0.2.23 | Vergleich |
+|---|---:|---:|
+| `strata_bench.py --long`, 3 Läufe im Wechsel: Prompt 4K / 16K / 32K, Token/s | 846 / 2.008 / 2.428 | **1.693 / 2.544 / 3.243** (`0.2.23-xtx3`); Release 0.2.22: 842 / 1.999 / 2.289 |
+| dieselben Läufe: Schreiben Chat / Agent, Token/s | 71,3 / 80,9 | 81,8 / 83,6 (`0.2.23-xtx3`) |
+| eine Runde mit voller Leistung: Prompt 4K / 16K / 32K | 848 / 2.002 / 2.431 | 1.668 / 2.529 / 3.220 |
+| Prompt mit 128.000 / 250.000 Token, versteckte Zahl in der Mitte | nicht gemessen (dieselbe Engine wie 0.2.22: 54 / 104 s) | 33 / 76 s (`faber` und `liber`) |
+| Aufgabensatz, bestanden von 102 | nicht bewertet | `faber` 95, `liber` 96 (`0.2.23-xtx3`) |
+
+- **#7075 auf dieser CPU:** Mit der unzensierten Fassung, je Variante 16 Anfragen in vier leisen Runden (dazu eine Runde max, nicht im Median): neuer Bau 68,4 Token/s, derselbe Bau noch einmal 69,5 (A/A-Kontrolle), neuer Bau mit `STRATA_DOT_X4=0` 69,4, `0.2.22-xtx3` 69,7; Einlesen eines Prompts von rund 12K überall rund 1.900 Token/s. Alle vier liegen innerhalb von 2 %, die A/A-Kontrolle allein bei 1,7 %, die einzelnen Anfragen überlappen (64,6–70,9 gegen 66,8–73,7 Token/s): keine messbare Wirkung; ich setze den Schalter nicht (`checks/dotx4.json`).
+- **Gegen den laufenden Bau `0.2.22-xtx3`:** Einlesen gleich (`liber` 4K / 16K / 58K / 128K: 776 / 2.451 / 3.505 / 3.628 gegen 776 / 2.422 / 3.468 / 3.605 Token/s), Bildeingang, Tool-Call, Steuervektor und alle versteckten Zahlen wie bisher. Ein langsamer Einzelwert (51,1 Token/s) kam in 32 weiteren Anfragen nicht wieder vor.
+- **Prüfungen:** Aufgabensatz `faber` 95, `liber` 96 (vorher 97 und 95, im Rahmen von ±2); 250.000 Token in 70,9 bis 72,1 s; Selbstrettung mit `liber`; 90 Minuten Dauerlast mit 1.323 Anfragen ohne Fehler, 189 von 189 versteckten Zahlen, verfügbarer RAM nie unter 6,7 GiB. Umgestellt am 29.11.2026, 08:51 Uhr; die Abnahme danach bestanden (`liber` 58K 3.440 und 3.378, 128K 3.537 Token/s).
+- Daten: [`messen/daten/2026-11-29-strata-xtx-0.2.23/`](../messen/daten/2026-11-29-strata-xtx-0.2.23/) (README darin).
+
 ## Nachtrag 26.11.2026: Strata 0.2.22 ändert das Sampling von Anfragen ohne Angabe (#7070), der Eigenbau läuft darauf unverändert als `0.2.22-xtx3`
 
 Engine und Control 0.1.69. Für eine Karte ändert das Release nichts an der Qwen-Engine; der Quelltextunterschied betrifft nur eine Speicherregel für zwei Karten (#7089), Symboldateien und die Versionsnummer. Geändert hat sich Control ([#7070](https://github.com/Niko1221/Strata/issues/7070)): Seit 0.2.20 lief jede Anfrage ohne Sampling-Angabe auf einem mit `--mtp` gestarteten Modell greedy; ab 0.2.22 nimmt Flash-Next wieder das Sampling der Modellkarte (mit Denken: Temperatur 1,0, top_p 0,95, top_k 20; ohne Denken zusätzlich presence penalty 1,5).

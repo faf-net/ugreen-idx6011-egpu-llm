@@ -1,0 +1,1222 @@
+[
+ {
+  "modell": "d-A",
+  "laden_s": 18.2,
+  "ok": false,
+  "anfragen": [
+   {
+    "tps": 70.0,
+    "draft_n": 350,
+    "draft_ok": 216,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2860,
+    "watt": 188.0,
+    "auslastung": 99
+   },
+   {
+    "tps": 66.7,
+    "draft_n": 379,
+    "draft_ok": 230,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2856,
+    "watt": 186.0,
+    "auslastung": 99
+   },
+   {
+    "tps": 69.1,
+    "draft_n": 368,
+    "draft_ok": 211,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2858.5,
+    "watt": 185.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 68.4,
+    "draft_n": 360,
+    "draft_ok": 211,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2859.0,
+    "watt": 188.0,
+    "auslastung": 99.0
+   }
+  ],
+  "si2": [],
+  "einlesen": [
+   {
+    "pps": 1904.6,
+    "token": 11762
+   },
+   {
+    "pps": 1895.9,
+    "token": 11762
+   }
+  ],
+  "ram_min_gib": 8.76,
+  "modus": "leise",
+  "runde": 1
+ },
+ {
+  "modell": "d-A2",
+  "laden_s": 19.2,
+  "ok": false,
+  "anfragen": [
+   {
+    "tps": 68.2,
+    "draft_n": 372,
+    "draft_ok": 216,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2857.5,
+    "watt": 186.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 71.1,
+    "draft_n": 367,
+    "draft_ok": 224,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2858.0,
+    "watt": 187.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 69.8,
+    "draft_n": 362,
+    "draft_ok": 214,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2858.0,
+    "watt": 188.5,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 71.6,
+    "draft_n": 413,
+    "draft_ok": 223,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2856,
+    "watt": 193.0,
+    "auslastung": 99
+   }
+  ],
+  "si2": [],
+  "einlesen": [
+   {
+    "pps": 1918.2,
+    "token": 11762
+   },
+   {
+    "pps": 1885.3,
+    "token": 11762
+   }
+  ],
+  "ram_min_gib": 8.54,
+  "modus": "leise",
+  "runde": 1
+ },
+ {
+  "modell": "d-B",
+  "laden_s": 19.2,
+  "ok": false,
+  "anfragen": [
+   {
+    "tps": 68.6,
+    "draft_n": 365,
+    "draft_ok": 209,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2859,
+    "watt": 190.0,
+    "auslastung": 99
+   },
+   {
+    "tps": 79.7,
+    "draft_n": 384,
+    "draft_ok": 267,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2857.5,
+    "watt": 194.5,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 78.9,
+    "draft_n": 373,
+    "draft_ok": 261,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2860.0,
+    "watt": 186.5,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 70.7,
+    "draft_n": 365,
+    "draft_ok": 221,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2858.5,
+    "watt": 187.5,
+    "auslastung": 99.0
+   }
+  ],
+  "si2": [],
+  "einlesen": [
+   {
+    "pps": 1896.6,
+    "token": 11762
+   },
+   {
+    "pps": 1869.4,
+    "token": 11762
+   }
+  ],
+  "ram_min_gib": 8.87,
+  "modus": "leise",
+  "runde": 1
+ },
+ {
+  "modell": "d-P",
+  "laden_s": 19.3,
+  "ok": false,
+  "anfragen": [
+   {
+    "tps": 73.7,
+    "draft_n": 360,
+    "draft_ok": 226,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2858,
+    "watt": 192.0,
+    "auslastung": 99
+   },
+   {
+    "tps": 71.1,
+    "draft_n": 344,
+    "draft_ok": 207,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2856.5,
+    "watt": 192.5,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 69.4,
+    "draft_n": 366,
+    "draft_ok": 211,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2856.5,
+    "watt": 191.5,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 70.3,
+    "draft_n": 373,
+    "draft_ok": 219,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2856.5,
+    "watt": 191.0,
+    "auslastung": 99.0
+   }
+  ],
+  "si2": [],
+  "einlesen": [
+   {
+    "pps": 1890.4,
+    "token": 11762
+   },
+   {
+    "pps": 1910.1,
+    "token": 11762
+   }
+  ],
+  "ram_min_gib": 8.83,
+  "modus": "leise",
+  "runde": 1
+ },
+ {
+  "modell": "d-A",
+  "laden_s": 18.2,
+  "ok": false,
+  "anfragen": [
+   {
+    "tps": 69.2,
+    "draft_n": 377,
+    "draft_ok": 211,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2856.0,
+    "watt": 191.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 70.2,
+    "draft_n": 353,
+    "draft_ok": 218,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2859.0,
+    "watt": 189.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 68.3,
+    "draft_n": 396,
+    "draft_ok": 208,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2858.0,
+    "watt": 192.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 66.2,
+    "draft_n": 371,
+    "draft_ok": 196,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2856,
+    "watt": 188.0,
+    "auslastung": 99
+   }
+  ],
+  "si2": [],
+  "einlesen": [
+   {
+    "pps": 1887.7,
+    "token": 11762
+   },
+   {
+    "pps": 1883.8,
+    "token": 11762
+   }
+  ],
+  "ram_min_gib": 8.58,
+  "modus": "leise",
+  "runde": 2
+ },
+ {
+  "modell": "d-P",
+  "laden_s": 30.5,
+  "ok": false,
+  "anfragen": [
+   {
+    "tps": 68.1,
+    "draft_n": 378,
+    "draft_ok": 207,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2857.5,
+    "watt": 188.5,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 70.1,
+    "draft_n": 396,
+    "draft_ok": 219,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2858.0,
+    "watt": 190.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 66.8,
+    "draft_n": 364,
+    "draft_ok": 196,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2860,
+    "watt": 188.0,
+    "auslastung": 99
+   },
+   {
+    "tps": 69.4,
+    "draft_n": 393,
+    "draft_ok": 211,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2857.0,
+    "watt": 192.5,
+    "auslastung": 99.0
+   }
+  ],
+  "si2": [],
+  "einlesen": [
+   {
+    "pps": 1899.0,
+    "token": 11762
+   },
+   {
+    "pps": 1888.4,
+    "token": 11762
+   }
+  ],
+  "ram_min_gib": 9.04,
+  "modus": "leise",
+  "runde": 2
+ },
+ {
+  "modell": "d-B",
+  "laden_s": 18.3,
+  "ok": false,
+  "anfragen": [
+   {
+    "tps": 69.0,
+    "draft_n": 360,
+    "draft_ok": 215,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2858.5,
+    "watt": 184.5,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 69.5,
+    "draft_n": 346,
+    "draft_ok": 209,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2857.0,
+    "watt": 187.5,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 67.9,
+    "draft_n": 382,
+    "draft_ok": 211,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2860.5,
+    "watt": 188.5,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 68.6,
+    "draft_n": 335,
+    "draft_ok": 205,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2859.0,
+    "watt": 189.0,
+    "auslastung": 99.0
+   }
+  ],
+  "si2": [],
+  "einlesen": [
+   {
+    "pps": 1900.5,
+    "token": 11762
+   },
+   {
+    "pps": 1894.1,
+    "token": 11762
+   }
+  ],
+  "ram_min_gib": 8.9,
+  "modus": "leise",
+  "runde": 2
+ },
+ {
+  "modell": "d-A2",
+  "laden_s": 18.2,
+  "ok": false,
+  "anfragen": [
+   {
+    "tps": 66.9,
+    "draft_n": 382,
+    "draft_ok": 204,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2858,
+    "watt": 188.0,
+    "auslastung": 99
+   },
+   {
+    "tps": 67.9,
+    "draft_n": 389,
+    "draft_ok": 206,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2857.5,
+    "watt": 191.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 69.4,
+    "draft_n": 343,
+    "draft_ok": 213,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2859.5,
+    "watt": 187.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 72.7,
+    "draft_n": 391,
+    "draft_ok": 225,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2857.5,
+    "watt": 193.0,
+    "auslastung": 99.0
+   }
+  ],
+  "si2": [],
+  "einlesen": [
+   {
+    "pps": 1921.4,
+    "token": 11762
+   },
+   {
+    "pps": 1896.5,
+    "token": 11762
+   }
+  ],
+  "ram_min_gib": 8.68,
+  "modus": "leise",
+  "runde": 2
+ },
+ {
+  "modell": "d-B",
+  "laden_s": 19.2,
+  "ok": false,
+  "anfragen": [
+   {
+    "tps": 69.6,
+    "draft_n": 383,
+    "draft_ok": 213,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2858.0,
+    "watt": 190.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 67.7,
+    "draft_n": 375,
+    "draft_ok": 205,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2857.5,
+    "watt": 190.5,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 67.3,
+    "draft_n": 352,
+    "draft_ok": 198,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2860,
+    "watt": 188.0,
+    "auslastung": 99
+   },
+   {
+    "tps": 79.9,
+    "draft_n": 383,
+    "draft_ok": 276,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2857.0,
+    "watt": 184.0,
+    "auslastung": 99.0
+   }
+  ],
+  "si2": [],
+  "einlesen": [
+   {
+    "pps": 1881.8,
+    "token": 11762
+   },
+   {
+    "pps": 1898.5,
+    "token": 11762
+   }
+  ],
+  "ram_min_gib": 8.83,
+  "modus": "leise",
+  "runde": 3
+ },
+ {
+  "modell": "d-P",
+  "laden_s": 18.2,
+  "ok": false,
+  "anfragen": [
+   {
+    "tps": 70.7,
+    "draft_n": 370,
+    "draft_ok": 217,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2854,
+    "watt": 190.0,
+    "auslastung": 99
+   },
+   {
+    "tps": 69.9,
+    "draft_n": 343,
+    "draft_ok": 218,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2860.5,
+    "watt": 190.5,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 67.5,
+    "draft_n": 375,
+    "draft_ok": 200,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2858,
+    "watt": 191.0,
+    "auslastung": 99
+   },
+   {
+    "tps": 67.5,
+    "draft_n": 385,
+    "draft_ok": 211,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2856.5,
+    "watt": 192.0,
+    "auslastung": 99.0
+   }
+  ],
+  "si2": [],
+  "einlesen": [
+   {
+    "pps": 1898.1,
+    "token": 11762
+   },
+   {
+    "pps": 1886.9,
+    "token": 11762
+   }
+  ],
+  "ram_min_gib": 8.95,
+  "modus": "leise",
+  "runde": 3
+ },
+ {
+  "modell": "d-A",
+  "laden_s": 18.3,
+  "ok": false,
+  "anfragen": [
+   {
+    "tps": 70.7,
+    "draft_n": 366,
+    "draft_ok": 222,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2858,
+    "watt": 190.0,
+    "auslastung": 99
+   },
+   {
+    "tps": 70.9,
+    "draft_n": 386,
+    "draft_ok": 221,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2856.0,
+    "watt": 189.5,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 65.4,
+    "draft_n": 368,
+    "draft_ok": 203,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2857,
+    "watt": 186.0,
+    "auslastung": 99
+   },
+   {
+    "tps": 68.6,
+    "draft_n": 367,
+    "draft_ok": 209,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2859,
+    "watt": 189.0,
+    "auslastung": 99
+   }
+  ],
+  "si2": [],
+  "einlesen": [
+   {
+    "pps": 1930.8,
+    "token": 11762
+   },
+   {
+    "pps": 1909.6,
+    "token": 11762
+   }
+  ],
+  "ram_min_gib": 9.04,
+  "modus": "leise",
+  "runde": 3
+ },
+ {
+  "modell": "d-A2",
+  "laden_s": 18.2,
+  "ok": false,
+  "anfragen": [
+   {
+    "tps": 69.5,
+    "draft_n": 382,
+    "draft_ok": 222,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2856.0,
+    "watt": 187.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 69.5,
+    "draft_n": 368,
+    "draft_ok": 221,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2858.0,
+    "watt": 187.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 67.7,
+    "draft_n": 369,
+    "draft_ok": 214,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2857.5,
+    "watt": 186.5,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 70.2,
+    "draft_n": 372,
+    "draft_ok": 227,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2857.0,
+    "watt": 187.5,
+    "auslastung": 99.0
+   }
+  ],
+  "si2": [],
+  "einlesen": [
+   {
+    "pps": 1928.4,
+    "token": 11762
+   },
+   {
+    "pps": 1898.4,
+    "token": 11762
+   }
+  ],
+  "ram_min_gib": 8.94,
+  "modus": "leise",
+  "runde": 3
+ },
+ {
+  "modell": "d-B",
+  "laden_s": 18.1,
+  "ok": false,
+  "anfragen": [
+   {
+    "tps": 71.4,
+    "draft_n": 354,
+    "draft_ok": 235,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2858,
+    "watt": 182.0,
+    "auslastung": 99
+   },
+   {
+    "tps": 65.9,
+    "draft_n": 377,
+    "draft_ok": 204,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2860,
+    "watt": 185.0,
+    "auslastung": 99
+   },
+   {
+    "tps": 69.3,
+    "draft_n": 368,
+    "draft_ok": 204,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2859.0,
+    "watt": 194.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 73.4,
+    "draft_n": 365,
+    "draft_ok": 233,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2857,
+    "watt": 190.0,
+    "auslastung": 99
+   }
+  ],
+  "si2": [],
+  "einlesen": [
+   {
+    "pps": 1907.4,
+    "token": 11762
+   },
+   {
+    "pps": 1889.0,
+    "token": 11762
+   }
+  ],
+  "ram_min_gib": 8.84,
+  "modus": "leise",
+  "runde": 4
+ },
+ {
+  "modell": "d-A2",
+  "laden_s": 18.2,
+  "ok": false,
+  "anfragen": [
+   {
+    "tps": 70.9,
+    "draft_n": 368,
+    "draft_ok": 225,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2854.5,
+    "watt": 188.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 69.5,
+    "draft_n": 380,
+    "draft_ok": 219,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2858.5,
+    "watt": 188.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 69.1,
+    "draft_n": 377,
+    "draft_ok": 217,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2857.5,
+    "watt": 188.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 69.0,
+    "draft_n": 396,
+    "draft_ok": 215,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2857.0,
+    "watt": 191.0,
+    "auslastung": 99.0
+   }
+  ],
+  "si2": [],
+  "einlesen": [
+   {
+    "pps": 1903.0,
+    "token": 11762
+   },
+   {
+    "pps": 1887.4,
+    "token": 11762
+   }
+  ],
+  "ram_min_gib": 8.78,
+  "modus": "leise",
+  "runde": 4
+ },
+ {
+  "modell": "d-A",
+  "laden_s": 18.3,
+  "ok": false,
+  "anfragen": [
+   {
+    "tps": 65.4,
+    "draft_n": 376,
+    "draft_ok": 201,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2856.0,
+    "watt": 185.5,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 64.6,
+    "draft_n": 396,
+    "draft_ok": 207,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2858.0,
+    "watt": 185.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 68.2,
+    "draft_n": 368,
+    "draft_ok": 213,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2857.5,
+    "watt": 190.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 68.3,
+    "draft_n": 385,
+    "draft_ok": 217,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2856.5,
+    "watt": 189.0,
+    "auslastung": 99.0
+   }
+  ],
+  "si2": [],
+  "einlesen": [
+   {
+    "pps": 1924.3,
+    "token": 11762
+   },
+   {
+    "pps": 1903.2,
+    "token": 11762
+   }
+  ],
+  "ram_min_gib": 8.84,
+  "modus": "leise",
+  "runde": 4
+ },
+ {
+  "modell": "d-P",
+  "laden_s": 19.2,
+  "ok": false,
+  "anfragen": [
+   {
+    "tps": 72.3,
+    "draft_n": 385,
+    "draft_ok": 220,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2856,
+    "watt": 191.0,
+    "auslastung": 99
+   },
+   {
+    "tps": 68.0,
+    "draft_n": 362,
+    "draft_ok": 208,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2856.0,
+    "watt": 190.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 72.2,
+    "draft_n": 383,
+    "draft_ok": 236,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2858,
+    "watt": 189.0,
+    "auslastung": 99
+   },
+   {
+    "tps": 68.2,
+    "draft_n": 402,
+    "draft_ok": 218,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 2855.0,
+    "watt": 190.5,
+    "auslastung": 99.0
+   }
+  ],
+  "si2": [],
+  "einlesen": [
+   {
+    "pps": 1908.7,
+    "token": 11762
+   },
+   {
+    "pps": 1892.1,
+    "token": 11762
+   }
+  ],
+  "ram_min_gib": 8.97,
+  "modus": "leise",
+  "runde": 4
+ },
+ {
+  "modell": "d-A",
+  "laden_s": 18.2,
+  "ok": false,
+  "anfragen": [
+   {
+    "tps": 69.8,
+    "draft_n": 346,
+    "draft_ok": 219,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 3053.0,
+    "watt": 251.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 70.4,
+    "draft_n": 379,
+    "draft_ok": 215,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 3049.0,
+    "watt": 259.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 69.4,
+    "draft_n": 359,
+    "draft_ok": 211,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 3044.0,
+    "watt": 256.5,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 74.3,
+    "draft_n": 367,
+    "draft_ok": 232,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 3050,
+    "watt": 262.0,
+    "auslastung": 99
+   }
+  ],
+  "si2": [],
+  "einlesen": [
+   {
+    "pps": 1932.0,
+    "token": 11762
+   },
+   {
+    "pps": 1898.8,
+    "token": 11762
+   }
+  ],
+  "ram_min_gib": 8.69,
+  "modus": "max",
+  "runde": 5
+ },
+ {
+  "modell": "d-A2",
+  "laden_s": 18.1,
+  "ok": false,
+  "anfragen": [
+   {
+    "tps": 69.7,
+    "draft_n": 375,
+    "draft_ok": 205,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 3057.5,
+    "watt": 264.5,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 68.4,
+    "draft_n": 349,
+    "draft_ok": 214,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 3045.5,
+    "watt": 246.5,
+    "auslastung": 98.5
+   },
+   {
+    "tps": 71.0,
+    "draft_n": 393,
+    "draft_ok": 218,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 3047.5,
+    "watt": 264.5,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 71.1,
+    "draft_n": 384,
+    "draft_ok": 212,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 3054,
+    "watt": 262.0,
+    "auslastung": 99
+   }
+  ],
+  "si2": [],
+  "einlesen": [
+   {
+    "pps": 1927.3,
+    "token": 11762
+   },
+   {
+    "pps": 1885.8,
+    "token": 11762
+   }
+  ],
+  "ram_min_gib": 8.59,
+  "modus": "max",
+  "runde": 5
+ },
+ {
+  "modell": "d-B",
+  "laden_s": 18.1,
+  "ok": false,
+  "anfragen": [
+   {
+    "tps": 67.7,
+    "draft_n": 376,
+    "draft_ok": 215,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 3037.0,
+    "watt": 246.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 69.3,
+    "draft_n": 373,
+    "draft_ok": 207,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 3047.0,
+    "watt": 258.0,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 72.9,
+    "draft_n": 354,
+    "draft_ok": 218,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 3052,
+    "watt": 259.0,
+    "auslastung": 99
+   },
+   {
+    "tps": 71.6,
+    "draft_n": 354,
+    "draft_ok": 213,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 3051.5,
+    "watt": 260.5,
+    "auslastung": 99.0
+   }
+  ],
+  "si2": [],
+  "einlesen": [
+   {
+    "pps": 1906.8,
+    "token": 11762
+   },
+   {
+    "pps": 1875.3,
+    "token": 11762
+   }
+  ],
+  "ram_min_gib": 8.85,
+  "modus": "max",
+  "runde": 5
+ },
+ {
+  "modell": "d-P",
+  "laden_s": 20.3,
+  "ok": false,
+  "anfragen": [
+   {
+    "tps": 71.6,
+    "draft_n": 369,
+    "draft_ok": 219,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 3049.5,
+    "watt": 259.5,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 71.4,
+    "draft_n": 357,
+    "draft_ok": 225,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 3049.5,
+    "watt": 258.5,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 69.3,
+    "draft_n": 364,
+    "draft_ok": 208,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 3055.0,
+    "watt": 260.5,
+    "auslastung": 99.0
+   },
+   {
+    "tps": 71.3,
+    "draft_n": 379,
+    "draft_ok": 214,
+    "token": 500,
+    "wiederholung": false,
+    "takt_mhz": 3049,
+    "watt": 258.0,
+    "auslastung": 99
+   }
+  ],
+  "si2": [],
+  "einlesen": [
+   {
+    "pps": 1931.8,
+    "token": 11762
+   },
+   {
+    "pps": 1889.0,
+    "token": 11762
+   }
+  ],
+  "ram_min_gib": 8.92,
+  "modus": "max",
+  "runde": 5
+ }
+]
