@@ -18,7 +18,7 @@ At the end of November the NAS moved from the server room to my study (reboot at
 
 In total RxErr 8, three of them with BadTLP (in bursts 3 and 4). Between 01:21 and 13:38, a good twelve hours with several measurement series on the card, no error was added. Room air was at 33 to 36 % relative humidity, 20 % in the cabinet.
 
-**What is shown and what is not:** the attribution is by time. At the last burst I felt the discharge and reported it before I knew the counter; for the others it is only shown that I was at the device, the cable or the cabinet at that moment. Movement at the plugs of the dock cable or a path via the power side are not ruled out. A deliberate touch test is still to do. Times 1 to 4 come from readings during the night, because the kernel journal no longer reaches back that far; data: [`messen/daten/2026-11-29-dock-aer/`](../messen/daten/2026-11-29-dock-aer/).
+**What is shown and what is not:** the attribution is by time. The fifth time I touched the NAS by chance, felt a discharge, and the error message came in the same moment; for the others it is only shown that I was at the device, the cable or the cabinet at that moment. Movement at the plugs of the dock cable or a path via the power side are not ruled out. A deliberate touch test is still to do. Times 1 to 4 come from readings during the night, because the kernel journal no longer reaches back that far; data: [`messen/daten/2026-11-29-dock-aer/`](../messen/daten/2026-11-29-dock-aer/).
 
 ## Follow-up 21 Oct 2026: the disturbances follow two weekly clocks
 

@@ -18,7 +18,7 @@ Ende November zog das NAS aus dem Serverraum ins Arbeitszimmer (Neustart am neue
 
 Zusammen RxErr 8, davon dreimal mit BadTLP (in den Schüben 3 und 4). Zwischen 01:21 und 13:38, gut zwölf Stunden mit mehreren Messreihen auf der Karte, kam kein Fehler dazu. Die Raumluft hatte 33 bis 36 % relative Feuchte, im Schrank 20 %.
 
-**Was belegt ist und was nicht:** Die Zuordnung ist zeitlich. Beim letzten Schub habe ich die Entladung gespürt und gemeldet, bevor ich den Zähler kannte; bei den anderen ist nur belegt, dass ich in dem Moment am Gerät, am Kabel oder am Schrank war. Bewegung an den Steckern des Dock-Kabels oder ein Weg über die Stromseite sind nicht ausgeschlossen. Ein gezielter Berührungstest steht noch aus. Die Zeiten 1 bis 4 stammen aus Ablesungen in der Nacht, weil das Kernel-Journal nicht mehr so weit zurückreicht; Daten: [`messen/daten/2026-11-29-dock-aer/`](../messen/daten/2026-11-29-dock-aer/).
+**Was belegt ist und was nicht:** Die Zuordnung ist zeitlich. Beim fünften Mal habe ich das NAS zufällig berührt, eine Entladung gespürt, und im selben Moment kam die Fehlermeldung; bei den anderen ist nur belegt, dass ich in dem Moment am Gerät, am Kabel oder am Schrank war. Bewegung an den Steckern des Dock-Kabels oder ein Weg über die Stromseite sind nicht ausgeschlossen. Ein gezielter Berührungstest steht noch aus. Die Zeiten 1 bis 4 stammen aus Ablesungen in der Nacht, weil das Kernel-Journal nicht mehr so weit zurückreicht; Daten: [`messen/daten/2026-11-29-dock-aer/`](../messen/daten/2026-11-29-dock-aer/).
 
 ## Nachtrag 21.10.2026: Die Störungen folgen zwei Wochenuhren
 
