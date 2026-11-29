@@ -1,0 +1,56 @@
+{
+ "port": "PCIe root port 0000:00:06.0 (Intel Core Ultra 200H), the link to the dock, 16 GT/s x4",
+ "counting_from": "boot at the new place, 2026-11-28 22:29:49 (sysfs counters count from boot)",
+ "card_0000_03_00_0_correctable": 0,
+ "other_ports_correctable": 0,
+ "fatal": 0,
+ "nonfatal": 0,
+ "link_downs": 0,
+ "times_from": "readings during the night (events 1 to 4, kernel journal no longer holds them) and kernel journal (event 5)",
+ "attribution": "by time only, not reproduced; a deliberate touch test is still to do",
+ "room_humidity_percent": "33 to 36",
+ "cabinet_humidity_percent": 20,
+ "events": [
+  {
+   "time": "2026-11-28T22:39:50",
+   "counter_before": 0,
+   "counter_after": 1,
+   "errors": "RxErr",
+   "what_happened": "I was re-plugging the NAS's network cable"
+  },
+  {
+   "time": "2026-11-29T00:56:05",
+   "counter_before": 1,
+   "counter_after": 2,
+   "errors": "RxErr",
+   "what_happened": "I may have touched the cable between NAS and dock"
+  },
+  {
+   "time": "2026-11-29T01:06:29",
+   "counter_before": 2,
+   "counter_after": 5,
+   "errors": "three errors, reported as multiple correctable",
+   "what_happened": "I was at the cabinet"
+  },
+  {
+   "time": "2026-11-29T01:21:28",
+   "counter_before": 5,
+   "counter_after": 7,
+   "errors": "two errors",
+   "what_happened": "I was placing a temperature sensor in the cabinet below the NAS"
+  },
+  {
+   "time": "2026-11-29T13:38:58",
+   "counter_before": 7,
+   "counter_after": 8,
+   "errors": "RxErr (first), multiple correctable",
+   "what_happened": "I touched the NAS by chance and felt an electrostatic discharge"
+  }
+ ],
+ "error_free": "01:21:28 to 13:38:58 (12 h 17 min), with several measurement series on the card (CPU-kernel test, acceptance, re-measurements, release comparison) and the listening test",
+ "breakdown_now": {
+  "RxErr": 8,
+  "BadTLP": 3,
+  "TOTAL_ERR_COR": 8
+ }
+}

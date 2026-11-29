@@ -1,0 +1,4 @@
+2026-11-29T13:38:58+0100 kernel: pcieport 0000:00:06.0: AER: Multiple Correctable error message received from 0000:00:06.0
+2026-11-29T13:38:58+0100 kernel: pcieport 0000:00:06.0: PCIe Bus Error: severity=Correctable, type=Physical Layer, (Receiver ID)
+2026-11-29T13:38:58+0100 kernel: pcieport 0000:00:06.0:   device [8086:774d] error status/mask=00000001/00002000
+2026-11-29T13:38:58+0100 kernel: pcieport 0000:00:06.0:    [ 0] RxErr                  (First)

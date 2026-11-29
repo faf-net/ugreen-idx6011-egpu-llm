@@ -4,6 +4,22 @@
 
 Was man über das Dock wissen muss, steht im [README](../README.de.md#dock-und-anbindung-was-man-wissen-muss). Diese Seite ist die Untersuchung hinter dem Punkt „Abrisse“ dort.
 
+## Nachtrag 29.11.2026: Nach dem Umzug, Fehler bei Berührung
+
+Ende November zog das NAS aus dem Serverraum ins Arbeitszimmer (Neustart am neuen Platz 28.11., 22:29:49). Die Zähler in sysfs zählen ab dem Boot. Seitdem meldete nur der Root-Port zum Dock (`0000:00:06.0`, 16 GT/s x4) korrigierte Fehler, die Karte selbst und alle anderen Ports blieben bei null, fatal und nicht fatal überall null, kein Abriss:
+
+| Zeit | Zähler | Fehler | Was gerade geschah |
+|---|---|---|---|
+| 28.11., 22:39:50 | 0 → 1 | RxErr | ich steckte das Netzwerkkabel des NAS um |
+| 29.11., 00:56:05 | 1 → 2 | RxErr | ich kam möglicherweise an das Kabel zwischen NAS und Dock |
+| 29.11., 01:06:29 | 2 → 5 | drei, gebündelt gemeldet | ich war am Schrank |
+| 29.11., 01:21:28 | 5 → 7 | zwei | ich stellte einen Temperaturfühler in den Schrank unter dem NAS |
+| 29.11., 13:38:58 | 7 → 8 | RxErr | ich berührte das NAS zufällig und spürte eine Entladung |
+
+Zusammen RxErr 8, davon dreimal mit BadTLP (in den Schüben 3 und 4). Zwischen 01:21 und 13:38, gut zwölf Stunden mit mehreren Messreihen auf der Karte, kam kein Fehler dazu. Die Raumluft hatte 33 bis 36 % relative Feuchte, im Schrank 20 %.
+
+**Was belegt ist und was nicht:** Die Zuordnung ist zeitlich. Beim letzten Schub habe ich die Entladung gespürt und gemeldet, bevor ich den Zähler kannte; bei den anderen ist nur belegt, dass ich in dem Moment am Gerät, am Kabel oder am Schrank war. Bewegung an den Steckern des Dock-Kabels oder ein Weg über die Stromseite sind nicht ausgeschlossen. Ein gezielter Berührungstest steht noch aus. Die Zeiten 1 bis 4 stammen aus Ablesungen in der Nacht, weil das Kernel-Journal nicht mehr so weit zurückreicht; Daten: [`messen/daten/2026-11-29-dock-aer/`](../messen/daten/2026-11-29-dock-aer/).
+
 ## Nachtrag 21.10.2026: Die Störungen folgen zwei Wochenuhren
 
 Seit 15.10. sekundengenau mitgeschnitten (`messen/dock-mitschnitt.sh`, nur lesend: Kernel-Meldungen, Linkwechsel, AER-Zähler an Dock-, NVMe- und 10-GbE-Port, Linkstatus und Leistung der Karte). Rückwärts im Kernel-Protokoll zerfallen die Ereignisse in zwei Reihen:

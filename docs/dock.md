@@ -4,6 +4,22 @@
 
 What you need to know about the dock is in the [README](../README.md#dock-and-link-what-you-need-to-know). This page is the investigation behind the dropout bullet there.
 
+## Follow-up 29 Nov 2026: after the move, errors on touch
+
+At the end of November the NAS moved from the server room to my study (reboot at the new place on 28 Nov, 22:29:49). The sysfs counters count from boot. Since then only the root port to the dock (`0000:00:06.0`, 16 GT/s x4) has reported corrected errors; the card itself and all other ports stayed at zero, fatal and non-fatal at zero everywhere, no dropout:
+
+| Time | Counter | Errors | What was happening |
+|---|---|---|---|
+| 28 Nov, 22:39:50 | 0 → 1 | RxErr | I was re-plugging the NAS's network cable |
+| 29 Nov, 00:56:05 | 1 → 2 | RxErr | I may have touched the cable between NAS and dock |
+| 29 Nov, 01:06:29 | 2 → 5 | three, reported together | I was at the cabinet |
+| 29 Nov, 01:21:28 | 5 → 7 | two | I was placing a temperature sensor in the cabinet below the NAS |
+| 29 Nov, 13:38:58 | 7 → 8 | RxErr | I touched the NAS by chance and felt a discharge |
+
+In total RxErr 8, three of them with BadTLP (in bursts 3 and 4). Between 01:21 and 13:38, a good twelve hours with several measurement series on the card, no error was added. Room air was at 33 to 36 % relative humidity, 20 % in the cabinet.
+
+**What is shown and what is not:** the attribution is by time. At the last burst I felt the discharge and reported it before I knew the counter; for the others it is only shown that I was at the device, the cable or the cabinet at that moment. Movement at the plugs of the dock cable or a path via the power side are not ruled out. A deliberate touch test is still to do. Times 1 to 4 come from readings during the night, because the kernel journal no longer reaches back that far; data: [`messen/daten/2026-11-29-dock-aer/`](../messen/daten/2026-11-29-dock-aer/).
+
 ## Follow-up 21 Oct 2026: the disturbances follow two weekly clocks
 
 Logged with second resolution since 15 Oct (`messen/dock-mitschnitt.sh`, read-only: kernel messages, link changes, AER counters of the dock port, the NVMe port and the 10 GbE port, link state and power of the card). Going back through the kernel log, the events fall into two series:

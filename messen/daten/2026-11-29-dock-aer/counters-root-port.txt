@@ -1,0 +1,17 @@
+RxErr 8
+BadTLP 3
+BadDLLP 0
+Rollover 0
+Timeout 0
+NonFatalErr 0
+CorrIntErr 0
+HeaderOF 0
+TOTAL_ERR_COR 8
+
+== aer_dev_fatal
+TOTAL_ERR_FATAL 0
+== aer_dev_nonfatal
+TOTAL_ERR_NONFATAL 0
+== card 0000:03:00.0
+TOTAL_ERR_COR 0
+== read at 2026-11-29T14:20:45+01:00, boot 2026-11-28 22:29:49

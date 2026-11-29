@@ -1,0 +1,44 @@
+{
+ "date": "2026-11-29",
+ "what": "listening test: model with control vector writing continuously, card power from sysfs (mean of each minute after the first 10 s), fan, most frequent core clock, junction temperature; no wall power",
+ "quiet": "core clock capped at 2,800 MHz, -100 mV",
+ "max": "driver default (about 3,050 MHz)",
+ "minutes": [
+  {
+   "minute_end": "13:16:35",
+   "run": "alternating",
+   "mode": "quiet",
+   "card_w": 215,
+   "fan_rpm": 753,
+   "sclk_mhz_mode": 2852,
+   "junction_c": 71
+  },
+  {
+   "minute_end": "13:17:35",
+   "run": "alternating",
+   "mode": "max",
+   "card_w": 254,
+   "fan_rpm": 954,
+   "sclk_mhz_mode": 3037,
+   "junction_c": 76
+  },
+  {
+   "minute_end": "13:18:53",
+   "run": "max only",
+   "mode": "max",
+   "card_w": 256,
+   "fan_rpm": 716,
+   "sclk_mhz_mode": 3048,
+   "junction_c": 77
+  },
+  {
+   "minute_end": "13:19:53",
+   "run": "max only",
+   "mode": "max",
+   "card_w": 259,
+   "fan_rpm": 715,
+   "sclk_mhz_mode": 3040,
+   "junction_c": 78
+  }
+ ]
+}
