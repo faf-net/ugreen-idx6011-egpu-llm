@@ -6,6 +6,24 @@ In configs, scripts and file names the three versions of the model go by short n
 
 Newest first. Each release was measured against the one before it with the identical run config, only engine and control swapped. Summary table and chart: [README](../README.md#strata-releases-on-this-card).
 
+## Follow-up 2 Dec 2026: Strata 0.2.24, tested and in use for three hours, then back to `0.2.23-xtx3`
+
+Engine and control 0.1.72; there is an engine package for the RX 7900 again. According to the release notes the Linux Qwen package for the RX 7900 was not run with a model before the release. For Flash-Next on this card there is nothing new (the changes concern Hy4-Flash, Inkling, NVIDIA and gfx12). In the source the old ggml overrides are gone; my patch applies unchanged.
+
+| Median | Release 0.2.24 | Comparison |
+|---|---:|---:|
+| `strata_bench.py --long`, 3 alternating runs: prompt 4K / 16K / 32K, tokens/s | 843 / 1,989 / 2,312 | **1,666 / 2,528 / 3,101** (`0.2.24-xtx3`); release 0.2.23 on 29 Nov: 846 / 2,008 / 2,428 |
+| the same runs: decode chat / agent, tokens/s | 73.5 / 78.6 | 76.5 / 87.0 (`0.2.24-xtx3`) |
+| in the format of the release notes, uncensored version: prose / 4K document, tokens/s | 66.0 / 67.4 | release 0.2.23: 64.7 / 65.1 · `0.2.24-xtx3`: 69.5 / 71.7 |
+| the same with the original | 70.1 / 71.3 | release 0.2.23: 69.4 / 73.1 · `0.2.24-xtx3`: 71.9 / 73.9 |
+| task set, passed of 102 | not graded | `liber` 96, `faber` 95 (`0.2.24-xtx3`, as on 0.2.23) |
+
+- **Against the build in use, `0.2.23-xtx3`:** reading equal (`liber` 16K / 58K / 128K: 2,402 / 3,486 / 3,632 against 2,409 / 3,500 / 3,636 tokens/s; 32K alternating directly 3,318 against 3,304), image input, tool call, control vector and all hidden numbers as before; 250,000 tokens in 70.9 to 71.8 s; self-rescue; 90 minutes of continuous load with 1,330 requests and no errors, 190 of 190 hidden numbers. Switched over on 2 Dec 2026, 15:08.
+- **Slow loads:** in the release test the 0.2.24 package wrote only 49.6 and 50.6 instead of 64.2 tokens/s in two of three loads (first measurement per load), the package with engine 0.1.69 64.8 to 65.9 in the loads in between. Over the day 6 of 39 loads with engine 0.1.72 wrote 14 to 24 % slower in most of their answers (release package 2 of 13, my build 4 of 26), 0 of 27 with engines 0.1.69 and 0.1.70 in the same sessions. In these loads MTP acceptance and reading are the same as in the fast ones; where power was measured, the card drew less while writing (about 176 instead of about 190 W). The one engine thread Strata does not pin sat on the E-cores 11 to 13 almost every time, in one slow load on core 0, and on the low-power cores 14 and 15 only in fast loads; so those cores do not explain it.
+- **Taken back** on 2 Dec 2026, 18:19: `0.2.23-xtx3` runs again, the acceptance test afterwards passed (`liber` 58K 3,496 and 3,419, 128K 3,579 tokens/s).
+- **Power and cold start:** the day's power run gave 1.3 instead of 1.5 Wh per 1,000 written tokens. On the same day, in the comparison in the format of the release notes, package 0.2.23, package 0.2.24 and my build drew the same (184 to 197 W while writing); so the difference is more likely the day than the version. A cold start of 47.5 s (`faber`) did not come back in five repeats (18.6 to 20.8 s).
+- Data: [`messen/daten/2026-12-02-strata-xtx-0.2.24/`](../messen/daten/2026-12-02-strata-xtx-0.2.24/) (README inside).
+
 ## Follow-up 29 Nov 2026: Strata 0.2.23 brings no new engine package for Linux, my own build runs on it as `0.2.23-xtx3`
 
 Control 0.1.70; for Linux and the RX 7900 the release ships no new engine package, the Qwen engine stays 0.1.69 from 0.2.22. So I measured the release as engine 0.1.69 with control 0.1.70. Control changes little for this card: crash reports from the engine (#7245), slot routing with `--parallel` (#7226, not used here) and your own model files; the rest concerns Inkling, Windows and CUDA. My own build comes from the 0.2.23 source and so reports engine 0.1.70. It carries one change that also touches this card: [#7075](https://github.com/Niko1221/Strata/issues/7075) turns on the 4-row kernels for the experts in RAM as soon as two or more tokens in one call use the same expert (off up to 0.2.22).

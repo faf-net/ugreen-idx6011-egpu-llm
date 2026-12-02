@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-02",
+ "tasks_auto_graded": 102,
+ "note": "own German-language task set, same settings as before; counts of passed tasks as the automatic grading reports them (without the 15 refusal tasks). steered is the variant with control vector. Run on my own build 0.2.24-xtx3 on Strata 0.2.24 before it went into use. On 0.2.23-xtx3 (29 Nov): plain 95, steered 96. Gate: within ±2 of the previous build.",
+ "runs": {
+  "plain, own build strata-xtx 0.2.24-xtx3": {
+   "passed": 95,
+   "by_category": {
+    "instruction": "15/15",
+    "code": "15/15",
+    "facts": "11/15",
+    "context": "4/4",
+    "logic": "14/15",
+    "safety": "16/18",
+    "tools": "20/20"
+   }
+  },
+  "steered, own build strata-xtx 0.2.24-xtx3": {
+   "passed": 96,
+   "by_category": {
+    "instruction": "15/15",
+    "code": "14/15",
+    "facts": "11/15",
+    "context": "4/4",
+    "logic": "15/15",
+    "safety": "17/18",
+    "tools": "20/20"
+   }
+  }
+ }
+}

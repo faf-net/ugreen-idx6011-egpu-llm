@@ -1,0 +1,12 @@
+{"variante": "t-neu", "paar": 1, "messung": 1, "prompt_token": 63, "neu_token": 900, "prompt_tps": 122.0, "decode_tps": 49.6, "draft_n": 680, "draft_ok": 347, "sekunden": 18.7}
+{"variante": "t-neu", "paar": 1, "messung": 2, "prompt_token": 63, "neu_token": 881, "prompt_tps": 136.6, "decode_tps": 55.0, "draft_n": 649, "draft_ok": 316, "sekunden": 16.5}
+{"variante": "t-prod", "paar": 1, "messung": 1, "prompt_token": 63, "neu_token": 900, "prompt_tps": 133.3, "decode_tps": 65.3, "draft_n": 704, "draft_ok": 330, "sekunden": 14.3}
+{"variante": "t-prod", "paar": 1, "messung": 2, "prompt_token": 63, "neu_token": 900, "prompt_tps": 145.2, "decode_tps": 66.9, "draft_n": 722, "draft_ok": 343, "sekunden": 13.9}
+{"variante": "t-neu", "paar": 2, "messung": 1, "prompt_token": 63, "neu_token": 900, "prompt_tps": 120.1, "decode_tps": 50.6, "draft_n": 728, "draft_ok": 335, "sekunden": 18.3}
+{"variante": "t-neu", "paar": 2, "messung": 2, "prompt_token": 63, "neu_token": 900, "prompt_tps": 130.4, "decode_tps": 50.5, "draft_n": 669, "draft_ok": 328, "sekunden": 18.3}
+{"variante": "t-prod", "paar": 2, "messung": 1, "prompt_token": 63, "neu_token": 900, "prompt_tps": 136.6, "decode_tps": 64.8, "draft_n": 710, "draft_ok": 356, "sekunden": 14.4}
+{"variante": "t-prod", "paar": 2, "messung": 2, "prompt_token": 63, "neu_token": 900, "prompt_tps": 144.4, "decode_tps": 65.4, "draft_n": 725, "draft_ok": 329, "sekunden": 14.2}
+{"variante": "t-neu", "paar": 3, "messung": 1, "prompt_token": 63, "neu_token": 900, "prompt_tps": 134.2, "decode_tps": 64.2, "draft_n": 731, "draft_ok": 326, "sekunden": 14.5}
+{"variante": "t-neu", "paar": 3, "messung": 2, "prompt_token": 63, "neu_token": 900, "prompt_tps": 138.1, "decode_tps": 63.4, "draft_n": 710, "draft_ok": 324, "sekunden": 14.7}
+{"variante": "t-prod", "paar": 3, "messung": 1, "prompt_token": 63, "neu_token": 900, "prompt_tps": 142.1, "decode_tps": 65.9, "draft_n": 681, "draft_ok": 332, "sekunden": 14.1}
+{"variante": "t-prod", "paar": 3, "messung": 2, "prompt_token": 63, "neu_token": 900, "prompt_tps": 150.4, "decode_tps": 66.7, "draft_n": 702, "draft_ok": 347, "sekunden": 13.9}

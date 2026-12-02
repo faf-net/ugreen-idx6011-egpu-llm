@@ -1,0 +1,376 @@
+{
+ "r23-liber leise": {
+  "prosa": {
+   "median": 64.69999999999999,
+   "median_mit_ausreissern": 64.69999999999999,
+   "n": 16,
+   "ausreisser": 0,
+   "spanne": [
+    61.4,
+    70.8
+   ]
+  },
+  "dokument": {
+   "median": 65.1,
+   "median_mit_ausreissern": 65.1,
+   "n": 8,
+   "ausreisser": 0,
+   "spanne": [
+    60.6,
+    75.6
+   ],
+   "einlesen_median": 769.75
+  },
+  "laden_median_s": 19.2,
+  "prosa_je_ladung": [
+   64.8,
+   64.5,
+   64.69999999999999,
+   64.4
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": false
+ },
+ "r24-liber leise": {
+  "prosa": {
+   "median": 65.95,
+   "median_mit_ausreissern": 65.95,
+   "n": 16,
+   "ausreisser": 0,
+   "spanne": [
+    61.7,
+    68.7
+   ]
+  },
+  "dokument": {
+   "median": 67.35,
+   "median_mit_ausreissern": 67.35,
+   "n": 8,
+   "ausreisser": 0,
+   "spanne": [
+    63.1,
+    73.3
+   ],
+   "einlesen_median": 768.1500000000001
+  },
+  "laden_median_s": 19.2,
+  "prosa_je_ladung": [
+   63.9,
+   65.55000000000001,
+   67.2,
+   67.15
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": false
+ },
+ "x24-liber leise": {
+  "prosa": {
+   "median": 69.5,
+   "median_mit_ausreissern": 69.5,
+   "n": 16,
+   "ausreisser": 0,
+   "spanne": [
+    62.5,
+    73.4
+   ]
+  },
+  "dokument": {
+   "median": 71.69999999999999,
+   "median_mit_ausreissern": 71.3,
+   "n": 8,
+   "ausreisser": 1,
+   "spanne": [
+    65.6,
+    82.5
+   ],
+   "einlesen_median": 1010.6
+  },
+  "laden_median_s": 19.15,
+  "prosa_je_ladung": [
+   70.44999999999999,
+   68.35,
+   70.0,
+   66.1
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": false
+ },
+ "r23-faber leise": {
+  "prosa": {
+   "median": 69.35,
+   "median_mit_ausreissern": 69.35,
+   "n": 16,
+   "ausreisser": 0,
+   "spanne": [
+    65.7,
+    77.9
+   ]
+  },
+  "dokument": {
+   "median": 73.05,
+   "median_mit_ausreissern": 73.05,
+   "n": 8,
+   "ausreisser": 0,
+   "spanne": [
+    68.2,
+    79.3
+   ],
+   "einlesen_median": 829.1500000000001
+  },
+  "laden_median_s": 20.05,
+  "prosa_je_ladung": [
+   70.8,
+   67.95,
+   68.75,
+   69.3
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": false
+ },
+ "r24-faber leise": {
+  "prosa": {
+   "median": 70.05,
+   "median_mit_ausreissern": 70.05,
+   "n": 16,
+   "ausreisser": 0,
+   "spanne": [
+    65.2,
+    80.8
+   ]
+  },
+  "dokument": {
+   "median": 71.3,
+   "median_mit_ausreissern": 71.3,
+   "n": 8,
+   "ausreisser": 0,
+   "spanne": [
+    66.3,
+    80.2
+   ],
+   "einlesen_median": 827.05
+  },
+  "laden_median_s": 19.05,
+  "prosa_je_ladung": [
+   70.9,
+   68.85,
+   71.55000000000001,
+   69.85
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": false
+ },
+ "x24-faber leise": {
+  "prosa": {
+   "median": 71.85,
+   "median_mit_ausreissern": 71.85,
+   "n": 16,
+   "ausreisser": 0,
+   "spanne": [
+    57.3,
+    86.0
+   ]
+  },
+  "dokument": {
+   "median": 73.9,
+   "median_mit_ausreissern": 73.9,
+   "n": 8,
+   "ausreisser": 0,
+   "spanne": [
+    59.2,
+    82.2
+   ],
+   "einlesen_median": 1063.2
+  },
+  "laden_median_s": 19.05,
+  "prosa_je_ladung": [
+   72.8,
+   62.2,
+   71.85,
+   72.65
+  ],
+  "langsame_ladungen": 1,
+  "kurzantwort_ok": false
+ },
+ "r23-liber max": {
+  "prosa": {
+   "median": 65.80000000000001,
+   "median_mit_ausreissern": 65.80000000000001,
+   "n": 4,
+   "ausreisser": 0,
+   "spanne": [
+    63.7,
+    68.6
+   ]
+  },
+  "dokument": {
+   "median": 66.95,
+   "median_mit_ausreissern": 66.95,
+   "n": 2,
+   "ausreisser": 0,
+   "spanne": [
+    65.0,
+    68.9
+   ],
+   "einlesen_median": 768.8
+  },
+  "laden_median_s": 18.3,
+  "prosa_je_ladung": [
+   65.80000000000001
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": false
+ },
+ "r24-liber max": {
+  "prosa": {
+   "median": 65.85,
+   "median_mit_ausreissern": 65.85,
+   "n": 4,
+   "ausreisser": 0,
+   "spanne": [
+    64.1,
+    66.9
+   ]
+  },
+  "dokument": {
+   "median": 69.55,
+   "median_mit_ausreissern": 69.55,
+   "n": 2,
+   "ausreisser": 0,
+   "spanne": [
+    62.8,
+    76.3
+   ],
+   "einlesen_median": 765.55
+  },
+  "laden_median_s": 19.2,
+  "prosa_je_ladung": [
+   65.85
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": false
+ },
+ "x24-liber max": {
+  "prosa": {
+   "median": 69.55000000000001,
+   "median_mit_ausreissern": 69.55000000000001,
+   "n": 4,
+   "ausreisser": 0,
+   "spanne": [
+    68.0,
+    81.5
+   ]
+  },
+  "dokument": {
+   "median": 72.35,
+   "median_mit_ausreissern": 72.35,
+   "n": 2,
+   "ausreisser": 0,
+   "spanne": [
+    67.7,
+    77.0
+   ],
+   "einlesen_median": 989.3499999999999
+  },
+  "laden_median_s": 19.3,
+  "prosa_je_ladung": [
+   69.55000000000001
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": false
+ },
+ "r23-faber max": {
+  "prosa": {
+   "median": 71.35,
+   "median_mit_ausreissern": 71.35,
+   "n": 4,
+   "ausreisser": 0,
+   "spanne": [
+    69.0,
+    73.7
+   ]
+  },
+  "dokument": {
+   "median": 77.7,
+   "median_mit_ausreissern": 77.7,
+   "n": 2,
+   "ausreisser": 0,
+   "spanne": [
+    72.5,
+    82.9
+   ],
+   "einlesen_median": 831.5
+  },
+  "laden_median_s": 19.0,
+  "prosa_je_ladung": [
+   71.35
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": false
+ },
+ "r24-faber max": {
+  "prosa": {
+   "median": 71.1,
+   "median_mit_ausreissern": 71.1,
+   "n": 4,
+   "ausreisser": 0,
+   "spanne": [
+    68.5,
+    71.4
+   ]
+  },
+  "dokument": {
+   "median": 74.6,
+   "median_mit_ausreissern": 74.6,
+   "n": 2,
+   "ausreisser": 0,
+   "spanne": [
+    71.4,
+    77.8
+   ],
+   "einlesen_median": 825.2
+  },
+  "laden_median_s": 19.0,
+  "prosa_je_ladung": [
+   71.1
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": false
+ },
+ "x24-faber max": {
+  "prosa": {
+   "median": 74.15,
+   "median_mit_ausreissern": 74.15,
+   "n": 4,
+   "ausreisser": 0,
+   "spanne": [
+    72.8,
+    78.7
+   ]
+  },
+  "dokument": {
+   "median": 78.4,
+   "median_mit_ausreissern": 78.4,
+   "n": 2,
+   "ausreisser": 0,
+   "spanne": [
+    72.2,
+    84.6
+   ],
+   "einlesen_median": 1060.6999999999998
+  },
+  "laden_median_s": 19.0,
+  "prosa_je_ladung": [
+   74.15
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": false
+ },
+ "fehlerzeilen_engine_logs": {
+  "r23-liber": {},
+  "r24-liber": {},
+  "x24-liber": {},
+  "r23-faber": {},
+  "r24-faber": {},
+  "x24-faber": {}
+ }
+}

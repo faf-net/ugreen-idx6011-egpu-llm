@@ -6,6 +6,24 @@ In Konfigurationen, Skripten und Dateinamen tragen die drei Fassungen des Modell
 
 Die neueste zuerst. Jede Version ist gegen ihre Vorgängerin gemessen, mit identischer Laufkonfiguration, nur Engine und Control getauscht. Übersichtstabelle und Diagramm: [README](../README.de.md#strata-versionen-auf-dieser-karte).
 
+## Nachtrag 02.12.2026: Strata 0.2.24, geprüft und drei Stunden in Betrieb, dann zurück auf `0.2.23-xtx3`
+
+Engine und Control 0.1.72; für die RX 7900 gibt es wieder ein eigenes Engine-Paket. Laut Release-Notes ist das Linux-Qwen-Paket für die RX 7900 vor der Veröffentlichung nicht mit einem Modell gelaufen. Für Flash-Next auf dieser Karte ist nichts Neues dabei (die Neuerungen betreffen Hy4-Flash, Inkling, NVIDIA und gfx12). Im Quelltext fallen die alten ggml-Übersteuerungen weg; mein Patch greift unverändert.
+
+| Median | Release 0.2.24 | Vergleich |
+|---|---:|---:|
+| `strata_bench.py --long`, 3 Läufe im Wechsel: Prompt 4K / 16K / 32K, Token/s | 843 / 1.989 / 2.312 | **1.666 / 2.528 / 3.101** (`0.2.24-xtx3`); Release 0.2.23 am 29.11.: 846 / 2.008 / 2.428 |
+| dieselben Läufe: Schreiben Chat / Agent, Token/s | 73,5 / 78,6 | 76,5 / 87,0 (`0.2.24-xtx3`) |
+| im Format der Release-Notes, unzensierte Fassung: Prosa / Dokument 4K, Token/s | 66,0 / 67,4 | Release 0.2.23: 64,7 / 65,1 · `0.2.24-xtx3`: 69,5 / 71,7 |
+| dasselbe mit dem Original | 70,1 / 71,3 | Release 0.2.23: 69,4 / 73,1 · `0.2.24-xtx3`: 71,9 / 73,9 |
+| Aufgabensatz, bestanden von 102 | nicht bewertet | `liber` 96, `faber` 95 (`0.2.24-xtx3`, wie auf 0.2.23) |
+
+- **Gegen den laufenden Bau `0.2.23-xtx3`:** Einlesen gleich (`liber` 16K / 58K / 128K: 2.402 / 3.486 / 3.632 gegen 2.409 / 3.500 / 3.636 Token/s; 32K im direkten Wechsel 3.318 gegen 3.304), Bildeingang, Tool-Call, Steuervektor und alle versteckten Zahlen wie bisher; 250.000 Token in 70,9 bis 71,8 s; Selbstrettung; 90 Minuten Dauerlast mit 1.330 Anfragen ohne Fehler, 190 von 190 versteckten Zahlen. Umgestellt am 02.12.2026, 15:08 Uhr.
+- **Langsame Ladungen:** Im Release-Test schrieb das Paket 0.2.24 in zwei von drei Ladungen nur 49,6 und 50,6 statt 64,2 Token/s (erste Messung je Ladung), das Paket mit Engine 0.1.69 in den Ladungen dazwischen 64,8 bis 65,9. Über den Tag schrieben mit Engine 0.1.72 6 von 39 Ladungen in den meisten Antworten 14 bis 24 % langsamer (Release-Paket 2 von 13, Eigenbau 4 von 26), mit den Engines 0.1.69 und 0.1.70 in denselben Sitzungen 0 von 27. In diesen Ladungen sind MTP-Annahme und Einlesen gleich wie in den schnellen; wo die Leistung gemessen ist, zog die Karte beim Schreiben weniger Strom (um 176 statt rund 190 W). Der eine Engine-Thread, den Strata nicht an Kerne bindet, lag fast immer auf den E-Kernen 11 bis 13, in einer langsamen Ladung auf Kern 0, auf den Stromsparkernen 14 und 15 nur in schnellen Ladungen; die Stromsparkerne erklären es also nicht.
+- **Zurückgenommen** am 02.12.2026, 18:19 Uhr: Es läuft wieder `0.2.23-xtx3`, die Abnahme danach bestanden (`liber` 58K 3.496 und 3.419, 128K 3.579 Token/s).
+- **Strom und Kaltstart:** Die Strommessung des Tages ergab 1,3 statt 1,5 Wh je 1.000 geschriebene Token. Am selben Tag zogen im Vergleich im Format der Release-Notes Paket 0.2.23, Paket 0.2.24 und Eigenbau gleich viel (184 bis 197 W beim Schreiben); der Unterschied liegt also eher am Tag als an der Version. Ein Kaltstart von 47,5 s (`faber`) kam in fünf Wiederholungen nicht wieder (18,6 bis 20,8 s).
+- Daten: [`messen/daten/2026-12-02-strata-xtx-0.2.24/`](../messen/daten/2026-12-02-strata-xtx-0.2.24/) (README darin).
+
 ## Nachtrag 29.11.2026: Strata 0.2.23 bringt für Linux kein neues Engine-Paket, der Eigenbau läuft darauf als `0.2.23-xtx3`
 
 Control 0.1.70; für Linux und die RX 7900 liefert das Release kein neues Engine-Paket, die Qwen-Engine bleibt 0.1.69 aus 0.2.22. Das Release habe ich deshalb als Engine 0.1.69 mit Control 0.1.70 gemessen. Control ändert für diese Karte wenig: Absturzmeldungen der Engine (#7245), die Slot-Verteilung bei `--parallel` (#7226, hier nicht genutzt) und eigene Modelldateien; der Rest betrifft Inkling, Windows und CUDA. Mein Eigenbau entsteht aus dem Quelltext von 0.2.23 und meldet deshalb Engine 0.1.70. Darin steckt eine Änderung, die auch diese Karte trifft: [#7075](https://github.com/Niko1221/Strata/issues/7075) schaltet die 4-Zeilen-Kernel für die Experten im RAM ein, sobald zwei oder mehr Token im selben Aufruf denselben Experten nutzen (bis 0.2.22 aus).

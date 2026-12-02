@@ -1,0 +1,252 @@
+{
+ "x23-liber leise": {
+  "prosa": {
+   "median": 68.5,
+   "median_mit_ausreissern": 68.5,
+   "n": 16,
+   "ausreisser": 0,
+   "spanne": [
+    66.5,
+    74.0
+   ]
+  },
+  "dokument": {
+   "median": 74.0,
+   "median_mit_ausreissern": 73.2,
+   "n": 8,
+   "ausreisser": 1,
+   "spanne": [
+    69.1,
+    84.3
+   ],
+   "einlesen_median": 3304
+  },
+  "laden_median_s": 23.2,
+  "prosa_je_ladung": [
+   69.1,
+   68.9,
+   68.3,
+   69.7
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": false
+ },
+ "x24-liber leise": {
+  "prosa": {
+   "median": 67.3,
+   "median_mit_ausreissern": 67.3,
+   "n": 16,
+   "ausreisser": 0,
+   "spanne": [
+    53.8,
+    71.6
+   ]
+  },
+  "dokument": {
+   "median": 72.4,
+   "median_mit_ausreissern": 72.4,
+   "n": 8,
+   "ausreisser": 0,
+   "spanne": [
+    57.7,
+    83.8
+   ],
+   "einlesen_median": 3318
+  },
+  "laden_median_s": 19.2,
+  "prosa_je_ladung": [
+   67.3,
+   57.1,
+   68.7,
+   70.2
+  ],
+  "langsame_ladungen": 1,
+  "kurzantwort_ok": false
+ },
+ "x23-faber leise": {
+  "prosa": {
+   "median": 71.3,
+   "median_mit_ausreissern": 71.3,
+   "n": 16,
+   "ausreisser": 0,
+   "spanne": [
+    67.2,
+    85.7
+   ]
+  },
+  "dokument": {
+   "median": 83.2,
+   "median_mit_ausreissern": 83.2,
+   "n": 8,
+   "ausreisser": 0,
+   "spanne": [
+    78.3,
+    92.6
+   ],
+   "einlesen_median": 3334
+  },
+  "laden_median_s": 22.1,
+  "prosa_je_ladung": [
+   71.3,
+   73.3,
+   71.3,
+   70.3
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": false
+ },
+ "x24-faber leise": {
+  "prosa": {
+   "median": 68.9,
+   "median_mit_ausreissern": 68.6,
+   "n": 16,
+   "ausreisser": 1,
+   "spanne": [
+    54.9,
+    74.0
+   ]
+  },
+  "dokument": {
+   "median": 79.8,
+   "median_mit_ausreissern": 79.8,
+   "n": 8,
+   "ausreisser": 0,
+   "spanne": [
+    63.1,
+    84.0
+   ],
+   "einlesen_median": 3328
+  },
+  "laden_median_s": 19.1,
+  "prosa_je_ladung": [
+   59.9,
+   72.5,
+   60.8,
+   70.1
+  ],
+  "langsame_ladungen": 2,
+  "kurzantwort_ok": false
+ },
+ "x23-liber max": {
+  "prosa": {
+   "median": 76.0,
+   "median_mit_ausreissern": 70.0,
+   "n": 4,
+   "ausreisser": 1,
+   "spanne": [
+    69.0,
+    88.5
+   ]
+  },
+  "dokument": {
+   "median": 73.3,
+   "median_mit_ausreissern": 73.3,
+   "n": 2,
+   "ausreisser": 0,
+   "spanne": [
+    68.6,
+    78.1
+   ],
+   "einlesen_median": 3273
+  },
+  "laden_median_s": 19.2,
+  "prosa_je_ladung": [
+   70.0
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": false
+ },
+ "x24-liber max": {
+  "prosa": {
+   "median": 72.8,
+   "median_mit_ausreissern": 72.8,
+   "n": 4,
+   "ausreisser": 0,
+   "spanne": [
+    68.7,
+    81.2
+   ]
+  },
+  "dokument": {
+   "median": 75.0,
+   "median_mit_ausreissern": 75.0,
+   "n": 2,
+   "ausreisser": 0,
+   "spanne": [
+    73.5,
+    76.5
+   ],
+   "einlesen_median": 3267
+  },
+  "laden_median_s": 19.2,
+  "prosa_je_ladung": [
+   72.8
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": false
+ },
+ "x23-faber max": {
+  "prosa": {
+   "median": 72.9,
+   "median_mit_ausreissern": 72.9,
+   "n": 4,
+   "ausreisser": 0,
+   "spanne": [
+    71.8,
+    73.5
+   ]
+  },
+  "dokument": {
+   "median": 81.5,
+   "median_mit_ausreissern": 81.5,
+   "n": 2,
+   "ausreisser": 0,
+   "spanne": [
+    77.5,
+    85.5
+   ],
+   "einlesen_median": 3262
+  },
+  "laden_median_s": 21.1,
+  "prosa_je_ladung": [
+   72.9
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": false
+ },
+ "x24-faber max": {
+  "prosa": {
+   "median": 74.2,
+   "median_mit_ausreissern": 74.2,
+   "n": 4,
+   "ausreisser": 0,
+   "spanne": [
+    73.7,
+    75.6
+   ]
+  },
+  "dokument": {
+   "median": 82.6,
+   "median_mit_ausreissern": 82.6,
+   "n": 2,
+   "ausreisser": 0,
+   "spanne": [
+    79.7,
+    85.5
+   ],
+   "einlesen_median": 3278
+  },
+  "laden_median_s": 19.0,
+  "prosa_je_ladung": [
+   74.2
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": false
+ },
+ "fehlerzeilen_engine_logs": {
+  "x23-liber": {},
+  "x24-liber": {},
+  "x23-faber": {},
+  "x24-faber": {}
+ }
+}

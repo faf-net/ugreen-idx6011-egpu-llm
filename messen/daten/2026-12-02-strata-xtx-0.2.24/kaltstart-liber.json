@@ -1,0 +1,26 @@
+{
+ "model": "liber",
+ "beginn": "2026-12-02T15:40:45",
+ "laeufe": [
+  {
+   "platte_kalt": true,
+   "erste_antwort_s": 20.49
+  },
+  {
+   "platte_kalt": false,
+   "erste_antwort_s": 18.49
+  },
+  {
+   "platte_kalt": false,
+   "erste_antwort_s": 17.48
+  },
+  {
+   "platte_kalt": false,
+   "erste_antwort_s": 17.49
+  },
+  {
+   "platte_kalt": false,
+   "erste_antwort_s": 17.48
+  }
+ ]
+}

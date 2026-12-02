@@ -1,0 +1,26 @@
+{
+ "model": "faber",
+ "beginn": "2026-12-02T17:09:12",
+ "laeufe": [
+  {
+   "platte_kalt": true,
+   "erste_antwort_s": 19.46
+  },
+  {
+   "platte_kalt": false,
+   "erste_antwort_s": 19.46
+  },
+  {
+   "platte_kalt": false,
+   "erste_antwort_s": 18.6
+  },
+  {
+   "platte_kalt": false,
+   "erste_antwort_s": 20.83
+  },
+  {
+   "platte_kalt": false,
+   "erste_antwort_s": 20.48
+  }
+ ]
+}
