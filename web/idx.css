@@ -50,6 +50,7 @@ table{border-collapse:collapse;width:100%;margin:8px 0 24px;font-size:15px}
 th{font:500 11px/1.4 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gedaempft);text-align:left;padding:8px 12px;border-bottom:1px solid var(--schwach);white-space:nowrap}
 td{padding:10px 12px;border-bottom:1px solid var(--linie);vertical-align:top}
 td.zahl,th:not(:first-child){text-align:right}
+table th.links{text-align:left}
 td.zahl{font:14px/1.6 "JetBrains Mono",ui-monospace,Consolas,monospace;white-space:nowrap}
 .band{background:var(--dezent-rose);border-radius:6px;padding:16px 20px;max-width:none;color:var(--schrift)}
 .pille{display:inline-block;font:700 12px/1 "Atkinson Hyperlegible Next",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px 5px 9px;border-radius:0 3px 3px 0;margin-right:8px;vertical-align:2px}
