@@ -22,7 +22,7 @@ The same data went to Strata as [issue #5666](https://github.com/Niko1221/Strata
 |---|---:|---:|
 | pairs, same session: decode tok/s | 60.0 (58.1-61.4) | 60.7 (57.4-61.9) |
 | pairs: 63-token prompt tok/s | 111.8 | 108.7 |
-| task set: passed (of 102 auto-graded) | 97 | 98 * |
+| task set: passed (of 102 auto-graded) | 96 | 98 * |
 | task set: wall time, 114 tasks / output tokens | 1,381 s / 70,716 | 1,430 s / 72,321 * |
 | task set: decode median | 75.8 | 75.6 * |
 | `standard-v1`, package: short decode / 4K / 16K prompt | 67.7 / 798.6 / 1,203.3 | 63.6 / 788.4 / 1,201.7 * |
@@ -30,7 +30,7 @@ The same data went to Strata as [issue #5666](https://github.com/Niko1221/Strata
 
 \* 0.2.12 runs of 8 Nov, not the same session. Only the pairs ran both versions back to back.
 
-- **Equal.** Decode within the noise in the pairs, same prompt speed. The task set differs by one task: `code-2-iban` passed on 0.2.12 and fails on 0.2.13 (the model maps IBAN letters to one digit instead of two in the mod-97 loop). On this set a single task flips between runs of the same version too, so I read nothing into it. 41 of 114 answers are identical to 0.2.12 at temperature 0 (text and tool calls).
+- **Equal.** Decode within the noise in the pairs, same prompt speed. The task set differs by two tasks: `code-2-iban` passed on 0.2.12 and fails on 0.2.13 (the model maps IBAN letters to one digit instead of two in the mod-97 loop), and on the question about an invented Thomas Mann book 0.2.13 first doubts the title and then invents a summary anyway (counted as passed until the re-grading on 3 Dec 2026, see `regraded` in `task-set-summary.json`). On this set a single task flips between runs of the same version too, so I read nothing into it. 41 of 114 answers are identical to 0.2.12 at temperature 0 (text and tool calls).
 - `standard-v1` complete, sanity 12/12 on all three runs. Needles 7/7: 32K about 28 s, 128K 99-112 s, 250K 238 s. Fresh engines read their prompts at 680-746 tok/s.
 
 ## The Docker image no longer uses the gfx1100 hipBLASLt table on Linux

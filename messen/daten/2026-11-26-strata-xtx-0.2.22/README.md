@@ -65,7 +65,7 @@ The remaining hits in the framed variants are harmless but strictly graded (fetc
 |---|---|
 | comparison with the build in use (`0.2.21-xtx3`), three runs | reading equal (steered 58K 3,437 against 3,437, 16K 2,415 against 2,407); decode equal apart from the slow loads described above; chunk size 32,768 in the engine log |
 | table switched off | 16K 2,001 to 2,015, 58K 2,031 to 2,081 tokens/s in three of six loads, about 2,540 in the other three: the release's RAM guard sits on the edge of 32K chunks here, #6687 |
-| task set, 102 graded tasks | plain 97, steered 95 (`task-set-summary.json`; on 0.2.21: 96 and 97) |
+| task set, 102 graded tasks | plain 97, steered 96 (`task-set-summary.json`; on 0.2.21: 96 and 97) |
 | 250K prompt | 73.6 to 74.8 s with both models, the hidden number found every time |
 | self-rescue, steered | one restart without the table, the following requests answered |
 | 90 minutes of continuous load, steered | 1,316 requests, 0 errors, 188 of 188 hidden numbers, available RAM never below 5.4 GiB |

@@ -40,14 +40,14 @@ Median of three runs each, quiet profile (max in brackets):
 
 | | baseline, run 1 / 2 | switches, run 1 / 2 |
 |---|---:|---:|
-| passed of 102 auto-graded | 98 / 97 | 98 / 97 |
+| passed of 102 auto-graded | 98 / 98 | 98 / 97 |
 | wall time, 114 tasks | 1,422 s / 1,562 s | 1,302 s / 1,316 s |
 | output tokens | 77,696 / 83,200 | 90,889 / 91,717 |
 | decode median, tok/s | 75.7 / 75.6 | 83.2 / 83.1 |
 | long context, 30K prompt | 25-26 s | 13-14 s |
 | long context, 93K prompt | 72-115 s | 32-34 s |
 
-- **Same score.** The same four tasks fail in all four runs; a fifth miss appears in the second run of each variant (a facts task on the baseline, a logic task with the switches).
+- **Same quality.** The same four tasks fail in all four runs; a fifth miss appears once, in the second run with the switches (a logic task). Until the re-grading on 3 Dec 2026 the second baseline run also showed a fifth miss, a question about something invented that it had in fact answered correctly; the hand correction that used to be noted here is no longer needed.
 - Two of the switches (`STRATA_HIP_WMMA`, `STRATA_SELECT_WMMA`) are known not to be bit-identical. That is true, but the stock engine is not repeatable here either: of 114 answers at temperature 0, 47 are identical between the two baseline runs, 51 between the two runs with switches, and 47 to 52 across the variants. The switches add no difference I can see on top of that.
 - All 16 hidden notes in the long-context tasks were found.
 - The 12 German-writing tasks are not auto-graded and I have not read them side by side yet.

@@ -327,7 +327,7 @@ def seite(sp):
         f"Two bigger quants and three other models or versions ran on the same card. None replaces the 125B model as IQ3_XXS, which writes at about {z(min(nd('IQ3_XXS (in use)')), sp, 0)} tokens per second and passes 96 to 98 of 102 tasks."))
     A(tabelle([T("Kandidat", "Candidate"), T("Schreiben T/s", "Decode tok/s"), T("Woran es scheitert", "Why not"), T("Daten", "Data")], [
         [T("Quant UD-IQ4_XS (93,7 GB)", "Quant UD-IQ4_XS (93.7 GB)"), f"{z(min(nd('UD-IQ4_XS')), sp, 0)}–{z(max(nd('UD-IQ4_XS')), sp, 0)}",
-         T(f"besteht gleich viele Aufgaben, lässt aber nur {z(r1(nram), sp, 1)} GiB RAM frei", f"passes as many tasks but leaves only {z(r1(nram), sp, 1)} GiB of RAM available"), md("2026-11-21-nvme-streaming")],
+         T(f"besteht eine Aufgabe weniger (im Rahmen der Streuung) und lässt nur {z(r1(nram), sp, 1)} GiB RAM frei", f"passes one task fewer (within the run-to-run spread) and leaves only {z(r1(nram), sp, 1)} GiB of RAM available"), md("2026-11-21-nvme-streaming")],
         ["Quant UD-Q4_K_XL (111 GB)", z(round(sum(nd('UD-Q4_K_XL')) / 2), sp, 0),
          T(f"liest je Antwort mit 900 Token {z(min(nq4), sp, 0)} bis {z(max(nq4), sp, 0)} GB von der NVMe, {z(r1(nram), sp, 1)} GiB RAM frei", f"reads {z(min(nq4), sp, 0)} to {z(max(nq4), sp, 0)} GB from the NVMe for every answer of 900 tokens, {z(r1(nram), sp, 1)} GiB of RAM available"), md("2026-11-21-nvme-streaming")],
         [T("Tencent Hy4-Flash, 220 Milliarden Parameter", "Tencent Hy4-Flash, 220 billion parameters"), T("12,7–13,4", "12.7–13.4"),
@@ -336,7 +336,7 @@ def seite(sp):
         [T("Unzensierte Fassung von OrcaRouter (IQ3_XXS, 85 GB)", "Uncensored version from OrcaRouter (IQ3_XXS, 85 GB)"), T("5–10 % langsamer", "5–10 % slower"),
          T("89 statt 97 von 102 Aufgaben, vor allem bei Werkzeugaufrufen und Sicherheit; braucht ein RAM-Budget", "89 instead of 97 of 102 tasks, losing mostly on tool calls and safety; needs a RAM budget"), md("2026-11-23-orcarouter")],
         [T("Inkling 2 Mini von Thinking Machines", "Inkling 2 Mini from Thinking Machines"), T("71–73 oder 9,5", "71–73 or 9.5"),
-         T("schnell nur bis rund 100.000 Token, dann fehlt Grafikspeicher; mit der Aufteilung für lange Prompts 9,5; 93 bis 94 Aufgaben, schwaches Deutsch", "fast only up to about 100,000 tokens, then video memory runs out; 9.5 with the split for long prompts; 93 to 94 tasks, weak German"), md("2026-11-23-inkling-2-mini")],
+         T("schnell nur bis rund 100.000 Token, dann fehlt Grafikspeicher; mit der Aufteilung für lange Prompts 9,5; 94 Aufgaben, schwaches Deutsch", "fast only up to about 100,000 tokens, then video memory runs out; 9.5 with the split for long prompts; 94 tasks, weak German"), md("2026-11-23-inkling-2-mini")],
     ], text=(2, 3)))
     A(f"<h3 id=\"warten\">{T('Wartezeiten im Alltag', 'Waiting times in everyday use')}</h3>")
     if warte and zwei:
@@ -361,7 +361,7 @@ def seite(sp):
     vorteile = [(z(bx["32K"] / br["32K"], sp, 1) + "×", T("so schnell einlesen", "as fast at reading"), T(f"{z(bx['32K'], sp, 0)} statt {z(br['32K'], sp, 0)} Token/s bei 32K", f"{z(bx['32K'], sp, 0)} instead of {z(br['32K'], sp, 0)} tokens/s at 32K"), True),
                 (f"{z(dn['250K'][1], sp, 0)} s", T("für 250.000 Token", "for 250,000 tokens"), T(f"das Release braucht {z(dn['250K'][0], sp, 0)} s{nadel_hinweis}", f"the release takes {z(dn['250K'][0], sp, 0)} s{nadel_hinweis}"), True),
                 (z(bwx["agent"], sp), T("Token/s im Agentenlauf", "tokens/s in the agent run"), T(f"das Release schreibt {z(bwr['agent'], sp)}", f"the release writes {z(bwr['agent'], sp)}"), False),
-                (f"{a_pl} · {a_st}", T("von 102 Aufgaben", "of 102 tasks"), T(f"Original · unzensierte Fassung auf {XV}; über alle Fassungen 95–98 und 95–97", f"original · uncensored version on {XV}; across all builds 95–98 and 95–97"), False)]
+                (f"{a_pl} · {a_st}", T("von 102 Aufgaben", "of 102 tasks"), T(f"Original · unzensierte Fassung auf {XV}; über alle Fassungen 95–98 und 96–98", f"original · uncensored version on {XV}; across all builds 95–98 and 96–98"), False)]
     A('<div class="kacheln">' + "".join(f'<div class="kachel{" haupt" if h_ else ""}"><div class="wert">{w_}</div><div class="was">{e(a_)}</div><div class="neben">{e(b_)}</div></div>' for w_, a_, b_, h_ in vorteile) + "</div>")
     A(bild(D.eigenbau, sp))
     P(T(f"<b>Stahlblau ist das unveränderte Release, Bernstein mein Eigenbau</b>, beide auf Strata {XV}, im Wechsel gemessen mit Stratas eigenem Benchmark, Karte in der leisen Einstellung. Die Variante mit Steuervektor, mit der mein Agent arbeitet, liest so schnell wie das Original (bei 248K {z(lese['liber'][5], sp, 0)} gegen {z(lese['faber'][5], sp, 0)} Token je Sekunde). Beim Schreiben ist der Eigenbau {z((bwx['chat'] / bwr['chat'] - 1) * 100, sp, 0)} % (Chat) und {z((bwx['agent'] / bwr['agent'] - 1) * 100, sp, 0)} % (Agent) schneller.",

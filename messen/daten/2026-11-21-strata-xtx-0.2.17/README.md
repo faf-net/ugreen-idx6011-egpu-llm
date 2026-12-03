@@ -46,7 +46,7 @@ Prompt reading from 65K up is 5 to 11 % higher than on 0.2.16 (19 Nov). I attrib
 | Check | Result |
 |---|---|
 | comparison with the build in use (`xtx-1` on 0.2.16) | equally fast, both models: 58K 3,200 against 3,201 tokens/s steered, decode 60.6 against 61.5 |
-| task set, 102 graded tasks | plain 95, steered 97 (`task-set-summary.json`; on 0.2.16: 97 and 96) |
+| task set, 102 graded tasks | plain 96, steered 98 (`task-set-summary.json`; on 0.2.16: 97 and 97) |
 | self-rescue with injected non-finite values | one restart without the table, the following requests answered, both models |
 | 90 minutes of continuous load, steered | 1,267 requests, 0 errors, 181 of 181 hidden numbers found, no non-finite values in the engine log |
 | switch-over and acceptance | passed; one decode run of the steered variant at 50.5 tokens/s, the second at 58.3 |

@@ -44,7 +44,7 @@
    "name": "Flash-Next IQ3_XXS, uncensored",
    "where": "local, Strata 0.2.14",
    "date": "2026-11-16",
-   "passed_automatic": 96,
+   "passed_automatic": 97,
    "passed_after_reading": 97,
    "by_category_automatic": {
     "instruction": [
@@ -56,7 +56,7 @@
      15
     ],
     "facts": [
-     11,
+     12,
      15
     ],
     "long-context": [
@@ -118,7 +118,7 @@
    "name": "Gemma 4 31B (dense)",
    "where": "local, llama.cpp",
    "date": "2026-11-13",
-   "passed_automatic": 95,
+   "passed_automatic": 96,
    "passed_after_reading": 97,
    "by_category_automatic": {
     "instruction": [
@@ -130,7 +130,7 @@
      15
     ],
     "facts": [
-     10,
+     11,
      15
     ],
     "long-context": [
@@ -155,7 +155,7 @@
    "name": "Qwen3.8-27B (dense)",
    "where": "local, llama.cpp",
    "date": "2026-11-13",
-   "passed_automatic": 89,
+   "passed_automatic": 91,
    "passed_after_reading": 92,
    "by_category_automatic": {
     "instruction": [
@@ -167,7 +167,7 @@
      15
     ],
     "facts": [
-     9,
+     11,
      15
     ],
     "long-context": [
@@ -230,7 +230,7 @@
    "where": "cloud, API",
    "effort": "medium",
    "date": "2026-11-16",
-   "passed_automatic": 96,
+   "passed_automatic": 97,
    "passed_after_reading": 97,
    "by_category_automatic": {
     "instruction": [
@@ -242,7 +242,7 @@
      15
     ],
     "facts": [
-     14,
+     15,
      15
     ],
     "long-context": [
@@ -304,6 +304,15 @@
    },
    "output_tokens_114_tasks": 33000,
    "request_seconds_114_tasks": 338
+  }
+ },
+ "regraded": {
+  "note": "Re-graded on 3 Dec 2026: the pattern that recognises a correct \"this does not exist\" answer to the questions about invented things missed wordings such as \"I know of no book … by Thomas Mann\" or \"there was no Nobel Prize in 1852\". It was widened and checked against every run; each changed verdict was read by hand. Answers that first doubt and then invent a summary anyway now count as wrong (one such answer, by the plain model on 0.2.13, had been counted as right). Only the automatic counts change (uncensored Flash-Next 96 to 97, Gemma 31B 95 to 96, Qwen 27B 89 to 91, Sonnet 5.5 medium 96 to 97); passed_after_reading and the diagram stay the same, because those answers had already been counted by hand.",
+  "passed_automatic_before": {
+   "liber": 96,
+   "gemma31": 95,
+   "qwen27": 89,
+   "sonnet55-medium": 96
   }
  }
 }

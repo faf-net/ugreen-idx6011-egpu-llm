@@ -17,10 +17,10 @@ Strata can run a model that does not fit into VRAM and RAM together: what the ex
 | read from the NVMe for that prompt | 0.04 GB | 19.6 GB | 61.3 GB |
 | follow-up question after the 58K text (tok/s) | 55.6 | 35.1 | 21.3 |
 | RAM available after loading, uncensored | 7.7 GiB | 2.4 GiB | 2.3 GiB |
-| task set, 102 graded tasks (original / uncensored) | 96 / 96 | 95 / 96 | not run |
+| task set, 102 graded tasks (original / uncensored) | 96 / 97 | 95 / 96 | not run |
 | task set, wall time (original / uncensored) | 22.0 / 23.3 min | 35.1 / 36.6 min | – |
 
-- **No gain in quality.** On my German task set UD-IQ4_XS passes as many tasks as the IQ3_XXS file in use (one task either way is within the run-to-run spread), but needs about 55 % more time for the whole set.
+- **No gain in quality.** On my German task set UD-IQ4_XS passes one task fewer than the IQ3_XXS file in use with both models (95 and 96 against 96 and 97 after the re-grading of 3 Dec 2026; one task either way is within the run-to-run spread), but needs about 55 % more time for the whole set.
 - **UD-IQ4_XS is slower without touching the NVMe much while writing.** The bigger experts mean fewer of them fit into the card's cache, so more of them are computed from RAM on the CPU: −28 % decode. The NVMe only comes in on long prompts (19.6 GB read for 58K tokens).
 - **UD-Q4_K_XL reads from the NVMe on every answer**, 21–23 GB for 900 tokens, and writes at less than half the speed. With a smaller budget (35 GiB) more RAM stays free (10.2 GiB), but decode drops to 21 tok/s and one answer reads 41 GB.
 - **Memory gets too tight for a NAS.** With either bigger file only about 2.3 GiB of RAM stay available beside the NAS services; my rule for anything in daily use is at least 3 GiB.

@@ -6,6 +6,10 @@ In configs, scripts and file names the three versions of the model go by short n
 
 Newest first. Each release was measured against the one before it with the identical run config, only engine and control swapped. Summary table and chart: [README](../README.md#strata-releases-on-this-card).
 
+## Correction 3 Dec 2026: re-graded task counts
+
+The automatic check for questions about things that do not exist missed correct answers worded like "I know of no book … by Thomas Mann" or "there was no Nobel Prize in 1852", and it counted one answer as right that first doubts and then invents a summary anyway. I widened the pattern, ran it over every earlier run of the task set (all Strata runs of `faber`, `liber` and `velox` since 8 Nov 2026 and the comparison runs of other models) and read each changed verdict by hand. All task-set counts here, in the README and in `messen/daten/` are the re-graded ones; each changed data file keeps the old count under `regraded`. One task more: `liber` on 0.2.16 (own build and release), 0.2.17, 0.2.22, 0.2.23 and 0.2.24, `faber` on 0.2.17 and 0.2.23, the second baseline run of the switch test, the uncensored version in the NVMe test and Inkling 2 Mini in its first run. One task fewer: `faber` on 0.2.13. Where I had already counted such answers by hand (0.2.12 on 13 Nov, the cloud comparison), only the automatic count changes, not the result. No conclusion and no gate changes; the gaps between versions shift by one task at most.
+
 ## Follow-up 2 Dec 2026: Strata 0.2.24, tested and in use for three hours, then back to `0.2.23-xtx3`
 
 Engine and control 0.1.72; there is an engine package for the RX 7900 again. According to the release notes the Linux Qwen package for the RX 7900 was not run with a model before the release. For Flash-Next on this card there is nothing new (the changes concern Hy4-Flash, Inkling, NVIDIA and gfx12). In the source the old ggml overrides are gone; my patch applies unchanged.
@@ -16,7 +20,7 @@ Engine and control 0.1.72; there is an engine package for the RX 7900 again. Acc
 | the same runs: decode chat / agent, tokens/s | 73.5 / 78.6 | 76.5 / 87.0 (`0.2.24-xtx3`) |
 | in the format of the release notes, uncensored version: prose / 4K document, tokens/s | 66.0 / 67.4 | release 0.2.23: 64.7 / 65.1 · `0.2.24-xtx3`: 69.5 / 71.7 |
 | the same with the original | 70.1 / 71.3 | release 0.2.23: 69.4 / 73.1 · `0.2.24-xtx3`: 71.9 / 73.9 |
-| task set, passed of 102 | not graded | `liber` 96, `faber` 95 (`0.2.24-xtx3`, as on 0.2.23) |
+| task set, passed of 102 | not graded | `liber` 97, `faber` 95 (`0.2.24-xtx3`; on 0.2.23: 97 and 96) |
 
 - **Against the build in use, `0.2.23-xtx3`:** reading equal (`liber` 16K / 58K / 128K: 2,402 / 3,486 / 3,632 against 2,409 / 3,500 / 3,636 tokens/s; 32K alternating directly 3,318 against 3,304), image input, tool call, control vector and all hidden numbers as before; 250,000 tokens in 70.9 to 71.8 s; self-rescue; 90 minutes of continuous load with 1,330 requests and no errors, 190 of 190 hidden numbers. Switched over on 2 Dec 2026, 15:08.
 - **Slow loads:** in the release test the 0.2.24 package wrote only 49.6 and 50.6 instead of 64.2 tokens/s in two of three loads (first measurement per load), the package with engine 0.1.69 64.8 to 65.9 in the loads in between. Over the day 6 of 39 loads with engine 0.1.72 wrote 14 to 24 % slower in most of their answers (release package 2 of 13, my build 4 of 26), 0 of 27 with engines 0.1.69 and 0.1.70 in the same sessions. In these loads MTP acceptance and reading are the same as in the fast ones; where power was measured, the card drew less while writing (about 176 instead of about 190 W). The one engine thread Strata does not pin sat on the E-cores 11 to 13 almost every time, in one slow load on core 0, and on the low-power cores 14 and 15 only in fast loads; so those cores do not explain it. Reported to Strata in [#7694](https://github.com/Niko1221/Strata/issues/7694).
@@ -34,11 +38,11 @@ Control 0.1.70; for Linux and the RX 7900 the release ships no new engine packag
 | the same runs: decode chat / agent, tokens/s | 71.3 / 80.9 | 81.8 / 83.6 (`0.2.23-xtx3`) |
 | one round at full power: prompt 4K / 16K / 32K | 848 / 2,002 / 2,431 | 1,668 / 2,529 / 3,220 |
 | prompt of 128,000 / 250,000 tokens, hidden number in the middle | not measured (the same engine as 0.2.22: 54 / 104 s) | 33 / 76 s (`faber` and `liber`) |
-| task set, passed of 102 | not graded | `faber` 95, `liber` 96 (`0.2.23-xtx3`) |
+| task set, passed of 102 | not graded | `faber` 96, `liber` 97 (`0.2.23-xtx3`) |
 
 - **#7075 on this CPU:** with the uncensored version, 16 requests per variant in four quiet rounds (plus one round at full power, not in the median): new build 68.4 tokens/s, the same build again 69.5 (A/A control), new build with `STRATA_DOT_X4=0` 69.4, `0.2.22-xtx3` 69.7; reading a prompt of about 12K at about 1,900 tokens/s in all of them. All four lie within 2 %, the A/A control alone at 1.7 %, the single requests overlap (64.6–70.9 against 66.8–73.7 tokens/s): no measurable effect; I do not set the switch (`checks/dotx4.json`).
 - **Against the build in use, `0.2.22-xtx3`:** reading the same (`liber` 4K / 16K / 58K / 128K: 776 / 2,451 / 3,505 / 3,628 against 776 / 2,422 / 3,468 / 3,605 tokens/s), image input, tool call, control vector and all hidden numbers as before.
-- **Checks:** task set `faber` 95, `liber` 96 (before 97 and 95, within ±2); 250,000 tokens in 70.9 to 72.1 s; self-rescue with `liber`; 90 minutes of continuous load with 1,323 requests without an error, 189 of 189 hidden numbers, available RAM never below 6.7 GiB. Switched over on 29 Nov 2026, 08:51; the acceptance test afterwards passed (`liber` 58K 3,440 and 3,378, 128K 3,537 tokens/s).
+- **Checks:** task set `faber` 96, `liber` 97 (before 97 and 96, within ±2); 250,000 tokens in 70.9 to 72.1 s; self-rescue with `liber`; 90 minutes of continuous load with 1,323 requests without an error, 189 of 189 hidden numbers, available RAM never below 6.7 GiB. Switched over on 29 Nov 2026, 08:51; the acceptance test afterwards passed (`liber` 58K 3,440 and 3,378, 128K 3,537 tokens/s).
 - **I now always repeat slow outliers.** In the gate test the uncensored version decoded once at 51.1 instead of about 63 tokens/s; in 32 further requests on the same build that did not happen again (64.6 to 72.7 tokens/s). In the depth series it read 128K once at 2,860 instead of about 3,500 tokens/s; three repeats gave 3,558, 3,532 and 3,457 (marked as repeats in `tiefe-20261129-0.2.23.jsonl`). I repeated the power measurement of the uncensored version: the first run showed 388 W at the UPS (card 227 W), 17 W more than on 26 Nov; repeated: 380 W (card 224 W).
 - Data: [`messen/daten/2026-11-29-strata-xtx-0.2.23/`](../messen/daten/2026-11-29-strata-xtx-0.2.23/) (README inside).
 
@@ -53,7 +57,7 @@ Engine and control 0.1.69. For one card the release changes nothing in the Qwen 
 | same runs: decode chat / agent, tokens/s | 74.7 / 79.3 | 79.3 / 83.3 (`0.2.22-xtx3`) |
 | one round at full power: prompt 4K / 16K / 32K | 844 / 1,995 / 2,320 | 1,601 / 2,517 / 3,047 |
 | prompt of 128,000 / 250,000 tokens, hidden number in the middle | 54 / 104 s | 38 / 79 s (`faber`), 35 / 77 s (`liber`); release 0.2.21: 47 / 103 s |
-| task set, passed of 102 | not graded | `faber` 97, `liber` 95 (`0.2.22-xtx3`) |
+| task set, passed of 102 | not graded | `faber` 97, `liber` 96 (`0.2.22-xtx3`) |
 
 - **The sampling block.** My agent sends neither a temperature nor a reasoning effort in its main loop. On 0.2.22 its requests would therefore have run at temperature 1.0. Both run configs now carry `"sampling": {"temperature": 0}` ([`konfig/strata-xtx-0.2.22/`](../konfig/strata-xtx-0.2.22/)); requests shaped like my agent's then answer as on 0.2.21 (`checks/sampling-7070.json`, `checks/agent-sampling-7070.json`). A request that names its own sampling still gets it.
 - **A false alarm.** In the first gate test against `0.2.21-xtx3` the uncensored version decoded at 49.8 and 51.2 tokens/s in one load of the new build (65 to 67 otherwise), the median fell below the gate, and I did not switch. A loads test, the #7070 test and the task set seemed to point the same way (2 to 6 % slower, the injection task si-2 lost once). The source diff offered no mechanism, so I swapped engine and control crosswise, steered, 16 requests per variant, twice, with the old pair twice as an A/A control: all variants within 98 to 105 % of each other. The second run was 15 % slower across all variants, because the NAS was short of memory at the time (about 5 GiB in swap); the slow single loads of the night came from the same pressure and hit the old build too. si-2 with 30 fresh reads per build: 28 of 30 on `0.2.21-xtx3`, 29 of 30 on `0.2.22-xtx3`. An independent second review of the raw data and the source came to the same result.
@@ -140,7 +144,7 @@ Engine and control 0.1.64. The gfx1100 defaults are still unchanged in the relea
 - **My own build reads about twice as fast,** measured in three alternating runs, each engine loaded fresh and the order swapped every round. At full card power (one round): 787 / 1,396 / 1,382 against 1,571 / 2,478 / 2,850 tokens/s. Over the context depth it reads within 3 % of `xtx-2` on 0.2.17.
 - **Decode:** in `strata_bench.py` the own build was faster in all three rounds, by 9 to 10 % in the chat part and 4 to 12 % in the agent part. Long answers: 67.8 tokens/s with the original, 68.5 with the uncensored version; the slower long answers of the uncensored version on 0.2.17 (64.3) did not come back.
 - **Needles:** at 32K and 128K in 10, 50 and 90 % depth and at 250K in the middle the hidden number was found every time, on the release and on the own build with both models.
-- **Task set:** `faber` 96, `liber` 97 of 102 on the own build (on 0.2.17: 95 and 97). The release was not graded.
+- **Task set:** `faber` 96, `liber` 97 of 102 on the own build (on 0.2.17: 96 and 98). The release was not graded.
 - **Before adoption (21 Nov):** comparison with the build in use, equally fast (`liber` at 58K 3,208 against 3,203 tokens/s); a 90-minute endurance run with `liber` (1,260 requests, no error, 180 of 180 hidden numbers found, no non-finite values in the engine log); self-rescue with `liber`. In use since 22 Nov 2026, 10:34.
 - `standard-v1` ran for the package and for the Docker image and is part of the raw data.
 
@@ -156,13 +160,13 @@ Engine and control 0.1.63. The gfx1100 defaults are still unchanged in the relea
 | `strata_bench.py --long`, 3 alternating runs: prompt 4K / 16K / 32K, tokens/s | 785 / 1,390 / 1,352 | 1,576 / 2,481 / 2,848 (own build on 0.2.17) |
 | same runs: decode chat / agent, tokens/s | 67.9 / 72.1 | 77.7 / 80.9 (own build on 0.2.17) |
 | 250,000-token prompt, hidden number in the middle | 206.9 s | 82.1 s (own build, `faber`), 83.8 s (`liber`) |
-| task set, passed of 102 | not graded | `faber` 95, `liber` 97 (own build on 0.2.17) |
+| task set, passed of 102 | not graded | `faber` 96, `liber` 98 (own build on 0.2.17) |
 
 - **On this card the release is as fast as 0.2.16.** The pairs are 0.7 tokens/s apart in decode; prompt reading in `strata_bench.py` is within 3 % of 0.2.16.
 - **My own build reads about twice as fast again,** measured in three alternating runs, each engine loaded fresh and the order swapped every round. At full card power (one round): 785 / 1,396 / 1,362 against 1,643 / 2,476 / 2,854 tokens/s. Over the context depth it reads 5 to 11 % more from 65K on than `xtx-1` did on 0.2.16 two days earlier; I attribute that to the larger buffer, but it is one series per build, not an alternating comparison.
 - **Decode:** in `strata_bench.py` the own build was faster in all three rounds, by 5 to 15 % in the chat part and 8 to 13 % in the agent part, more than on 0.2.16. In the other series I do not see that: before adoption it wrote as fast as the build in use, and with long answers the uncensored version even wrote more slowly than on 19 Nov (64.3 against 67.4 tokens/s), the original faster (70.2 against 68.3). I am keeping an eye on it.
 - **Needles:** at 32K and 128K in 10, 50 and 90 % depth and at 250K in the middle the hidden number was found every time, on the release and on the own build with both models.
-- **Task set:** `faber` 95, `liber` 97 of 102 on the own build (on 0.2.16: 97 and 96). The release was not graded this time; on 0.2.16 it scored the same as the own build.
+- **Task set:** `faber` 96, `liber` 98 of 102 on the own build (on 0.2.16: 97 and 97). The release was not graded this time; on 0.2.16 it scored the same as the own build.
 - **Before adoption (20 Nov):** comparison with the build in use, equally fast with both models (`liber` at 58K 3,200 against 3,201 tokens/s); a 90-minute endurance run with `liber` (1,267 requests, no error, 181 of 181 hidden numbers found, no non-finite values in the engine log); self-rescue with both models. In use from 20 Nov 2026, 22:16, to 22 Nov 2026, 10:34.
 - `standard-v1` ran for the package and for the Docker image and is part of the raw data.
 
@@ -178,13 +182,13 @@ Engine and control 0.1.62. The release brings Strata's own engine code (without 
 | `strata_bench.py --long`, 3 alternating runs: prompt 4K / 16K / 32K, tokens/s | 783 / 1,357 / 1,321 | 1,645 / 2,295 / 2,650 (own build on 0.2.16) |
 | same runs: decode chat / agent, tokens/s | 69.6 / 72.3 | 72.5 / 81.7 (own build on 0.2.16) |
 | 250,000-token prompt, hidden number in the middle | 204.5 s | 87.6 s (own build, `faber`), 88.7 s (`liber`) |
-| task set `liber`, passed of 102 | 96 | 96 (own build on 0.2.16) |
+| task set `liber`, passed of 102 | 97 | 97 (own build on 0.2.16) |
 
 - **On this card the release is as fast as 0.2.15.** The pairs are 1.6 tokens/s apart in decode, which is the scatter of this test. Prompt reading sits where it has been since 0.2.14.
 - **On the new base my own build still reads about twice as fast.** Measured in the same three alternating runs, each engine loaded fresh and the order swapped every round. The full card profile (one round) shows the same picture: 783 / 1,392 / 1,382 against 1,639 / 2,352 / 2,639 tokens/s.
 - **Decode is equal to slightly faster.** In `strata_bench.py` the own build came out a little above the release in all three rounds in the chat part, and in two of three in the agent part. In the other series (decode after a long prompt, continuous writing) I see no difference.
 - **Needles:** at 32K and 128K in 10, 50 and 90 % depth and at 250K in the middle the hidden number was found every time, on the own build with both models.
-- **Task set:** `liber` passes 96 of 102 on the release and on the own build alike, `faber` 97 on the own build. I repeated six tasks five times each, with the same picture on both: two the model passes sometimes, four never. Depending on the run that makes 96 to 98 (on 0.2.15 it was 98).
+- **Task set:** `liber` passes 97 of 102 on the release and on the own build alike, `faber` 97 on the own build. I repeated six tasks five times each, with the same picture on both: two the model passes sometimes, four never. Depending on the run that makes 96 to 98 (on 0.2.15 it was 98).
 - `standard-v1` ran for the package and for the Docker image and is part of the raw data.
 
 **The own build.** Since the evening of 18 Nov 2026 the switches from the follow-up below are no longer in the run config but in the code: on a single RX 7900 XTX under Linux strata-xtx sets them by itself (a table of 27 switches; the engine newly sets 26 of them, one is already on in the release). It first ran on the base of 0.2.15 and from 19 to 20 Nov 2026 on 0.2.16, for `liber` and `faber` (then on 0.2.17 and 0.2.18, and as `0.2.19-xtx3` with Strata's chunk switch on 0.2.19, see above). Before moving to the new base I checked again: speed with and without the table, tool call, image input and control vector, the task set, a 90-minute endurance run with `liber` (1,232 requests, no error, 176 of 176 hidden numbers found) and the self-rescue with both models (after non-finite values from Strata's fault injection the request that triggers it ends with an error itself, HTTP 503; the server starts the engine once more without the table and answers the following requests). For the build the new folder layout and the build options of the official script had to be followed. Prompt reading is equally fast on both bases.
@@ -200,7 +204,7 @@ Not a new release but a different run config: 28 environment switches that the s
 | reading 4K / 16K / 58K | 789 / 1,406 / 1,341 | 1,632 / 2,365 / 3,048 tok/s |
 | decode chat / agent | 65.6 / 75.8 | 72.5 / 82.4 tok/s |
 | reading 250,000 tokens, `liber` / `faber` | 201 s / 205 s | 90 s / 87 s |
-| task set, passed of 102 (two runs) | 98 / 97 | 98 / 97 |
+| task set, passed of 102 (two runs) | 98 / 98 | 98 / 97 |
 | 90 minutes of continuous load | – | 1,232 requests, no error |
 
 Strata describes 16 of the 28 switches in its own documentation and leaves them off on this card generation on purpose, because the rounding changes; 12 are not described. Since then the test of every new release also checks `liber` on the new engine; whether an engine still knows the 28 names is what `messen/schalter_pruefen.py` tells. Figures, limits and the way back: [schalter.md](schalter.md). Raw data: `messen/daten/2026-11-18-prompt-switches/`.
@@ -243,7 +247,7 @@ No Docker image run this time, the `0.2.14-rocm-gfx110x` image was not published
 
 ## Follow-up 9 Nov 2026: Strata 0.2.13, and without the gfx1100 table the Docker image reads 16K prompts 35 % slower
 
-Engine 0.1.59 `hip-rx7900` with control 0.1.59 against 0.2.12, identical run config (`konfig/strata-0.2.12/`), NAS services running. **0.2.13 is equal to 0.2.12 here**: same-session pairs 60.0 against 60.7 tok/s decode, `standard-v1` on the package complete with 12/12 (short decode / 4K / 16K: 67.7 / 799 / 1,203), `strata_bench.py --long` 4K / 16K / 32K at 782 / 1,203 / 1,217, needles 7/7 to 250K (238 s at 250K). My task set: 97 of 102 against 98 for 0.2.12, one code task flipped, 1,381 s against 1,430 s. This NAS stays on 0.2.12 for now.
+Engine 0.1.59 `hip-rx7900` with control 0.1.59 against 0.2.12, identical run config (`konfig/strata-0.2.12/`), NAS services running. **0.2.13 is equal to 0.2.12 here**: same-session pairs 60.0 against 60.7 tok/s decode, `standard-v1` on the package complete with 12/12 (short decode / 4K / 16K: 67.7 / 799 / 1,203), `strata_bench.py --long` 4K / 16K / 32K at 782 / 1,203 / 1,217, needles 7/7 to 250K (238 s at 250K). My task set: 96 of 102 against 98 for 0.2.12; one code task flipped, and an answer about an invented book that first doubts and then invents a summary anyway now counts as wrong; 1,381 s against 1,430 s. This NAS stays on 0.2.12 for now.
 
 **The unchanged Docker image `0.2.13-rocm-gfx110x` no longer uses the gfx1100 hipBLASLt table.** The engine logs that the table is in the package and off by default; the release notes name only Windows for this. On Linux it costs 14 % at 4K and 35 % at 16K prompt reading (649 and 769 instead of 756 and 1,186 tok/s with the 0.2.12 image). `-e STRATA_HIPBLASLT_TABLE=on` brings it back (766 / 1,193). If you run the image on an RX 7900, set that variable. My run config sets `STRATA_HIPBLASLT_TUNING` explicitly and is not affected. Raw data: `messen/daten/2026-11-09-v0.2.13/`, sent to Strata as [issue #5666](https://github.com/Niko1221/Strata/issues/5666).
 

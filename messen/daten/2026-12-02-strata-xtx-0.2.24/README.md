@@ -43,7 +43,7 @@ In the release test the 0.2.24 package also read a prompt of 251,626 tokens in 1
 |---|---|
 | comparison with `0.2.23-xtx3`, two rounds | reading equal (steered 16K / 58K / 128K in round 2: 2,402 / 3,486 / 3,632 against 2,409 / 3,500 / 3,636), all hidden numbers found, image input, tool call and control vector as before, no error lines |
 | 32K alternating with `0.2.23-xtx3` | steered 3,318 against 3,304, plain 3,328 against 3,334 tokens/s |
-| task set, 102 graded tasks | steered 96, plain 95 (as on 0.2.23) |
+| task set, 102 graded tasks | steered 97, plain 95 (on 0.2.23: 97 and 96) |
 | 250K prompt | 70.9 to 71.8 s, the hidden number found every time |
 | self-rescue, steered | passed |
 | 90 minutes of continuous load, steered | 1,330 requests, 0 errors, 190 of 190 hidden numbers, no non-finite values |

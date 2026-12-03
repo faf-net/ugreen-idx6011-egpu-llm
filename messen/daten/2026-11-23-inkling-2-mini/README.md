@@ -15,14 +15,14 @@ Strata 0.2.19 added a third model with an engine of its own, Thinking Machines' 
 | SQ-20, 128K: prompt of 105K tokens | HTTP 503 (out of video memory) | HTTP 503 | read, 620 tokens/s |
 | SQ-20, 256K: decode | 19–20 | – | 3.2 (run stopped) |
 | SQ-15 / SQ-10, 256K | every prompt HTTP 503 | every prompt HTTP 503 or timeout | not run |
-| task set, 102 graded tasks | 93 | 94 | not run |
+| task set, 102 graded tasks | 94 | 94 | not run |
 | RAM available after loading | 51 GiB | 50 GiB | 48 GiB |
 
 For comparison, the uncensored Flash-Next in the same sessions: decode 63 to 66 tokens/s, 16K at 2,385 to 2,406 and 105K at 3,401 to 3,421 tokens/s, hidden number found every time, 97 of 102 tasks, 7.8 GiB RAM available.
 
 - **With all experts on the card (0.2.19, setup's split) Inkling writes faster than Flash-Next** and leaves the NAS's RAM almost untouched. But the KV state grows on the card with the prompt, and at about 100K tokens the engine runs out of video memory (`kv grow v: out of memory` in the engine log); the request ends with HTTP 503. The smaller packs SQ-15 and SQ-10 with 256K context failed on every prompt.
 - **Leaving room for the KV costs speed.** With a split computed for 21 instead of 24 GiB the same pack writes at 28 to 34 tokens/s and still fails at 105K. Strata 0.2.20 plans the growing KV in (on HIP the KV stays in video memory) and moves experts to RAM: now 105K is read without an error, but the CPU computes the experts in RAM, and decode drops to 9.5 tokens/s, with 256K context to 3.2.
-- **Quality and language:** 93 and 94 of 102 tasks (Flash-Next: 97 and 98), weaker on context and tool tasks; in an agent run over 12 files (about 45K tokens) it gave no final answer. On 0.2.19 it missed the hidden number in 6 of the 12 prompts it read. In my German agent tasks 15 of 27 answers used replacement spellings for umlauts (ue for ü) and twice an English word slipped in. German has to be excellent for me, so that alone rules it out.
+- **Quality and language:** 94 of 102 tasks in both runs (Flash-Next: 97 and 98), weaker on context and tool tasks; in an agent run over 12 files (about 45K tokens) it gave no final answer. On 0.2.19 it missed the hidden number in 6 of the 12 prompts it read. In my German agent tasks 15 of 27 answers used replacement spellings for umlauts (ue for ü) and twice an English word slipped in. German has to be excellent for me, so that alone rules it out.
 - **What I did not measure:** the task set and the German tasks on 0.2.20 (at 9.5 tokens/s they would have taken hours, and the speed had already answered the question), the remaining 256K variants on 0.2.20, `--kv-offload on`.
 
 My conclusion for this machine: Inkling can be fast or reach long contexts, but on a 24 GB card next to the NAS services not both, and its German is not good enough. Flash-Next stays. The engine is young; I will measure it again when a release changes it.

@@ -39,7 +39,7 @@
    "deutsch_blind_60": 47,
    "sekunden_114_aufgaben": 1622,
    "token_114_aufgaben": 87007,
-   "hinweis": "Fakten von Hand nachkorrigiert (eine richtige Antwort, die die automatische Prüfung nicht erkennt)"
+   "hinweis": "Bis 03.12.2026 Fakten von Hand nachkorrigiert (eine richtige Antwort, die die automatische Prüfung nicht erkannte); seit der erweiterten Prüfung erkennt sie die Antwort selbst, die Summe bleibt gleich"
   },
   "qwen35": {
    "modell": "Qwen3.5-35B-A3B Q4_K_M (Datei aus UGOS), llama.cpp Vulkan, ganz im VRAM, 128K Kontext",

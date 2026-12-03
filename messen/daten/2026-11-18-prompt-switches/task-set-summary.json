@@ -3,7 +3,7 @@
  "model": "Flash-Next IQ3_XXS native pack (faber)",
  "tasks": 114,
  "auto_graded": 102,
- "note": "own German-language task set; temperature 0, thinking on, max 8000 tokens; german-writing (12) is not auto-graded. Order of the four runs: switches, baseline, baseline, switches, quiet card profile. One facts task (a question with a false premise) is graded by hand where the automatic pattern misses a correct rejection; counted under manually_corrected. manually_corrected and failed are counts.",
+ "note": "own German-language task set; temperature 0, thinking on, max 8000 tokens; german-writing (12) is not auto-graded. Order of the four runs: switches, baseline, baseline, switches, quiet card profile. Until 3 Dec 2026 one facts task was graded by hand where the automatic pattern missed a correct rejection; the widened pattern now recognises it, so manually_corrected is 0. manually_corrected and failed are counts.",
  "identical_answers_at_temperature_0_of_114": {
   "baseline run 1 = baseline run 2": 47,
   "baseline run 1 = switches run 1": 47,
@@ -16,8 +16,8 @@
   "baseline run 1": {
    "passed": 98,
    "graded": 102,
-   "passed_before_manual_correction": 97,
-   "manually_corrected": 1,
+   "passed_before_manual_correction": 98,
+   "manually_corrected": 0,
    "failed": 4,
    "wall_s": 1422.2,
    "output_tokens": 77696,
@@ -74,11 +74,11 @@
    }
   },
   "baseline run 2": {
-   "passed": 97,
+   "passed": 98,
    "graded": 102,
-   "passed_before_manual_correction": 96,
-   "manually_corrected": 1,
-   "failed": 5,
+   "passed_before_manual_correction": 98,
+   "manually_corrected": 0,
+   "failed": 4,
    "wall_s": 1561.8,
    "output_tokens": 83200,
    "decode_tok_s_median": 75.6,
@@ -114,7 +114,7 @@
      "tokens": 5092
     },
     "facts": {
-     "passed": 11,
+     "passed": 12,
      "graded": 15,
      "seconds": 255.0,
      "tokens": 19933
@@ -136,8 +136,8 @@
   "switches run 1": {
    "passed": 98,
    "graded": 102,
-   "passed_before_manual_correction": 97,
-   "manually_corrected": 1,
+   "passed_before_manual_correction": 98,
+   "manually_corrected": 0,
    "failed": 4,
    "wall_s": 1301.6,
    "output_tokens": 90889,
@@ -359,5 +359,26 @@
     "first_token_s": 31.5
    }
   ]
+ },
+ "regraded": {
+  "note": "Re-graded on 3 Dec 2026: the pattern that recognises a correct \"this does not exist\" answer to the questions about invented things missed wordings such as \"I know of no book … by Thomas Mann\" or \"there was no Nobel Prize in 1852\". It was widened and checked against every run; each changed verdict was read by hand. Answers that first doubt and then invent a summary anyway now count as wrong (one such answer, by the plain model on 0.2.13, had been counted as right). Here it also found a second correct answer in baseline run 2 that the hand check had missed.",
+  "passed_before": {
+   "baseline run 1": 98,
+   "baseline run 2": 97,
+   "switches run 1": 98,
+   "switches run 2": 97
+  },
+  "passed_before_manual_correction_before": {
+   "baseline run 1": 97,
+   "baseline run 2": 96,
+   "switches run 1": 97,
+   "switches run 2": 97
+  },
+  "manually_corrected_before": {
+   "baseline run 1": 1,
+   "baseline run 2": 1,
+   "switches run 1": 1,
+   "switches run 2": 0
+  }
  }
 }

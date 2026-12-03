@@ -17,10 +17,10 @@ Strata kann ein Modell betreiben, das nicht ganz in VRAM und RAM passt: Was der 
 | dafür von der NVMe gelesen | 0,04 GB | 19,6 GB | 61,3 GB |
 | Folgefrage nach dem 58K-Text (Token/s) | 55,6 | 35,1 | 21,3 |
 | RAM verfügbar nach dem Laden, unzensiert | 7,7 GiB | 2,4 GiB | 2,3 GiB |
-| Aufgabensatz, 102 bewertete Aufgaben (Original / unzensiert) | 96 / 96 | 95 / 96 | nicht gemessen |
+| Aufgabensatz, 102 bewertete Aufgaben (Original / unzensiert) | 96 / 97 | 95 / 96 | nicht gemessen |
 | Aufgabensatz, Laufzeit (Original / unzensiert) | 22,0 / 23,3 min | 35,1 / 36,6 min | – |
 
-- **Kein Qualitätsgewinn.** In meinem deutschen Aufgabensatz besteht UD-IQ4_XS so viele Aufgaben wie die IQ3_XXS-Datei im Betrieb (eine Aufgabe mehr oder weniger liegt in der Streuung zwischen zwei Läufen), braucht für den ganzen Satz aber rund 55 % länger.
+- **Kein Qualitätsgewinn.** In meinem deutschen Aufgabensatz besteht UD-IQ4_XS mit beiden Modellen eine Aufgabe weniger als die IQ3_XXS-Datei im Betrieb (95 und 96 gegen 96 und 97 nach der Neubewertung vom 03.12.2026; eine Aufgabe mehr oder weniger liegt in der Streuung zwischen zwei Läufen), braucht für den ganzen Satz aber rund 55 % länger.
 - **UD-IQ4_XS ist langsamer, ohne beim Schreiben viel von der NVMe zu lesen.** Die größeren Experten passen seltener in den Cache der Karte, mehr davon werden aus dem RAM auf der CPU gerechnet: −28 % beim Schreiben. Die NVMe kommt erst bei langen Prompts ins Spiel (19,6 GB für 58K Token).
 - **UD-Q4_K_XL liest bei jeder Antwort von der NVMe**, 21–23 GB für 900 Token, und schreibt mit weniger als halbem Tempo. Mit kleinerem Budget (35 GiB) bleibt mehr RAM frei (10,2 GiB), das Schreiben fällt aber auf 21 Token/s, und eine Antwort liest 41 GB.
 - **Der Arbeitsspeicher wird für ein NAS zu knapp.** Mit beiden größeren Dateien bleiben neben den NAS-Diensten nur rund 2,3 GiB RAM verfügbar; meine Regel für den Alltagsbetrieb sind mindestens 3 GiB.

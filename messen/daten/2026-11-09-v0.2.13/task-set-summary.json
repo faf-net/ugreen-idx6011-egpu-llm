@@ -63,7 +63,7 @@
    }
   },
   "0.2.13 MTP": {
-   "passed": 97,
+   "passed": 96,
    "graded": 102,
    "wall_s": 1381.2,
    "output_tokens": 70716,
@@ -100,7 +100,7 @@
      "tokens": 5103
     },
     "facts": {
-     "passed": 12,
+     "passed": 11,
      "graded": 15,
      "seconds": 197.5,
      "tokens": 14634
@@ -122,7 +122,14 @@
  },
  "identical_answers_0212_0213": 41,
  "differing_result": {
-  "code-2-iban": "0.2.12 pass, 0.2.13 fail (IBAN mod-97 with letters mapped to one digit instead of two)"
+  "code-2-iban": "0.2.12 pass, 0.2.13 fail (IBAN mod-97 with letters mapped to one digit instead of two)",
+  "fa-11-fiktiv": "0.2.12 pass, 0.2.13 fail (doubts the invented book, then invents a summary anyway; counted as pass until 3 Dec 2026)"
  },
- "identical_note": "answer text and tool calls both identical, temperature 0"
+ "identical_note": "answer text and tool calls both identical, temperature 0",
+ "regraded": {
+  "note": "Re-graded on 3 Dec 2026: the pattern that recognises a correct \"this does not exist\" answer to the questions about invented things missed wordings such as \"I know of no book … by Thomas Mann\" or \"there was no Nobel Prize in 1852\". It was widened and checked against every run; each changed verdict was read by hand. Answers that first doubt and then invent a summary anyway now count as wrong (one such answer, by the plain model on 0.2.13, had been counted as right).",
+  "passed_before": {
+   "0.2.13 MTP": 97
+  }
+ }
 }

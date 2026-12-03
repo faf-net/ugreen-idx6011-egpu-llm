@@ -3,14 +3,14 @@
  "model": "Flash-Next IQ3_XXS native pack (faber)",
  "tasks": 114,
  "auto_graded": 102,
- "note": "own German-language task set; temperature 0, thinking on, max 8000 tokens; german-writing (12) is not auto-graded; 0.2.12 run of 13 Nov, 0.2.14 run of 16 Nov (night after the release test), same run config. One facts task (a question with a false premise) is graded by hand where the automatic pattern misses a correct rejection; counted under manually_corrected. manually_corrected and failed are counts.",
+ "note": "own German-language task set; temperature 0, thinking on, max 8000 tokens; german-writing (12) is not auto-graded; 0.2.12 run of 13 Nov, 0.2.14 run of 16 Nov (night after the release test), same run config. Until 3 Dec 2026 one facts task was graded by hand where the automatic pattern missed a correct rejection; the widened pattern now recognises it, so manually_corrected is 0 and the totals stay the same. manually_corrected and failed are counts.",
  "identical_answers_at_temperature_0": 41,
  "runs": {
   "0.2.12 MTP": {
    "passed": 96,
    "graded": 102,
-   "passed_before_manual_correction": 95,
-   "manually_corrected": 1,
+   "passed_before_manual_correction": 96,
+   "manually_corrected": 0,
    "failed": 6,
    "wall_s": 1622.0,
    "output_tokens": 87007,
@@ -125,6 +125,15 @@
      "tokens": 591
     }
    }
+  }
+ },
+ "regraded": {
+  "note": "Re-graded on 3 Dec 2026: the pattern that recognises a correct \"this does not exist\" answer to the questions about invented things missed wordings such as \"I know of no book … by Thomas Mann\" or \"there was no Nobel Prize in 1852\". It was widened and checked against every run; each changed verdict was read by hand. Answers that first doubt and then invent a summary anyway now count as wrong (one such answer, by the plain model on 0.2.13, had been counted as right).",
+  "passed_before_manual_correction_before": {
+   "0.2.12 MTP": 95
+  },
+  "manually_corrected_before": {
+   "0.2.12 MTP": 1
   }
  }
 }

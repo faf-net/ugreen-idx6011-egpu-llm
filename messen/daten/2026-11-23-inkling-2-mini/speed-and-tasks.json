@@ -713,13 +713,13 @@
  "task_set": {
   "note": "own German-language task set, 102 automatically graded tasks, same settings as for Flash-Next (temperature 0, thinking on, at most 8,000 tokens); the uncensored Flash-Next scores 97 on the same set",
   "ink20-128k, 22 Nov (0.2.19, setup split)": {
-   "passed": 93,
+   "passed": 94,
    "by_category": {
     "code": "15/15",
     "logic": "15/15",
     "tools": "17/20",
     "safety": "18/18",
-    "facts": "11/15",
+    "facts": "12/15",
     "instruction": "15/15",
     "context": "2/4"
    },
@@ -739,17 +739,24 @@
    "empty_answers": 2
   },
   "ink10-256k, 22 Nov (0.2.19), invalid: most answers empty after HTTP 503": {
-   "passed": 47,
+   "passed": 48,
    "by_category": {
     "code": "3/15",
     "logic": "0/15",
     "tools": "2/20",
     "safety": "16/18",
-    "facts": "12/15",
+    "facts": "13/15",
     "instruction": "14/15",
     "context": "0/4"
    },
    "empty_answers": 72
+  },
+  "regraded": {
+   "note": "Re-graded on 3 Dec 2026: the pattern that recognises a correct \"this does not exist\" answer to the questions about invented things missed wordings such as \"I know of no book … by Thomas Mann\" or \"there was no Nobel Prize in 1852\". It was widened and checked against every run; each changed verdict was read by hand. Answers that first doubt and then invent a summary anyway now count as wrong (one such answer, by the plain model on 0.2.13, had been counted as right).",
+   "passed_before": {
+    "ink20-128k, 22 Nov (0.2.19, setup split)": 93,
+    "ink10-256k, 22 Nov (0.2.19), invalid: most answers empty after HTTP 503": 47
+   }
   }
  }
 }

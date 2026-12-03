@@ -30,12 +30,12 @@ Stahlblau ist Strata 0.2.14 wie ausgeliefert, Bernstein dieselbe Engine mit den 
 | Schreiben im Chat, Token/s | 65,6 | 72,5 | +11 % |
 | Schreiben im Agent-Test, Token/s | 75,8 | 82,4 | +9 % |
 | Leistungsaufnahme der Karte, Mittel über den ganzen Testlauf | 207 W | 201 W | gleich |
-| Aufgabensatz, bestanden von 102 (zwei Läufe) | 98 / 97 | 98 / 97 | gleich |
+| Aufgabensatz, bestanden von 102 (zwei Läufe) | 98 / 98 | 98 / 97 | gleich |
 | Karte im Leerlauf, Modell geladen | 16,0 W | 16,2 W | gleich |
 
 - **Das Einlesen wird je nach Länge 68 bis 127 % schneller, das Schreiben rund 10 %.**
 - **Strom: im Mittel gleich, beim Einlesen selbst mehr.** Über den ganzen Testlauf gemittelt zieht die Karte gleich viel. Während des Einlesens sind es mit den Schaltern 25 bis 30 W mehr (267 bis 270 W ohne, 292 bis 300 W mit, am 18.11.2026 im Wechsel gemessen). Weil das Einlesen nur halb so lange dauert, ist die Energie je gelesenem Token trotzdem rund halb so hoch: 0,037 bis 0,047 gegen 0,070 bis 0,087 Wh je 1.000 Token. An der Steckdose schwankt die Leistung beim Einlesen zwischen den Läufen so stark, dass ich dafür keine feste Zahl nenne.
-- **Die Qualität bleibt gleich.** Mein Aufgabensatz (114 Aufgaben auf Deutsch, 102 automatisch bewertet) kommt in beiden Varianten auf 98 und 97. Dieselben vier Aufgaben scheitern in allen vier Läufen.
+- **Die Qualität bleibt gleich.** Mein Aufgabensatz (114 Aufgaben auf Deutsch, 102 automatisch bewertet) kommt ohne Schalter auf 98 und 98, mit Schaltern auf 98 und 97. Dieselben vier Aufgaben scheitern in allen vier Läufen; der eine zusätzliche Fehler ist eine Logikaufgabe im zweiten Lauf mit Schaltern.
 - **Nicht bitgleich, aber das ist die Engine ohnehin nicht.** Zwei der Schalter (`STRATA_HIP_WMMA`, `STRATA_SELECT_WMMA`) gelten als nicht bitgleich. Bei Temperatur 0 sind zwischen zwei Läufen ohne Schalter 47 von 114 Antworten identisch, zwischen zwei Läufen mit Schaltern 51.
 - Vier weitere Argumente, die ich probiert habe (`--adapt-every 1 --adapt-swaps 32 --mtp-q4 all --mtp-window 4096`), bringen nichts, was sich vom Rauschen trennen lässt. Ich habe sie weggelassen.
 

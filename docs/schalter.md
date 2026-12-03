@@ -30,12 +30,12 @@ Steel blue is Strata 0.2.14 as shipped, amber is the same engine with the 28 swi
 | chat decode, tok/s | 65.6 | 72.5 | +11 % |
 | agent decode, tok/s | 75.8 | 82.4 | +9 % |
 | card power, mean over the whole test run | 207 W | 201 W | same |
-| task set, passed of 102 (two runs) | 98 / 97 | 98 / 97 | same |
+| task set, passed of 102 (two runs) | 98 / 98 | 98 / 97 | same |
 | card idle, model loaded | 16.0 W | 16.2 W | same |
 
 - **Reading gets 68 to 127 % faster depending on length, decode about 10 %.**
 - **Power: the same on average, more while reading.** Averaged over the whole test run the card draws the same. While it reads, it draws 25 to 30 W more with the switches (267 to 270 W without, 292 to 300 W with, measured alternating on 18 Nov 2026). Because reading takes only half as long, the energy per token read is still about half: 0.037 to 0.047 against 0.070 to 0.087 Wh per 1,000 tokens. At the wall the power while reading varies so much between runs that I give no fixed number for it.
-- **Quality stays the same.** My task set (114 tasks in German, 102 auto-graded) scores 98 and 97 in both variants. The same four tasks fail in all four runs.
+- **Quality stays the same.** My task set (114 tasks in German, 102 auto-graded) scores 98 and 98 without and 98 and 97 with the switches. The same four tasks fail in all four runs; the one extra miss is a logic task in the second run with switches.
 - **Not bit-identical, but neither is the engine.** Two of the switches (`STRATA_HIP_WMMA`, `STRATA_SELECT_WMMA`) are known not to be bit-identical. At temperature 0, 47 of 114 answers are identical between two runs without switches and 51 between two runs with them.
 - Four more arguments I tried (`--adapt-every 1 --adapt-swaps 32 --mtp-q4 all --mtp-window 4096`) add nothing I can separate from noise. I left them out.
 

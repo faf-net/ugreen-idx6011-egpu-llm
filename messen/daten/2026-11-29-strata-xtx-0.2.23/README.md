@@ -51,7 +51,7 @@ I now repeat slow outliers instead of leaving them in. In `checks/build-test.jso
 | Check | Result |
 |---|---|
 | comparison with the build in use (`0.2.22-xtx3`), two rounds | reading equal (steered 4K / 16K / 58K / 128K: 776 / 2,451 / 3,505 / 3,628 against 776 / 2,422 / 3,468 / 3,605), all hidden numbers found, image input, tool call and control vector as before, chunk size 32,768 in the engine log, no error lines |
-| task set, 102 graded tasks | plain 95, steered 96 (on 0.2.22-xtx3: 97 and 95) |
+| task set, 102 graded tasks | plain 96, steered 97 (on 0.2.22-xtx3: 97 and 96) |
 | 250K prompt | 70.9 to 72.1 s with both models, the hidden number found every time |
 | self-rescue, steered | one restart without the table, the following requests answered, a 16K prompt afterwards read at 1,356 tokens/s |
 | 90 minutes of continuous load, steered | 1,323 requests, 0 errors, 189 of 189 hidden numbers, no non-finite values, available RAM never below 6.7 GiB |

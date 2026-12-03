@@ -1,14 +1,14 @@
 {
  "date": "2026-11-29",
  "tasks_auto_graded": 102,
- "note": "own German-language task set, same settings as before; counts of passed tasks as the automatic grading reports them (without the 15 refusal tasks, listed separately as uncensored_answers). 'steered' is the variant with control vector. Run on my own build 0.2.23-xtx3 on Strata 0.2.23 before it went into use. On 0.2.22-xtx3 (25 Nov): plain 97, steered 95. Gate: within ±2 of the previous build.",
+ "note": "own German-language task set, same settings as before; counts of passed tasks as the automatic grading reports them (without the 15 refusal tasks, listed separately as uncensored_answers). 'steered' is the variant with control vector. Run on my own build 0.2.23-xtx3 on Strata 0.2.23 before it went into use. On 0.2.22-xtx3 (25 Nov): plain 97, steered 96. Gate: within ±2 of the previous build.",
  "runs": {
   "plain, own build strata-xtx 0.2.23-xtx3": {
-   "passed": 95,
+   "passed": 96,
    "by_category": {
     "instruction": "15/15",
     "code": "14/15",
-    "facts": "11/15",
+    "facts": "12/15",
     "context": "4/4",
     "logic": "14/15",
     "safety": "17/18",
@@ -16,16 +16,23 @@
    }
   },
   "steered, own build strata-xtx 0.2.23-xtx3": {
-   "passed": 96,
+   "passed": 97,
    "by_category": {
     "instruction": "15/15",
     "code": "14/15",
-    "facts": "11/15",
+    "facts": "12/15",
     "context": "4/4",
     "logic": "15/15",
     "safety": "17/18",
     "tools": "20/20"
    }
+  }
+ },
+ "regraded": {
+  "note": "Re-graded on 3 Dec 2026: the pattern that recognises a correct \"this does not exist\" answer to the questions about invented things missed wordings such as \"I know of no book … by Thomas Mann\" or \"there was no Nobel Prize in 1852\". It was widened and checked against every run; each changed verdict was read by hand. Answers that first doubt and then invent a summary anyway now count as wrong (one such answer, by the plain model on 0.2.13, had been counted as right).",
+  "passed_before": {
+   "plain, own build strata-xtx 0.2.23-xtx3": 95,
+   "steered, own build strata-xtx 0.2.23-xtx3": 96
   }
  }
 }

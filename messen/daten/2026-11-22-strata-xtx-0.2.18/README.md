@@ -47,7 +47,7 @@ Prompt reading stays within 3 % of 0.2.17 (21 Nov) at every depth, decode within
 |---|---|
 | comparison with the build in use (`xtx-2` on 0.2.17) | equally fast: steered 58K 3,208 against 3,203 tokens/s, 128K 3,294 and 3,297 against 3,292 and 3,236, decode 62.6 against 61.2; plain decode 61.8 against 64.5, one plain run read 58K at only 2,293 (the others 3,027 to 3,277) |
 | table switched off (`STRATA_GFX1100_DEFAULTS=0`) | 58K at 1,050 to 1,338 tokens/s, as slow as the release: the table in the code is what makes the difference |
-| task set, 102 graded tasks | plain 96, steered 97 (`task-set-summary.json`; on 0.2.17: 95 and 97) |
+| task set, 102 graded tasks | plain 96, steered 97 (`task-set-summary.json`; on 0.2.17: 96 and 98) |
 | self-rescue with injected non-finite values, steered | one restart without the table, the following requests answered, a 16K needle found afterwards |
 | 90 minutes of continuous load, steered | 1,260 requests, 0 errors, 180 of 180 hidden numbers found, no non-finite values in the engine log |
 | switch-over and acceptance (22 Nov) | passed; steered decode 60.1 and 60.4, 128K read at 3,271 tokens/s; plain decode 60.2 and 61.9 |

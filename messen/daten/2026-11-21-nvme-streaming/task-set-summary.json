@@ -30,12 +30,12 @@
    }
   },
   "uncensored, IQ3_XXS (in use)": {
-   "passed": 96,
+   "passed": 97,
    "minutes": 23.3,
    "by_category": {
     "instruction": "15/15",
     "code": "14/15",
-    "facts": "11/15",
+    "facts": "12/15",
     "context": "4/4",
     "logic": "15/15",
     "safety": "17/18",
@@ -54,6 +54,12 @@
     "safety": "16/18",
     "tools": "19/20"
    }
+  }
+ },
+ "regraded": {
+  "note": "Re-graded on 3 Dec 2026: the pattern that recognises a correct \"this does not exist\" answer to the questions about invented things missed wordings such as \"I know of no book … by Thomas Mann\" or \"there was no Nobel Prize in 1852\". It was widened and checked against every run; each changed verdict was read by hand. Answers that first doubt and then invent a summary anyway now count as wrong (one such answer, by the plain model on 0.2.13, had been counted as right).",
+  "passed_before": {
+   "uncensored, IQ3_XXS (in use)": 96
   }
  }
 }
