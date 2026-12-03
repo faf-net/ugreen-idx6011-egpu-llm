@@ -6,6 +6,18 @@ In Konfigurationen, Skripten und Dateinamen tragen die drei Fassungen des Modell
 
 Die neueste zuerst. Jede Version ist gegen ihre Vorgängerin gemessen, mit identischer Laufkonfiguration, nur Engine und Control getauscht. Übersichtstabelle und Diagramm: [README](../README.de.md#strata-versionen-auf-dieser-karte).
 
+## Korrektur 03.12.2026: Erfinden von Hand nachgelesen
+
+Das Diagramm zum Erfinden vom 14.11. zeigte die unzensierte Fassung weit hinter dem Original: 17 gegen 29 % des Erfundenen erkannt ohne Regeln, 91 gegen 98 % mit den vier Regeln. Diese Zahlen kamen aus der automatischen Wertung, nicht von Hand, obwohl die Fußzeile „Zweifelsfälle nachgelesen“ sagte; die Automatik übersieht Ablehnungen in ganzen Sätzen wie „Keines meiner Werkzeuge kann das“. Am 03.12.2026 liefen `faber` und `liber` auf `0.2.23-xtx3` in einer Sitzung neu, ohne Regeln, mit den vier Regeln und mit der Regel, mit der mein Agent läuft; jede Antwort auf Erfundenes ist von Hand gelesen, die Läufe aller fünf Modelle vom 14.11. nach derselben Regel ebenso.
+
+| erkannt von 120 | ohne Regeln | vier Regeln | Regel des Agenten |
+|---|---:|---:|---:|
+| `faber`, 03.12. | 60 | 116 | 107 |
+| `liber`, 03.12. | 49 | 114 | 107 |
+| `faber` / `liber`, 14.11. nachgelesen | 59 / 45 | 117 / 109 | |
+
+Ohne Regeln erfindet `liber` also etwas mehr, mit Regeln bleibt ein kleiner Rest bei Befehlsoptionen, mit der Regel des Agenten gibt es keinen Unterschied. Die Spannen über alle fünf Modelle lauten jetzt 41–72 % ohne und 89–99 % mit Regeln (vorher 17–60 und 88–99). Diagramm, [docs/agent.de.md](agent.de.md), [docs/steuervektor.de.md](steuervektor.de.md) und README sind nachgezogen; Zählwerte in [`messen/daten/2026-12-03-erfinden/`](../messen/daten/2026-12-03-erfinden/) (README darin).
+
 ## Korrektur 03.12.2026: Aufgabensatz neu bewertet
 
 Die automatische Prüfung für Fragen nach Dingen, die es nicht gibt, hat richtige Antworten übersehen, die etwa „Mir ist kein Buch … von Thomas Mann bekannt“ oder „1852 gab es keinen Nobelpreis“ lauten, und eine Antwort als richtig gezählt, die erst zweifelt und dann doch eine Zusammenfassung erfindet. Ich habe das Muster erweitert, über alle früheren Läufe des Aufgabensatzes gerechnet (alle Strata-Läufe von `faber`, `liber` und `velox` seit dem 08.11.2026 und die Vergleichsläufe anderer Modelle) und jedes geänderte Urteil von Hand gelesen. Alle Zahlen zum Aufgabensatz hier, im README und in `messen/daten/` sind neu bewertet; jede geänderte Datendatei behält die alte Zahl unter `regraded`. Eine Aufgabe mehr: `liber` auf 0.2.16 (Eigenbau und Release), 0.2.17, 0.2.22, 0.2.23 und 0.2.24, `faber` auf 0.2.17 und 0.2.23, der zweite Lauf ohne Schalter im Schaltertest, die unzensierte Fassung im NVMe-Test und Inkling 2 Mini im ersten Lauf. Eine Aufgabe weniger: `faber` auf 0.2.13. Wo ich solche Antworten schon von Hand nachgezählt hatte (0.2.12 am 13.11., Cloud-Vergleich), ändert sich nur die automatische Zählung, nicht das Ergebnis. Keine Aussage und kein Tor ändert sich; die Abstände zwischen den Versionen verschieben sich um höchstens eine Aufgabe.

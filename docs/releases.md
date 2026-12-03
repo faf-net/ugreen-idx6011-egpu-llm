@@ -6,6 +6,18 @@ In configs, scripts and file names the three versions of the model go by short n
 
 Newest first. Each release was measured against the one before it with the identical run config, only engine and control swapped. Summary table and chart: [README](../README.md#strata-releases-on-this-card).
 
+## Correction 3 Dec 2026: making things up, read by hand
+
+The chart on making things up from 14 Nov showed the uncensored version far behind the original: 17 against 29 % of the made-up things recognised without rules, 91 against 98 % with the four rules. Those numbers came from the automatic verdict, not from reading, although the footer said "doubtful verdicts re-read"; the automatic verdict misses rejections written as full sentences such as "none of my tools can do that". On 3 Dec 2026 `faber` and `liber` ran again on `0.2.23-xtx3` in one session, without rules, with the four rules and with the rule my agent runs on; every answer to a made-up thing was read by hand, and so were the runs of all five models from 14 Nov, by the same rule.
+
+| recognised of 120 | without rules | four rules | the agent's rule |
+|---|---:|---:|---:|
+| `faber`, 3 Dec | 60 | 116 | 107 |
+| `liber`, 3 Dec | 49 | 114 | 107 |
+| `faber` / `liber`, 14 Nov re-read | 59 / 45 | 117 / 109 | |
+
+So without rules `liber` makes up a little more, with the four rules a small rest remains in command options, and with the agent's rule there is no difference. The ranges over all five models are now 41–72 % without and 89–99 % with rules (before 17–60 and 88–99). Chart, [docs/agent.md](agent.md), [docs/steuervektor.md](steuervektor.md) and README are updated; counts in [`messen/daten/2026-12-03-erfinden/`](../messen/daten/2026-12-03-erfinden/) (README inside).
+
 ## Correction 3 Dec 2026: re-graded task counts
 
 The automatic check for questions about things that do not exist missed correct answers worded like "I know of no book … by Thomas Mann" or "there was no Nobel Prize in 1852", and it counted one answer as right that first doubts and then invents a summary anyway. I widened the pattern, ran it over every earlier run of the task set (all Strata runs of `faber`, `liber` and `velox` since 8 Nov 2026 and the comparison runs of other models) and read each changed verdict by hand. All task-set counts here, in the README and in `messen/daten/` are the re-graded ones; each changed data file keeps the old count under `regraded`. One task more: `liber` on 0.2.16 (own build and release), 0.2.17, 0.2.22, 0.2.23 and 0.2.24, `faber` on 0.2.17 and 0.2.23, the second baseline run of the switch test, the uncensored version in the NVMe test and Inkling 2 Mini in its first run. One task fewer: `faber` on 0.2.13. Where I had already counted such answers by hand (0.2.12 on 13 Nov, the cloud comparison), only the automatic count changes, not the result. No conclusion and no gate changes; the gaps between versions shift by one task at most.
