@@ -496,7 +496,7 @@ to UGREEN with the pstore record. The mitigation stays the same.
 - If a second request (e.g. a command reviewer) runs alongside, each one evicts the conversation cache and every
   long session gets re-read. Strata's conversation parking (`--conversation-cache-*`) solves that.
 
-**Dense models on the same card, and how to make the agent invent less (14 Nov 2026).** Two dense models fully in VRAM write at half the speed of the MoE models and do not judge better. In my own probe, four rules in the system prompt raise the share of made-up things a model recognises from 17–60 % to 88–99 %. For announced steps without a tool the rules are not enough, hence three layers:
+**Dense models on the same card, and how to make the agent invent less (14 Nov 2026).** Two dense models fully in VRAM write at half the speed of the MoE models and do not judge better. In my own probe, four rules in the system prompt raise the share of made-up things a model recognises from 41–72 % to 89–99 % (read by hand, faber and liber measured again on 3 Dec 2026). For announced steps without a tool the rules are not enough, hence three layers:
 
 ![Three layers against made-up answers, and what each one catches](bilder/schichten-en.png)
 
@@ -508,7 +508,7 @@ The measurements, the rules in their wording and the checker plugin: [docs/agent
 
 **The agent's memory (29 Nov 2026):** my agent uses Hindsight as its memory. A query took about 40 seconds, almost all of it in the reranker. It now takes 2.6 seconds: the reranker runs as a separate llama.cpp service on the iDX's built-in Intel graphics, and the card in the dock stays free. Without the graphics, three settings alone take 40 seconds down to 12.7. No memory is freed by this. Measurement, traps and Compose excerpt: [docs/gedaechtnis.md](docs/gedaechtnis.md).
 
-**The agent can use any of the models, including an uncensored one.** Which model it takes is a setting. `liber` is the same 125B model with its refusals removed by a steering vector (abliteration). It answers whatever it is asked, including what the original model declines: all 15 of my test tasks that models often refuse, instead of 11. There is no filter left; the responsibility lies with whoever runs it. Tasks, German and speed stay the same, and it does not measurably make up more than the original (25 against 20 of 150 things that do not exist treated as real; 5 against 6 with a short rule). How it works, the config, all numbers and what you take on: [docs/steuervektor.md](docs/steuervektor.md).
+**The agent can use any of the models, including an uncensored one.** Which model it takes is a setting. `liber` is the same 125B model with its refusals removed by a steering vector (abliteration). It answers whatever it is asked, including what the original model declines: all 15 of my test tasks that models often refuse, instead of 11. There is no filter left; the responsibility lies with whoever runs it. Tasks, German and speed stay the same. Without rules it makes up a little more than the original (it recognises 41 instead of 50 % of the made-up things in my probe and treats 25 against 20 of 150 things that do not exist as real), with rules it does not (95 against 97 %; with my agent's rule both recognise 107 of 120). How it works, the config, all numbers and what you take on: [docs/steuervektor.md](docs/steuervektor.md).
 
 ## Pictures on the same card: ComfyUI through llama-swap
 
@@ -610,6 +610,7 @@ Models, seconds per picture, what I learned on gfx1100 and the image backend for
   messen/daten/2026-11-09-v0.2.13/  raw data of the 0.2.13 follow-up, incl. the Docker image with and without the gfx1100 table also sent as Strata issue #5666 (README inside)
   messen/daten/2026-11-15-v0.2.14/  raw data of the 0.2.14 test: pairs against 0.2.12, standard-v1, strata_bench, needles, fresh engines (README inside)
   messen/daten/2026-11-14-erfinden/  counts: probe per model and area, night comparison, judgement with 10 rounds
+  messen/daten/2026-12-03-erfinden/  counts: probe read by hand, faber and liber again on xtx-0.2.23, the runs of 14 Nov re-read (README inside)
   messen/daten/2026-11-15-betrieb/  power, cold start, NAS at work, dense 70B, UGREEN's built-in model
   messen/daten/2026-11-16-betrieb/  re-measured on Strata 0.2.14: power and speed of the three models, cold start, waiting times, two people, task set
   messen/daten/2026-11-16-cloud-vergleich/  the same task set against Sonnet 5.5 over the API: counts per category, no texts

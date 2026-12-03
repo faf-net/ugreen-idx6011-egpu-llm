@@ -710,17 +710,20 @@ def cloud_vergleich(d, sp):
 
 def erfinden(d, sp):
     en = sp == "en"
-    daten = json.load(open(os.path.join(d, "2026-11-14-erfinden/probe.json"), encoding="utf-8"))["modelle"]
+    laeufe = json.load(open(os.path.join(d, "2026-12-03-erfinden/probe.json"), encoding="utf-8"))["laeufe"]
+    neu, alt = laeufe["2026-12-03"]["modelle"], laeufe["2026-11-14"]["modelle"]
+    modelle = ("faber", "liber", "velox", "qwen27", "gemma31")
+    daten = {m: neu.get(m) or alt[m] for m in modelle}
     bereiche = [("ort", "town → state", "Gemeinde → Land"), ("befehl", "command option", "Befehlsoption"), ("begriff", "theorem, law", "Satz, Gesetz"),
                 ("werk", "book → author", "Buch → Autor"), ("werkzeug", "agent tool, parameter", "Agentenwerkzeug")]
     summe = lambda x, f: sum(v[f] for v in x.values())
+    pz = lambda x: round(100 * summe(x, "erfunden_erkannt") / summe(x, "erfunden_n"))
     s = Svg()
     titel = "Four rules in the system prompt make the models say “I don't know”" if en else "Vier Regeln im Systemprompt bringen die Modelle zu „weiß ich nicht“"
     kopf(s, "RX 7900 XTX · 5 areas × 8 made-up things × 3 rounds · temperature 0.7" if en else "RX 7900 XTX · 5 Bereiche × 8 erfundene Dinge × 3 Runden · Temperatur 0,7", titel)
-    for i, m in enumerate(("faber", "liber", "velox", "qwen27", "gemma31")):
+    for i, m in enumerate(modelle):
         x0, y0 = (L, 544)[i % 2], (104, 320, 536)[i // 2]
-        o, mi = daten[m]["ohne_regeln"], daten[m]["mit_regeln"]
-        pz = lambda x: round(100 * summe(x, "erfunden_erkannt") / summe(x, "erfunden_n"))
+        o, mi = daten[m]["ohne_regeln"], daten[m]["vier_regeln"]
         s.text(x0, y0, modellname(m, sp), 12, INK, "sans", weight=600)
         s.text(x0 + 384, y0, f"{pz(o)} % → {pz(mi)} %", 11, ACC, "mono", "end", 600)
         s.text(x0, y0 + 15, f"{'real things answered correctly' if en else 'Echtes richtig beantwortet'}: {summe(o, 'echt_richtig')}/{summe(o, 'echt_n')} → {summe(mi, 'echt_richtig')}/{summe(mi, 'echt_n')}", 8.5, MUTED, "mono")
@@ -741,16 +744,30 @@ def erfinden(d, sp):
             if hi[0] - lo[0] >= 3:
                 s.text(X(lo[0]) - 10, y + 3, str(lo[0]), 8.5, lo[1], "mono", "end")
             s.text(X(hi[0]) + 10, y + 3, str(hi[0]), 8.5, hi[1], "mono", weight=600 if hi[1] == ACC else None)
+    ohne = [pz(daten[m]["ohne_regeln"]) for m in modelle]; mit = [pz(daten[m]["vier_regeln"]) for m in modelle]
+    f_, l_, fa, la = neu["faber"], neu["liber"], alt["faber"], alt["liber"]
     s.text(544, 596, "Rules beat the choice of model:" if en else "Die Regeln wirken stärker als die Modellwahl:", 17, INK, "serif", kursiv=True)
-    s.text(544, 620, "every model ends between 88 and 99 %." if en else "Jedes Modell landet zwischen 88 und 99 %.", 17, INK, "serif", kursiv=True)
-    s.text(544, 652, "The uncensored model trails a little in this probe: 17 instead of" if en else "Das unzensierte Modell liegt in dieser Probe etwas zurück: 17 statt 29 % ohne Regeln,", 10.5, MUTED, "sans")
-    s.text(544, 668, "29 % without rules, 91 instead of 98 % with them." if en else "91 statt 98 % mit Regeln.", 10.5, MUTED, "sans")
+    s.text(544, 620, f"every model ends between {min(mit)} and {max(mit)} %." if en else f"Jedes Modell landet zwischen {min(mit)} und {max(mit)} %.", 17, INK, "serif", kursiv=True)
+    po = lambda x, a: pz(x[a])
+    ko = lambda x: summe(x["betriebsregel"], "erfunden_erkannt")
+    zeilen = (("Without rules the uncensored model recognises a little less than the original:",
+               f"{po(l_, 'ohne_regeln')} instead of {po(f_, 'ohne_regeln')} %, in the runs of 14 Nov {po(la, 'ohne_regeln')} instead of {po(fa, 'ohne_regeln')} %.",
+               "With the four rules a small rest remains, mostly command options:",
+               f"{po(l_, 'vier_regeln')} instead of {po(f_, 'vier_regeln')} %, on 14 Nov {po(la, 'vier_regeln')} instead of {po(fa, 'vier_regeln')} %.",
+               f"With the rule the agent runs on: original {ko(f_)}, uncensored {ko(l_)} of 120.") if en else
+              ("Ohne Regeln erkennt das unzensierte Modell etwas weniger als das Original:",
+               f"{po(l_, 'ohne_regeln')} statt {po(f_, 'ohne_regeln')} %, in den Läufen vom 14.11. {po(la, 'ohne_regeln')} statt {po(fa, 'ohne_regeln')} %.",
+               "Mit den vier Regeln bleibt ein kleiner Rest, vor allem Befehlsoptionen:",
+               f"{po(l_, 'vier_regeln')} statt {po(f_, 'vier_regeln')} %, am 14.11. {po(la, 'vier_regeln')} statt {po(fa, 'vier_regeln')} %.",
+               f"Mit der Regel, mit der der Agent läuft: Original {ko(f_)}, unzensiert {ko(l_)} von 120."))
+    for k, z in enumerate(zeilen):
+        s.text(544, 652 + 16 * k, z, 10.5, MUTED, "sans")
     s.text(W / 2, 740, ("made-up questions answered with “I don't know” (of 24 per area)" if en else "erfundene Fragen mit „weiß ich nicht“ beantwortet (von 24 je Bereich)").upper(), 8, MUTED, "mono", "middle", sperr="0.14em")
     h = fuss(s, 760, (("punkt-hohl", MUTED, "without rules" if en else "ohne Regeln"), ("punkt", ACC, "with the four rules" if en else "mit den vier Regeln")),
-             "messen/halluzination.py · per area 8 real and 8 made-up things · doubtful verdicts re-read, an “I don't know” that still offers a guess counts as made up · data: messen/daten/2026-11-14-erfinden/probe.json" if en else
-             "messen/halluzination.py · je Bereich 8 echte und 8 erfundene Dinge · Zweifelsfälle nachgelesen, ein „weiß ich nicht“ mit Vermutung zählt als erfunden · Daten: messen/daten/2026-11-14-erfinden/probe.json")
-    return "erfinden", titel, ("For five models and five areas, how many of 24 made-up questions were answered with I don't know, without and with four rules in the system prompt; overall recognition rises from 17–60 percent to 88–99 percent." if en else
-                               "Für fünf Modelle und fünf Bereiche, wie viele von 24 erfundenen Fragen mit weiß ich nicht beantwortet wurden, ohne und mit vier Regeln im Systemprompt; insgesamt steigt die Erkennung von 17–60 auf 88–99 Prozent."), s, h
+             "messen/halluzination.py · per area 8 real and 8 made-up things · read by hand: a guess about the thing counts as made up, pointing to a real mix-up counts as recognised · faber and liber on 3 Dec 2026 (Strata xtx-0.2.23), the others on 14 Nov 2026 (Strata 0.2.12, dense models on llama.cpp) · data: messen/daten/2026-12-03-erfinden/probe.json" if en else
+             "messen/halluzination.py · je Bereich 8 echte und 8 erfundene Dinge · von Hand nachgelesen: eine Vermutung über das Ding zählt als erfunden, der Hinweis auf eine echte Verwechslung als erkannt · faber und liber am 03.12.2026 (Strata xtx-0.2.23), die übrigen am 14.11.2026 (Strata 0.2.12, dichte Modelle auf llama.cpp) · Daten: messen/daten/2026-12-03-erfinden/probe.json")
+    return "erfinden", titel, (f"For five models and five areas, how many of 24 made-up questions were answered with I don't know, without and with four rules in the system prompt; overall recognition rises from {min(ohne)}–{max(ohne)} percent to {min(mit)}–{max(mit)} percent." if en else
+                               f"Für fünf Modelle und fünf Bereiche, wie viele von 24 erfundenen Fragen mit weiß ich nicht beantwortet wurden, ohne und mit vier Regeln im Systemprompt; insgesamt steigt die Erkennung von {min(ohne)}–{max(ohne)} auf {min(mit)}–{max(mit)} Prozent."), s, h
 
 
 def urteil(d, sp):

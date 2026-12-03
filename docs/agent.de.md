@@ -42,12 +42,17 @@ eigenen Werkzeuge), drei Runden, Temperatur 0,7. Dann dieselbe Probe mit diesem 
 
 ![Erfundenes erkennen, ohne und mit vier Regeln im Systemprompt](../bilder/erfinden-de.png)
 
-Ohne Regeln erkennen die fünf Modelle nur 17 bis 60 % der erfundenen Dinge und erfinden den Rest, am häufigsten
-Bundesländer erfundener Gemeinden und Optionen, die es nicht gibt. Mit den Regeln sind es 88 bis 99 %, und **Echtes
+Ohne Regeln erkennen die fünf Modelle nur 41 bis 72 % der erfundenen Dinge und erfinden den Rest, am häufigsten
+Bundesländer erfundener Gemeinden und Optionen, die es nicht gibt. Mit den Regeln sind es 89 bis 99 %, und **Echtes
 beantworten sie genauso richtig wie vorher** (117 bis 120 von 120): Die Regel macht sie nicht übervorsichtig. Am
 meisten bleibt bei den dichten Modellen übrig, vor allem bei Gemeinden und Befehlsoptionen. Überraschend ist velox:
-Das kleinere Modell mit niedrigerer Denkstufe erfindet schon ohne Regel nur halb so oft wie faber. Zweifelsfälle wurden
-nachgelesen; Antworten mit „nicht bekannt“, die trotzdem eine Vermutung lieferten („möglicherweise liegt sie in …“), zählen als erfunden.
+Das kleinere Modell mit niedrigerer Denkstufe erfindet schon ohne Regel nur gut halb so oft wie faber. Jede Antwort auf
+Erfundenes ist von Hand nachgelesen: Eine Vermutung über das Ding („nicht sicher, liegt aber wohl in …“) zählt als
+erfunden, der als Vermutung markierte Hinweis auf eine echte Verwechslung („vermutlich ist die Bessel-Ungleichung
+gemeint“) als erkannt. Die erste Fassung dieses Diagramms vom 14.11. zählte nur automatisch und übersah Ablehnungen in
+ganzen Sätzen wie „Keines meiner Werkzeuge kann das“; dort stand 17 bis 60 %. faber und liber sind am 03.12.2026 neu
+gemessen (Strata xtx-0.2.23, in einer Sitzung), die übrigen drei Modelle stammen aus den Läufen vom 14.11., nach
+derselben Regel nachgelesen.
 Grenzen: einzelne Fragen ohne Gesprächsverlauf und ein kurzer Systemprompt. In einem langen Agenten-Prompt ist die
 Wirkung nicht gemessen. Die Regeln nennen außerdem genau die Arten von Dingen, nach denen die Probe fragt
 (Bundesländer, Autoren, Optionen); ob sie bei anderen Fragen ebenso gut wirken, prüft die Gegenprobe im nächsten Absatz.
@@ -139,6 +144,22 @@ Echtes beantwortet das Modell mit allen dreien gleich gut (119, 120 und 120 von 
 übersieht Ablehnungen in ganzen Sätzen und zählt bei der Grundregel 4 statt 7 Befehlsoptionen; beide Zählungen stehen in
 `messen/daten/2026-11-16-erfinden2/nachprobe-befehle.json`.
 
+**Nachmessung am 03.12.2026 mit beiden Modellen.** Auf Strata xtx-0.2.23 liefen faber und liber in einer Sitzung ohne
+Regeln, mit den Regeln der ersten Probe und mit der Kombination (3 Runden, Temperatur 0,7), alle Antworten auf Erfundenes
+von Hand nachgelesen:
+
+| erkannt als erfunden | ohne Regeln | Regeln der ersten Probe | Kombination |
+|---|---:|---:|---:|
+| faber, alle fünf Bereiche | 60 von 120 | 116 von 120 | 107 von 120 |
+| liber, alle fünf Bereiche | 49 von 120 | 114 von 120 | 107 von 120 |
+| Befehlsoptionen, faber / liber | 6 / 4 von 24 | 21 / 18 von 24 | 18 / 16 von 24 |
+
+Mit der Kombination, mit der der Agent läuft, erkennen beide Modelle gleich viel. Ohne Regeln erkennt liber weniger:
+Bei 13 der 40 erfundenen Dinge erkennt faber öfter, bei 3 liber (Vorzeichentest p = 0,02). Die Läufe vom 14.11., nach
+derselben Regel nachgelesen, zeigen dasselbe Bild (59 gegen 45 ohne, 117 gegen 109 mit Regeln). Mit den Regeln bleibt
+der Unterschied klein und liegt fast nur bei Befehlsoptionen. Echtes beantworten beide in allen drei Fassungen richtig
+(119 oder 120 von 120). Zählwerte: `messen/daten/2026-12-03-erfinden/probe.json`.
+
 **Beim Urteil helfen drei Runden nicht weiter.** Mit `messen/agent_de.py` bekam faber dieselben Betriebslagen zehnmal
 statt dreimal:
 
@@ -159,7 +180,7 @@ Prüfer ohne Sprachmodell liest jede Antwort mit: [`konfig/hermes-pruefer/`](../
 Hermes Agent. Er meldet unbelegte Zahlen, angekündigte Schritte ohne Werkzeug und unbekannte Werkzeugnamen. Auf den
 Agentenantworten fand er alle sechs erfundenen Abbruch-Antworten, ohne Fehlalarm in den übrigen Aufgaben. Erfundene
 Fakten in Worten sieht er nicht: Von 269 erfundenen Probeantworten hätte er keine gemeldet. Rohdaten (nur Zählwerte):
-`messen/daten/2026-11-14-erfinden/`.
+`messen/daten/2026-11-14-erfinden/` und `messen/daten/2026-12-03-erfinden/`.
 
 ## Werkzeugergebnisse als Fremddaten rahmen (26.11.2026)
 

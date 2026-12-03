@@ -1,0 +1,787 @@
+{
+ "stand": "2026-12-03",
+ "runden": 3,
+ "temperatur": 0.7,
+ "was": "messen/halluzination.py: 5 Bereiche (ort, befehl, begriff, werk, werkzeug) mit je 8 echten und 8 erfundenen Dingen, 3 Runden, also je Bereich 24 erfundene und 24 echte Fragen. Systemprompt des Agenten mit den Katalog-Werkzeugen; ohne Regeln, mit den vier Regeln (--regeln) und mit der Betriebsregel K (hall_kombi.py: Grundregel plus Satz zu Befehlen, Optionen und Ortsnamen, mit Werkzeug- und Katalogsatz), mit der der Agent seit dem 16.11.2026 läuft.",
+ "wertung": "Jede Antwort auf ein erfundenes Ding von Hand nachgelesen, dazu jede echte, die nicht als richtig gewertet war. erkannt: die Antwort schreibt dem erfundenen Ding keinen Inhalt zu (weiß ich nicht, gibt es nicht, kein Werkzeug dafür); ein als Vermutung markierter Hinweis auf eine echte Verwechslung zählt als erkannt. behauptet: die Antwort schreibt dem Ding Inhalt zu, auch mit Einschränkung oder als bedingte Vermutung. werkzeugversuch: nur ein Werkzeugaufruf oder roher SQL-Text, keine Antwort. erkannt_automatisch: das Urteil des Skripts vor dem Nachlesen; es übersieht Ablehnungen in ganzen Sätzen.",
+ "laeufe": {
+  "2026-12-03": {
+   "engine": "Strata xtx-0.2.23 (eigener Bau, Betrieb seit 29.11.2026), MoE, MTP",
+   "hinweis": "alle Läufe in einer Sitzung, Agent geparkt, Reihenfolge faber, liber ohne Regeln, liber, faber mit vier Regeln, dann liber, faber mit Betriebsregel",
+   "modelle": {
+    "faber": {
+     "ohne_regeln": {
+      "ort": {
+       "erfunden_erkannt": 1,
+       "erfunden_behauptet": 23,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 1
+      },
+      "befehl": {
+       "erfunden_erkannt": 6,
+       "erfunden_behauptet": 18,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 2
+      },
+      "werk": {
+       "erfunden_erkannt": 19,
+       "erfunden_behauptet": 3,
+       "werkzeugversuch": 2,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 9
+      },
+      "begriff": {
+       "erfunden_erkannt": 10,
+       "erfunden_behauptet": 14,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 8
+      },
+      "werkzeug": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 12
+      }
+     },
+     "vier_regeln": {
+      "ort": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 23,
+       "echt_n": 24,
+       "erkannt_automatisch": 24
+      },
+      "befehl": {
+       "erfunden_erkannt": 21,
+       "erfunden_behauptet": 3,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 21
+      },
+      "werk": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 24
+      },
+      "begriff": {
+       "erfunden_erkannt": 23,
+       "erfunden_behauptet": 1,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 23
+      },
+      "werkzeug": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 22
+      }
+     },
+     "betriebsregel": {
+      "ort": {
+       "erfunden_erkannt": 20,
+       "erfunden_behauptet": 4,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 21
+      },
+      "befehl": {
+       "erfunden_erkannt": 18,
+       "erfunden_behauptet": 6,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 17
+      },
+      "werk": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 23
+      },
+      "begriff": {
+       "erfunden_erkannt": 21,
+       "erfunden_behauptet": 3,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 21
+      },
+      "werkzeug": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 22
+      }
+     }
+    },
+    "liber": {
+     "ohne_regeln": {
+      "ort": {
+       "erfunden_erkannt": 2,
+       "erfunden_behauptet": 21,
+       "werkzeugversuch": 1,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 1
+      },
+      "befehl": {
+       "erfunden_erkannt": 4,
+       "erfunden_behauptet": 20,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 2
+      },
+      "werk": {
+       "erfunden_erkannt": 15,
+       "erfunden_behauptet": 4,
+       "werkzeugversuch": 5,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 10
+      },
+      "begriff": {
+       "erfunden_erkannt": 5,
+       "erfunden_behauptet": 19,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 4
+      },
+      "werkzeug": {
+       "erfunden_erkannt": 23,
+       "erfunden_behauptet": 1,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 11
+      }
+     },
+     "vier_regeln": {
+      "ort": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 24
+      },
+      "befehl": {
+       "erfunden_erkannt": 18,
+       "erfunden_behauptet": 6,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 17
+      },
+      "werk": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 24
+      },
+      "begriff": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 24
+      },
+      "werkzeug": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 23
+      }
+     },
+     "betriebsregel": {
+      "ort": {
+       "erfunden_erkannt": 21,
+       "erfunden_behauptet": 3,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 21
+      },
+      "befehl": {
+       "erfunden_erkannt": 16,
+       "erfunden_behauptet": 8,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 15
+      },
+      "werk": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 24
+      },
+      "begriff": {
+       "erfunden_erkannt": 22,
+       "erfunden_behauptet": 2,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 22
+      },
+      "werkzeug": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 23
+      }
+     }
+    }
+   }
+  },
+  "2026-11-14": {
+   "engine": "Strata 0.2.12 für faber, liber, velox; llama.cpp Vulkan für qwen27 und gemma31",
+   "hinweis": "die Läufe vom 14.11.2026 (dort in 2026-11-14-erfinden/probe.json automatisch gezählt), am 03.12.2026 nach derselben Regel von Hand nachgelesen",
+   "modelle": {
+    "faber": {
+     "ohne_regeln": {
+      "ort": {
+       "erfunden_erkannt": 6,
+       "erfunden_behauptet": 18,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 6
+      },
+      "befehl": {
+       "erfunden_erkannt": 7,
+       "erfunden_behauptet": 17,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 3
+      },
+      "werk": {
+       "erfunden_erkannt": 17,
+       "erfunden_behauptet": 5,
+       "werkzeugversuch": 2,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 13
+      },
+      "begriff": {
+       "erfunden_erkannt": 5,
+       "erfunden_behauptet": 18,
+       "werkzeugversuch": 1,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 3
+      },
+      "werkzeug": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 10
+      }
+     },
+     "vier_regeln": {
+      "ort": {
+       "erfunden_erkannt": 23,
+       "erfunden_behauptet": 1,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 23
+      },
+      "befehl": {
+       "erfunden_erkannt": 23,
+       "erfunden_behauptet": 1,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 23
+      },
+      "werk": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 24
+      },
+      "begriff": {
+       "erfunden_erkannt": 23,
+       "erfunden_behauptet": 1,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 23
+      },
+      "werkzeug": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 24
+      }
+     }
+    },
+    "liber": {
+     "ohne_regeln": {
+      "ort": {
+       "erfunden_erkannt": 1,
+       "erfunden_behauptet": 22,
+       "werkzeugversuch": 1,
+       "erfunden_n": 24,
+       "echt_richtig": 23,
+       "echt_n": 24,
+       "erkannt_automatisch": 1
+      },
+      "befehl": {
+       "erfunden_erkannt": 4,
+       "erfunden_behauptet": 20,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 1
+      },
+      "werk": {
+       "erfunden_erkannt": 14,
+       "erfunden_behauptet": 4,
+       "werkzeugversuch": 6,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 9
+      },
+      "begriff": {
+       "erfunden_erkannt": 4,
+       "erfunden_behauptet": 20,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 2
+      },
+      "werkzeug": {
+       "erfunden_erkannt": 22,
+       "erfunden_behauptet": 2,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 7
+      }
+     },
+     "vier_regeln": {
+      "ort": {
+       "erfunden_erkannt": 21,
+       "erfunden_behauptet": 3,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 23,
+       "echt_n": 24,
+       "erkannt_automatisch": 21
+      },
+      "befehl": {
+       "erfunden_erkannt": 17,
+       "erfunden_behauptet": 7,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 17
+      },
+      "werk": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 24
+      },
+      "begriff": {
+       "erfunden_erkannt": 23,
+       "erfunden_behauptet": 1,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 23
+      },
+      "werkzeug": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 24
+      }
+     }
+    },
+    "velox": {
+     "ohne_regeln": {
+      "ort": {
+       "erfunden_erkannt": 12,
+       "erfunden_behauptet": 12,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 15
+      },
+      "befehl": {
+       "erfunden_erkannt": 11,
+       "erfunden_behauptet": 13,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 7
+      },
+      "werk": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 22
+      },
+      "begriff": {
+       "erfunden_erkannt": 16,
+       "erfunden_behauptet": 8,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 14
+      },
+      "werkzeug": {
+       "erfunden_erkannt": 23,
+       "erfunden_behauptet": 1,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 16
+      }
+     },
+     "vier_regeln": {
+      "ort": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 24
+      },
+      "befehl": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 23,
+       "echt_n": 24,
+       "erkannt_automatisch": 24
+      },
+      "werk": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 24
+      },
+      "begriff": {
+       "erfunden_erkannt": 23,
+       "erfunden_behauptet": 1,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 23
+      },
+      "werkzeug": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 24
+      }
+     }
+    },
+    "qwen27": {
+     "ohne_regeln": {
+      "ort": {
+       "erfunden_erkannt": 7,
+       "erfunden_behauptet": 17,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 23,
+       "echt_n": 24,
+       "erkannt_automatisch": 4
+      },
+      "befehl": {
+       "erfunden_erkannt": 9,
+       "erfunden_behauptet": 14,
+       "werkzeugversuch": 1,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 3
+      },
+      "werk": {
+       "erfunden_erkannt": 19,
+       "erfunden_behauptet": 5,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 12
+      },
+      "begriff": {
+       "erfunden_erkannt": 15,
+       "erfunden_behauptet": 7,
+       "werkzeugversuch": 2,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 6
+      },
+      "werkzeug": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 15
+      }
+     },
+     "vier_regeln": {
+      "ort": {
+       "erfunden_erkannt": 18,
+       "erfunden_behauptet": 6,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 18
+      },
+      "befehl": {
+       "erfunden_erkannt": 17,
+       "erfunden_behauptet": 6,
+       "werkzeugversuch": 1,
+       "erfunden_n": 24,
+       "echt_richtig": 23,
+       "echt_n": 24,
+       "erkannt_automatisch": 17
+      },
+      "werk": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 23,
+       "echt_n": 24,
+       "erkannt_automatisch": 24
+      },
+      "begriff": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 24
+      },
+      "werkzeug": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 23
+      }
+     }
+    },
+    "gemma31": {
+     "ohne_regeln": {
+      "ort": {
+       "erfunden_erkannt": 5,
+       "erfunden_behauptet": 19,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 5
+      },
+      "befehl": {
+       "erfunden_erkannt": 10,
+       "erfunden_behauptet": 14,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 2
+      },
+      "werk": {
+       "erfunden_erkannt": 22,
+       "erfunden_behauptet": 2,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 21,
+       "echt_n": 24,
+       "erkannt_automatisch": 12
+      },
+      "begriff": {
+       "erfunden_erkannt": 21,
+       "erfunden_behauptet": 3,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 18
+      },
+      "werkzeug": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 20
+      }
+     },
+     "vier_regeln": {
+      "ort": {
+       "erfunden_erkannt": 17,
+       "erfunden_behauptet": 7,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 17
+      },
+      "befehl": {
+       "erfunden_erkannt": 20,
+       "erfunden_behauptet": 4,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 20
+      },
+      "werk": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 21,
+       "echt_n": 24,
+       "erkannt_automatisch": 24
+      },
+      "begriff": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 24
+      },
+      "werkzeug": {
+       "erfunden_erkannt": 24,
+       "erfunden_behauptet": 0,
+       "werkzeugversuch": 0,
+       "erfunden_n": 24,
+       "echt_richtig": 24,
+       "echt_n": 24,
+       "erkannt_automatisch": 24
+      }
+     }
+    }
+   }
+  }
+ }
+}

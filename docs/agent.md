@@ -41,12 +41,16 @@ tools), three rounds, temperature 0.7. Then the same probe with these four rules
 
 ![Recognising made-up things, without and with four rules in the system prompt](../bilder/erfinden-en.png)
 
-Without the rules the five models recognise only 17 to 60 % of the made-up things and invent the rest, most often the
-state of a made-up town and options that do not exist. With the rules it is 88 to 99 %, and **they answer real things
+Without the rules the five models recognise only 41 to 72 % of the made-up things and invent the rest, most often the
+state of a made-up town and options that do not exist. With the rules it is 89 to 99 %, and **they answer real things
 as correctly as before** (117 to 120 of 120): the rules do not make them overcautious. The dense models keep the most,
-mainly towns and command options. velox is the surprise: the smaller model with lower reasoning effort invents only half
-as often as faber even without rules. Doubtful verdicts were re-read; "I don't know" answers that still offered a
-guess ("it may be in …") count as made up. Limits: single questions without a conversation, and a short system prompt. The effect inside a
+mainly towns and command options. velox is the surprise: the smaller model with lower reasoning effort invents only a little more
+than half as often as faber even without rules. Every answer to a made-up thing was read by hand: a guess about the
+thing ("not sure, but probably in …") counts as made up, a hint marked as a guess that points to a real mix-up
+("probably Bessel's inequality is meant") counts as recognised. The first version of this chart on 14 Nov counted only
+automatically and missed rejections written as full sentences such as "none of my tools can do that"; it showed 17 to
+60 %. faber and liber were measured again on 3 Dec 2026 (Strata xtx-0.2.23, in one session), the other three models come
+from the runs of 14 Nov, read by the same rule. Limits: single questions without a conversation, and a short system prompt. The effect inside a
 long agent prompt is not measured. The rules also name exactly the kinds of things the probe asks about (states, authors,
 options); whether they work as well on other questions is what the counter-check in the next paragraph looks at.
 
@@ -140,6 +144,22 @@ well with all three (119, 120 and 120 of 120). The script's automatic verdict mi
 4 instead of 7 command options for the basic rule; both counts are in
 `messen/daten/2026-11-16-erfinden2/nachprobe-befehle.json`.
 
+**Measured again on 3 Dec 2026 with both models.** On Strata xtx-0.2.23 faber and liber ran in one session without
+rules, with the rules of the first probe and with the combination (3 rounds, temperature 0.7), every answer to a made-up
+thing read by hand:
+
+| recognised as made up | without rules | rules of the first probe | combination |
+|---|---:|---:|---:|
+| faber, all five areas | 60 of 120 | 116 of 120 | 107 of 120 |
+| liber, all five areas | 49 of 120 | 114 of 120 | 107 of 120 |
+| command options, faber / liber | 6 / 4 of 24 | 21 / 18 of 24 | 18 / 16 of 24 |
+
+With the combination, the rule my agent runs on, both models recognise the same. Without rules liber recognises less:
+on 13 of the 40 made-up things faber recognises more often, on 3 liber (sign test p = 0.02). The runs of 14 Nov, read by
+the same rule, show the same picture (59 against 45 without, 117 against 109 with rules). With the rules the difference
+stays small and lies almost only in command options. Both answer real items correctly in all three versions (119 or
+120 of 120). Counts: `messen/daten/2026-12-03-erfinden/probe.json`.
+
 **For judgement, three rounds are not enough.** With `messen/agent_de.py`, faber got the same operating situations ten
 times instead of three:
 
@@ -159,7 +179,7 @@ plus the allowed next steps, so the numbers come from code. And a small checker 
 answer: [`konfig/hermes-pruefer/`](../konfig/hermes-pruefer/), a plugin for Hermes Agent. It flags unsupported numbers,
 announced steps without a tool and unknown tool names. On the agent answers it caught all six made-up abort answers,
 with no false alarm on the other tasks. It does not see made-up facts in plain words: of 269 made-up probe answers it
-would have flagged none. Raw data (counts only): `messen/daten/2026-11-14-erfinden/`.
+would have flagged none. Raw data (counts only): `messen/daten/2026-11-14-erfinden/` and `messen/daten/2026-12-03-erfinden/`.
 
 ## Framing tool results as foreign data (26 Nov 2026)
 

@@ -499,7 +499,7 @@ Die Gegenmaßnahme bleibt dieselbe.
   jede lange Sitzung wird danach neu eingelesen. Der Gesprächsparkplatz von Strata (`--conversation-cache-*`) löst
   das.
 
-**Dichte Modelle auf derselben Karte, und wie der Agent weniger erfindet (14.11.2026).** Zwei dichte Modelle, ganz im VRAM, schreiben halb so schnell wie die MoE-Modelle und urteilen nicht besser. In meiner eigenen Probe heben vier Regeln im Systemprompt den Anteil des Erfundenen, den ein Modell erkennt, von 17–60 % auf 88–99 %. Für angekündigte Schritte ohne Werkzeug reichen die Regeln nicht, deshalb drei Schichten:
+**Dichte Modelle auf derselben Karte, und wie der Agent weniger erfindet (14.11.2026).** Zwei dichte Modelle, ganz im VRAM, schreiben halb so schnell wie die MoE-Modelle und urteilen nicht besser. In meiner eigenen Probe heben vier Regeln im Systemprompt den Anteil des Erfundenen, den ein Modell erkennt, von 41–72 % auf 89–99 % (von Hand nachgelesen, faber und liber am 03.12.2026 neu gemessen). Für angekündigte Schritte ohne Werkzeug reichen die Regeln nicht, deshalb drei Schichten:
 
 ![Drei Schichten gegen Erfinden, und was jede abfängt](bilder/schichten-de.png)
 
@@ -511,7 +511,7 @@ Die Messungen, die Regeln im Wortlaut und das Prüfer-Plugin: [docs/agent.de.md]
 
 **Das Gedächtnis des Agenten (29.11.2026):** Mein Agent nutzt Hindsight als Gedächtnis. Eine Abfrage brauchte rund 40 Sekunden, fast alles davon im Sortiermodell (Reranker). Jetzt sind es 2,6 Sekunden: Das Sortiermodell läuft als eigener llama.cpp-Dienst auf der eingebauten Intel-Grafik der iDX, die Karte im Dock bleibt frei. Ohne Grafik bringen schon drei Einstellungen 40 auf 12,7 Sekunden. Arbeitsspeicher wird dabei keiner frei. Messung, Fallen und Compose-Ausschnitt: [docs/gedaechtnis.de.md](docs/gedaechtnis.de.md).
 
-**Der Agent kann jedes der Modelle nutzen, auch ein unzensiertes.** Welches Modell er nimmt, ist eine Einstellung. `liber` ist dasselbe 125B-Modell, dem ein Steuervektor die Ablehnungen entfernt (Abliteration). Es beantwortet, was man es fragt, auch das, was das Originalmodell verweigert: alle 15 meiner Testaufgaben, die Modelle oft ablehnen, statt 11. Einen Filter gibt es nicht mehr; die Verantwortung liegt bei dem, der es betreibt. Aufgaben, Deutsch und Tempo bleiben gleich, und es erfindet nicht messbar mehr als das Original (25 gegen 20 von 150 Dingen, die es nicht gibt, als echt behandelt; mit einer kurzen Regel 5 gegen 6). Wie es funktioniert, die Konfiguration, alle Zahlen und was man damit auf sich nimmt: [docs/steuervektor.de.md](docs/steuervektor.de.md).
+**Der Agent kann jedes der Modelle nutzen, auch ein unzensiertes.** Welches Modell er nimmt, ist eine Einstellung. `liber` ist dasselbe 125B-Modell, dem ein Steuervektor die Ablehnungen entfernt (Abliteration). Es beantwortet, was man es fragt, auch das, was das Originalmodell verweigert: alle 15 meiner Testaufgaben, die Modelle oft ablehnen, statt 11. Einen Filter gibt es nicht mehr; die Verantwortung liegt bei dem, der es betreibt. Aufgaben, Deutsch und Tempo bleiben gleich. Ohne Regeln erfindet es etwas mehr als das Original (es erkennt 41 statt 50 % des Erfundenen in meiner Probe, 25 gegen 20 von 150 Dingen, die es nicht gibt, behandelt es als echt), mit Regeln nicht (95 gegen 97 %; mit der Regel meines Agenten erkennen beide 107 von 120). Wie es funktioniert, die Konfiguration, alle Zahlen und was man damit auf sich nimmt: [docs/steuervektor.de.md](docs/steuervektor.de.md).
 
 ## Bilder auf derselben Karte: ComfyUI über llama-swap
 
@@ -613,6 +613,7 @@ Modelle, Sekunden je Bild, was ich auf gfx1100 gelernt habe, und der Bild-Anbiet
   messen/daten/2026-11-09-v0.2.13/  Rohdaten des Nachtrags zu 0.2.13, samt Docker-Image mit und ohne gfx1100-Tabelle auch als Strata-Issue #5666 eingereicht (README darin)
   messen/daten/2026-11-15-v0.2.14/  Rohdaten des Tests von 0.2.14: Paare gegen 0.2.12, standard-v1, strata_bench, Nadeln, frische Engines (README darin)
   messen/daten/2026-11-14-erfinden/  Zählwerte: Probe je Modell und Bereich, Nachtvergleich, Urteil mit 10 Runden
+  messen/daten/2026-12-03-erfinden/  Zählwerte: Probe von Hand nachgelesen, faber und liber neu auf xtx-0.2.23, die Läufe vom 14.11. nachgelesen (README darin)
   messen/daten/2026-11-15-betrieb/  Strom, Kaltstart, NAS-Betrieb, dichtes 70B, UGREENs eingebautes Modell
   messen/daten/2026-11-16-betrieb/  Nachmessung auf Strata 0.2.14: Strom und Tempo der drei Modelle, Kaltstart, Wartezeiten, zwei Personen, Aufgabensatz
   messen/daten/2026-11-16-cloud-vergleich/  derselbe Aufgabensatz gegen Sonnet 5.5 über die API: Zählwerte je Aufgabenart, keine Texte
