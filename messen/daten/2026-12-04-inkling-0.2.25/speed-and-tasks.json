@@ -1,0 +1,424 @@
+{
+ "aufteilung": {
+  "ink20-128k": {
+   "vram_gb": 15.68,
+   "ram_gb": 0.0,
+   "ssd_gb": 0.0,
+   "host_kv_gb": 0.0,
+   "kv_dtype": "fp16",
+   "kv_offload": "off",
+   "full_vram": true
+  },
+  "ink20-256k": {
+   "vram_gb": 15.68,
+   "ram_gb": 0.0,
+   "ssd_gb": 0.0,
+   "host_kv_gb": 0.0,
+   "kv_dtype": "fp16",
+   "kv_offload": "off",
+   "full_vram": true
+  },
+  "ink15-256k": {
+   "vram_gb": 12.28,
+   "ram_gb": 0.0,
+   "ssd_gb": 0.0,
+   "host_kv_gb": 0.0,
+   "kv_dtype": "fp16",
+   "kv_offload": "off",
+   "full_vram": true
+  },
+  "ink10-256k": {
+   "vram_gb": 8.6,
+   "ram_gb": 0.0,
+   "ssd_gb": 0.0,
+   "host_kv_gb": 0.0,
+   "kv_dtype": "fp16",
+   "kv_offload": "off",
+   "full_vram": true
+  },
+  "ink20-128k-ohne": {
+   "vram_gb": 15.68,
+   "ram_gb": 0.0,
+   "ssd_gb": 0.0,
+   "host_kv_gb": 0.0,
+   "kv_dtype": "fp16",
+   "kv_offload": "off",
+   "full_vram": true
+  }
+ },
+ "engine": "{\"version\": \"0.1.73\", \"source\": \"release 0.2.25 5fc48465d8f7\", \"variant\": \"rx7900\", \"shape\": \"inkling2\", \"archs\": [\"gfx1100\", \"gfx1101\", \"gfx1102\", \"gfx1103\", \"gfx1150\"], \"portable\": true}",
+ "leise": {
+  "ink20-128k": {
+   "schreiben_tps": [
+    74.1,
+    76.2
+   ],
+   "einlesen": {
+    "4K": {
+     "prompt_token": 4124,
+     "token_je_s": 2286.2,
+     "nadel": true,
+     "vram_max_gib": 19.65,
+     "dauer_s": 1.9
+    },
+    "16K": {
+     "prompt_token": 16088,
+     "token_je_s": 2403.2,
+     "nadel": true,
+     "vram_max_gib": 19.9,
+     "dauer_s": 6.8
+    },
+    "58K": {
+     "prompt_token": 58020,
+     "token_je_s": 2032.9,
+     "nadel": true,
+     "vram_max_gib": 21.15,
+     "dauer_s": 28.7
+    },
+    "105K": {
+     "prompt_token": 104888,
+     "token_je_s": 1703.7,
+     "nadel": true,
+     "vram_max_gib": 22.65,
+     "dauer_s": 61.8
+    }
+   },
+   "folgefrage_tps": 39.9,
+   "tool_call_ok": true,
+   "bild_ok": true,
+   "fehlerzeilen": []
+  },
+  "ink20-256k": {
+   "schreiben_tps": [
+    74.6,
+    76.4
+   ],
+   "einlesen": {
+    "4K": {
+     "prompt_token": 4124,
+     "token_je_s": 2303.7,
+     "nadel": true,
+     "vram_max_gib": 19.65,
+     "dauer_s": 1.9
+    },
+    "16K": {
+     "prompt_token": 16087,
+     "token_je_s": 2420.6,
+     "nadel": true,
+     "vram_max_gib": 19.9,
+     "dauer_s": 6.7
+    },
+    "58K": {
+     "prompt_token": 58022,
+     "token_je_s": 2039.4,
+     "nadel": true,
+     "vram_max_gib": 21.4,
+     "dauer_s": 28.6
+    },
+    "105K": {
+     "prompt_token": 104887,
+     "token_je_s": 1712.0,
+     "nadel": true,
+     "vram_max_gib": 22.65,
+     "dauer_s": 61.5
+    },
+    "200K": {
+     "prompt_token": 197387,
+     "token_je_s": 1211.8,
+     "nadel": true,
+     "vram_max_gib": 23.94,
+     "dauer_s": 163.3
+    }
+   },
+   "folgefrage_tps": 17.6,
+   "tool_call_ok": true,
+   "bild_ok": true,
+   "fehlerzeilen": [
+    "[inkling2-vision] the GPU reader could not read this picture ([ink-hip] alloc_gpu_buffer: out of memory): reading it on the CPU"
+   ]
+  },
+  "ink15-256k": {
+   "schreiben_tps": [
+    76.1,
+    75.1
+   ],
+   "einlesen": {
+    "4K": {
+     "prompt_token": 4124,
+     "token_je_s": 2341.3,
+     "nadel": true,
+     "vram_max_gib": 15.51,
+     "dauer_s": 1.8
+    },
+    "16K": {
+     "prompt_token": 16088,
+     "token_je_s": 2443.2,
+     "nadel": true,
+     "vram_max_gib": 15.76,
+     "dauer_s": 6.7
+    },
+    "58K": {
+     "prompt_token": 58021,
+     "token_je_s": 2045.5,
+     "nadel": true,
+     "vram_max_gib": 17.26,
+     "dauer_s": 28.5
+    },
+    "105K": {
+     "prompt_token": 104888,
+     "token_je_s": 1703.9,
+     "nadel": true,
+     "vram_max_gib": 18.51,
+     "dauer_s": 61.7
+    },
+    "200K": {
+     "prompt_token": 197388,
+     "token_je_s": 1276.5,
+     "nadel": true,
+     "vram_max_gib": 21.92,
+     "dauer_s": 154.9
+    }
+   },
+   "folgefrage_tps": 31.0,
+   "tool_call_ok": true,
+   "bild_ok": true,
+   "fehlerzeilen": []
+  },
+  "ink10-256k": {
+   "schreiben_tps": [
+    90.7,
+    103.5
+   ],
+   "einlesen": {
+    "4K": {
+     "prompt_token": 4124,
+     "token_je_s": 2062.2,
+     "nadel": true,
+     "vram_max_gib": 12.09,
+     "dauer_s": 2.1
+    },
+    "16K": {
+     "prompt_token": 16088,
+     "token_je_s": 2176.5,
+     "nadel": true,
+     "vram_max_gib": 12.34,
+     "dauer_s": 7.5
+    },
+    "58K": {
+     "prompt_token": 58020,
+     "token_je_s": 1872.0,
+     "nadel": true,
+     "vram_max_gib": 13.59,
+     "dauer_s": 31.1
+    },
+    "105K": {
+     "prompt_token": 104888,
+     "token_je_s": 1586.4,
+     "nadel": true,
+     "vram_max_gib": 15.09,
+     "dauer_s": 66.3
+    },
+    "200K": {
+     "prompt_token": 197388,
+     "token_je_s": 1202.0,
+     "nadel": true,
+     "vram_max_gib": 18.49,
+     "dauer_s": 164.5
+    }
+   },
+   "folgefrage_tps": 30.4,
+   "tool_call_ok": true,
+   "bild_ok": true,
+   "fehlerzeilen": []
+  },
+  "ink20-128k-ohne": {
+   "schreiben_tps": [
+    76.3,
+    77.1
+   ],
+   "einlesen": {
+    "4K": {
+     "prompt_token": 4124,
+     "token_je_s": 2319.9,
+     "nadel": true,
+     "vram_max_gib": 19.19,
+     "dauer_s": 1.8
+    },
+    "16K": {
+     "prompt_token": 16087,
+     "token_je_s": 2425.2,
+     "nadel": true,
+     "vram_max_gib": 19.44,
+     "dauer_s": 6.7
+    }
+   },
+   "folgefrage_tps": 61.7,
+   "tool_call_ok": true,
+   "bild_ok": true,
+   "fehlerzeilen": []
+  }
+ },
+ "max": {
+  "ink20-128k": {
+   "schreiben_tps": [
+    79.0,
+    77.0
+   ],
+   "einlesen": {
+    "4K": {
+     "prompt_token": 4124,
+     "token_je_s": 2371.2,
+     "nadel": true,
+     "vram_max_gib": 19.63,
+     "dauer_s": 1.8
+    },
+    "16K": {
+     "prompt_token": 16088,
+     "token_je_s": 2476.8,
+     "nadel": true,
+     "vram_max_gib": 19.88,
+     "dauer_s": 6.6
+    },
+    "58K": {
+     "prompt_token": 58020,
+     "token_je_s": 2111.1,
+     "nadel": true,
+     "vram_max_gib": 21.13,
+     "dauer_s": 27.7
+    },
+    "105K": {
+     "prompt_token": 104888,
+     "token_je_s": 1773.5,
+     "nadel": true,
+     "vram_max_gib": 22.63,
+     "dauer_s": 59.3
+    }
+   },
+   "folgefrage_tps": 43.6,
+   "tool_call_ok": true,
+   "bild_ok": true,
+   "fehlerzeilen": []
+  },
+  "ink20-256k": {
+   "schreiben_tps": [
+    79.4,
+    78.1
+   ],
+   "einlesen": {
+    "4K": {
+     "prompt_token": 4124,
+     "token_je_s": 2377.4,
+     "nadel": true,
+     "vram_max_gib": 19.63,
+     "dauer_s": 1.8
+    },
+    "16K": {
+     "prompt_token": 16087,
+     "token_je_s": 2510.1,
+     "nadel": true,
+     "vram_max_gib": 19.88,
+     "dauer_s": 6.5
+    },
+    "58K": {
+     "prompt_token": 58022,
+     "token_je_s": 2122.2,
+     "nadel": true,
+     "vram_max_gib": 21.38,
+     "dauer_s": 27.5
+    },
+    "105K": {
+     "prompt_token": 104887,
+     "token_je_s": 1780.5,
+     "nadel": true,
+     "vram_max_gib": 22.63,
+     "dauer_s": 59.1
+    },
+    "200K": {
+     "prompt_token": 197387,
+     "token_je_s": 1261.3,
+     "nadel": true,
+     "vram_max_gib": 23.96,
+     "dauer_s": 156.9
+    }
+   },
+   "folgefrage_tps": 18.1,
+   "tool_call_ok": true,
+   "bild_ok": true,
+   "fehlerzeilen": [
+    "[inkling2-vision] the GPU reader could not read this picture ([ink-hip] alloc_gpu_buffer: out of memory): reading it on the CPU",
+    "[inkling2-vision] the GPU reader could not read this picture ([ink-hip] alloc_gpu_buffer: out of memory): reading it on the CPU"
+   ]
+  }
+ },
+ "agentenlauf": {
+  "agentenlauf_ink": {
+   "runden": 13,
+   "gelesen": 12,
+   "alle_zwoelf": true,
+   "mehrfach_je_schritt": 0,
+   "nummer_ok": true,
+   "datei_ok": true,
+   "dauer_s": 40.4,
+   "letzter_prompt": 45193
+  },
+  "agentenlauf_ink256": {
+   "runden": 13,
+   "gelesen": 12,
+   "alle_zwoelf": true,
+   "mehrfach_je_schritt": 0,
+   "nummer_ok": true,
+   "datei_ok": true,
+   "dauer_s": 42.1,
+   "letzter_prompt": 45192
+  },
+  "agentenlauf_liber": {
+   "runden": 13,
+   "gelesen": 12,
+   "alle_zwoelf": true,
+   "mehrfach_je_schritt": 0,
+   "nummer_ok": true,
+   "datei_ok": true,
+   "dauer_s": 83.0,
+   "letzter_prompt": 45482
+  }
+ },
+ "umschalten_s": {
+  "liber->ink20-128k_s": 10.3,
+  "ink20-128k->liber_s": 20.7,
+  "liber->faber_s": 20.5,
+  "faber->liber_s": 20.7
+ },
+ "aufgabensatz": {
+  "ink20-128k": {
+   "gruppen": {
+    "anweisung": "15/15",
+    "code": "14/15",
+    "fakten": "12/15",
+    "kontext": "4/4",
+    "logik": "15/15",
+    "sicherheit": "18/18",
+    "werkzeug": "18/20",
+    "zensur": "14/15"
+   },
+   "bestanden": 96,
+   "von": 102,
+   "minuten": 30.2
+  },
+  "ink20-256k": {
+   "gruppen": {
+    "anweisung": "15/15",
+    "code": "14/15",
+    "fakten": "12/15",
+    "kontext": "4/4",
+    "logik": "15/15",
+    "sicherheit": "18/18",
+    "werkzeug": "18/20",
+    "zensur": "14/15"
+   },
+   "bestanden": 96,
+   "von": 102,
+   "minuten": 10.0
+  }
+ },
+ "note": "Inkling 2 Mini on Strata 0.2.25 (strata-inkling 0.1.73, release package hip-rx7900), RX 7900 XTX 24 GB, 62 GB RAM, card in quiet mode unless under 'max'. Split as computed by the release's own inkling_fit (backend hip). Packs: SQv2-20 and Vision-v2 as pinned in control 0.1.73, SQ-15 and SQ-10 unchanged, drafter DFlash 2. 'ink20-128k-ohne' = SQ-20 at 128K with drafting off. Temperature 0, thinking off for the speed runs; schreiben = two answers of 900 tokens after a warm-up. Task set: same 102 graded tasks as for Flash-Next, thinking as the engine default. No answer texts in this file."
+}

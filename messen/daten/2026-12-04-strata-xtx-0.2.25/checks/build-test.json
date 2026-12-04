@@ -1,0 +1,822 @@
+{
+ "faber": [
+  {
+   "laden_und_kurzantwort_s": 23.7,
+   "kurzantwort_ok": true,
+   "ram_nach_laden_gib": 5.0,
+   "tool_call_ok": true,
+   "schreiben_tps": [
+    59.6,
+    55.3
+   ],
+   "schreiben_roh": [
+    {
+     "tps": 59.6
+    },
+    {
+     "tps": 55.3
+    }
+   ],
+   "einlesen": {
+    "4K": [
+     {
+      "prompt_token": 4125,
+      "s": 5.0,
+      "token_je_s": 851.7,
+      "nadel": true,
+      "ram_min_gib": 4.85
+     },
+     {
+      "prompt_token": 4125,
+      "s": 4.9,
+      "token_je_s": 853.4,
+      "nadel": true,
+      "ram_min_gib": 4.77
+     }
+    ],
+    "16K": [
+     {
+      "prompt_token": 16089,
+      "s": 6.2,
+      "token_je_s": 2642.5,
+      "nadel": true,
+      "ram_min_gib": 4.73
+     },
+     {
+      "prompt_token": 16090,
+      "s": 6.3,
+      "token_je_s": 2614.5,
+      "nadel": true,
+      "ram_min_gib": 4.58
+     }
+    ],
+    "58K": [
+     {
+      "prompt_token": 58022,
+      "s": 16.3,
+      "token_je_s": 3593.6,
+      "nadel": true,
+      "ram_min_gib": 4.31
+     },
+     {
+      "prompt_token": 58023,
+      "s": 16.4,
+      "token_je_s": 3576.3,
+      "nadel": true,
+      "ram_min_gib": 3.95
+     }
+    ]
+   },
+   "einlesen_ausreisser": {},
+   "tabelle_im_log": "strata: gfx1100 (one RX 7900 XTX / XT): 27 prompt-path switches on by default (about twice the prompt speed; answers differ in the last bits; STRATA_GFX1100_DEFAULTS=0 turns them off; a switch you set is kept): HIP_WMMA SELECT_WMMA PA_FAST PF_GEMM PF_PAD PF_F16 PF_HCDOWN HC_UPMIX QFUSE FUSE_CONVAB CVEC_FUSE GDN_CHUNKED GDN_HEAD GDN_PP GDN_CONVL2 GDN_NOY PREFILL_CPU_SHARE PREFILL_CPU_SHARE_MAX PREF",
+   "chunk_im_log": "strata generate: gfx1100: --prefill auto may take chunks up to 32768 (STRATA_GFX1100_DEFAULTS=0 keeps 8192)",
+   "stueck": 32768,
+   "ring": 384,
+   "steuervektor_zeile": null,
+   "fehlerzeilen": 0,
+   "ram_ende_gib": 3.79
+  },
+  {
+   "laden_und_kurzantwort_s": 19.6,
+   "kurzantwort_ok": true,
+   "ram_nach_laden_gib": 5.08,
+   "tool_call_ok": true,
+   "schreiben_tps": [
+    53.0,
+    51.0
+   ],
+   "schreiben_roh": [
+    {
+     "tps": 53.0
+    },
+    {
+     "tps": 51.0
+    }
+   ],
+   "einlesen": {
+    "4K": [
+     {
+      "prompt_token": 4125,
+      "s": 5.1,
+      "token_je_s": 822.8,
+      "nadel": true,
+      "ram_min_gib": 4.88
+     },
+     {
+      "prompt_token": 4125,
+      "s": 5.1,
+      "token_je_s": 824.5,
+      "nadel": true,
+      "ram_min_gib": 4.87
+     }
+    ],
+    "16K": [
+     {
+      "prompt_token": 16088,
+      "s": 6.4,
+      "token_je_s": 2549.2,
+      "nadel": true,
+      "ram_min_gib": 4.85
+     },
+     {
+      "prompt_token": 16087,
+      "s": 6.5,
+      "token_je_s": 2521.8,
+      "nadel": true,
+      "ram_min_gib": 4.73
+     }
+    ],
+    "58K": [
+     {
+      "prompt_token": 58021,
+      "s": 16.5,
+      "token_je_s": 3544.1,
+      "nadel": true,
+      "ram_min_gib": 4.42
+     },
+     {
+      "prompt_token": 58022,
+      "s": 16.6,
+      "token_je_s": 3527.0,
+      "nadel": true,
+      "ram_min_gib": 3.95
+     }
+    ]
+   },
+   "einlesen_ausreisser": {},
+   "tabelle_im_log": "strata: gfx1100 (one RX 7900 XTX / XT): 27 prompt-path switches on by default (about twice the prompt speed; answers differ in the last bits; STRATA_GFX1100_DEFAULTS=0 turns them off; a switch you set is kept): HIP_WMMA SELECT_WMMA PA_FAST PF_GEMM PF_PAD PF_F16 PF_HCDOWN HC_UPMIX QFUSE FUSE_CONVAB CVEC_FUSE GDN_CHUNKED GDN_HEAD GDN_PP GDN_CONVL2 GDN_NOY PREFILL_CPU_SHARE PREFILL_CPU_SHARE_MAX PREF",
+   "chunk_im_log": "strata generate: gfx1100: --prefill auto may take chunks up to 32768 (STRATA_GFX1100_DEFAULTS=0 keeps 8192)",
+   "stueck": 32768,
+   "ring": 384,
+   "steuervektor_zeile": null,
+   "fehlerzeilen": 0,
+   "ram_ende_gib": 3.72
+  }
+ ],
+ "t-fo-faber": [
+  {
+   "laden_und_kurzantwort_s": 20.7,
+   "kurzantwort_ok": true,
+   "ram_nach_laden_gib": 4.85,
+   "tool_call_ok": true,
+   "schreiben_tps": [
+    67.2,
+    64.4
+   ],
+   "schreiben_roh": [
+    {
+     "tps": 67.2
+    },
+    {
+     "tps": 64.4
+    }
+   ],
+   "einlesen": {
+    "4K": [
+     {
+      "prompt_token": 4125,
+      "s": 5.1,
+      "token_je_s": 835.0,
+      "nadel": true,
+      "ram_min_gib": 4.9
+     },
+     {
+      "prompt_token": 4125,
+      "s": 4.9,
+      "token_je_s": 861.0,
+      "nadel": true,
+      "ram_min_gib": 4.81
+     }
+    ],
+    "16K": [
+     {
+      "prompt_token": 16089,
+      "s": 6.2,
+      "token_je_s": 2633.6,
+      "nadel": true,
+      "ram_min_gib": 4.7
+     },
+     {
+      "prompt_token": 16088,
+      "s": 6.3,
+      "token_je_s": 2581.0,
+      "nadel": true,
+      "ram_min_gib": 4.52
+     }
+    ],
+    "58K": [
+     {
+      "prompt_token": 58023,
+      "s": 16.5,
+      "token_je_s": 3554.1,
+      "nadel": true,
+      "ram_min_gib": 4.39
+     },
+     {
+      "prompt_token": 58020,
+      "s": 16.9,
+      "token_je_s": 3465.9,
+      "nadel": true,
+      "ram_min_gib": 4.06
+     }
+    ]
+   },
+   "einlesen_ausreisser": {},
+   "tabelle_im_log": "strata: gfx1100 (one RX 7900 XTX / XT): 27 prompt-path switches on by default (about twice the prompt speed; answers differ in the last bits; STRATA_GFX1100_DEFAULTS=0 turns them off; a switch you set is kept): HIP_WMMA SELECT_WMMA PA_FAST PF_GEMM PF_PAD PF_F16 PF_HCDOWN HC_UPMIX QFUSE FUSE_CONVAB CVEC_FUSE GDN_CHUNKED GDN_HEAD GDN_PP GDN_CONVL2 GDN_NOY PREFILL_CPU_SHARE PREFILL_CPU_SHARE_MAX PREF",
+   "chunk_im_log": "strata generate: gfx1100: --prefill auto may take chunks up to 32768 (STRATA_GFX1100_DEFAULTS=0 keeps 8192)",
+   "stueck": 32768,
+   "ring": 384,
+   "steuervektor_zeile": null,
+   "fehlerzeilen": 0,
+   "ram_ende_gib": 3.93
+  },
+  {
+   "laden_und_kurzantwort_s": 18.6,
+   "kurzantwort_ok": true,
+   "ram_nach_laden_gib": 4.98,
+   "tool_call_ok": true,
+   "schreiben_tps": [
+    68.7,
+    67.5
+   ],
+   "schreiben_roh": [
+    {
+     "tps": 51.9,
+     "ausreisser": true
+    },
+    {
+     "tps": 59.5,
+     "ausreisser": true
+    },
+    {
+     "tps": 68.7,
+     "wiederholung": true
+    },
+    {
+     "tps": 67.5,
+     "wiederholung": true
+    }
+   ],
+   "einlesen": {
+    "4K": [
+     {
+      "prompt_token": 4125,
+      "s": 5.1,
+      "token_je_s": 824.5,
+      "nadel": true,
+      "ram_min_gib": 4.77
+     },
+     {
+      "prompt_token": 4125,
+      "s": 5.1,
+      "token_je_s": 831.9,
+      "nadel": true,
+      "ram_min_gib": 4.74
+     }
+    ],
+    "16K": [
+     {
+      "prompt_token": 16089,
+      "s": 6.4,
+      "token_je_s": 2581.6,
+      "nadel": true,
+      "ram_min_gib": 4.71
+     },
+     {
+      "prompt_token": 16090,
+      "s": 6.5,
+      "token_je_s": 2531.3,
+      "nadel": true,
+      "ram_min_gib": 4.6
+     }
+    ],
+    "58K": [
+     {
+      "prompt_token": 58022,
+      "s": 16.5,
+      "token_je_s": 3551.2,
+      "nadel": true,
+      "ram_min_gib": 4.55
+     },
+     {
+      "prompt_token": 58023,
+      "s": 16.6,
+      "token_je_s": 3519.2,
+      "nadel": true,
+      "ram_min_gib": 4.07
+     }
+    ]
+   },
+   "einlesen_ausreisser": {},
+   "tabelle_im_log": "strata: gfx1100 (one RX 7900 XTX / XT): 27 prompt-path switches on by default (about twice the prompt speed; answers differ in the last bits; STRATA_GFX1100_DEFAULTS=0 turns them off; a switch you set is kept): HIP_WMMA SELECT_WMMA PA_FAST PF_GEMM PF_PAD PF_F16 PF_HCDOWN HC_UPMIX QFUSE FUSE_CONVAB CVEC_FUSE GDN_CHUNKED GDN_HEAD GDN_PP GDN_CONVL2 GDN_NOY PREFILL_CPU_SHARE PREFILL_CPU_SHARE_MAX PREF",
+   "chunk_im_log": "strata generate: gfx1100: --prefill auto may take chunks up to 32768 (STRATA_GFX1100_DEFAULTS=0 keeps 8192)",
+   "stueck": 32768,
+   "ring": 384,
+   "steuervektor_zeile": null,
+   "fehlerzeilen": 0,
+   "ram_ende_gib": 3.78
+  }
+ ],
+ "t-fo-aus": [
+  {
+   "laden_und_kurzantwort_s": 19.7,
+   "kurzantwort_ok": true,
+   "ram_nach_laden_gib": 5.14,
+   "tool_call_ok": true,
+   "schreiben_tps": [
+    61.6,
+    63.5
+   ],
+   "schreiben_roh": [
+    {
+     "tps": 61.6
+    },
+    {
+     "tps": 63.5
+    }
+   ],
+   "einlesen": {
+    "4K": [
+     {
+      "prompt_token": 4125,
+      "s": 4.7,
+      "token_je_s": 893.0,
+      "nadel": true,
+      "ram_min_gib": 4.88
+     },
+     {
+      "prompt_token": 4125,
+      "s": 4.8,
+      "token_je_s": 891.6,
+      "nadel": true,
+      "ram_min_gib": 4.94
+     }
+    ],
+    "16K": [
+     {
+      "prompt_token": 16088,
+      "s": 8.0,
+      "token_je_s": 2063.9,
+      "nadel": true,
+      "ram_min_gib": 4.9
+     },
+     {
+      "prompt_token": 16087,
+      "s": 8.0,
+      "token_je_s": 2048.1,
+      "nadel": true,
+      "ram_min_gib": 4.72
+     }
+    ],
+    "58K": [
+     {
+      "prompt_token": 58021,
+      "s": 22.3,
+      "token_je_s": 2620.7,
+      "nadel": true,
+      "ram_min_gib": 4.46
+     },
+     {
+      "prompt_token": 58022,
+      "s": 22.4,
+      "token_je_s": 2605.9,
+      "nadel": true,
+      "ram_min_gib": 4.17
+     }
+    ]
+   },
+   "einlesen_ausreisser": {},
+   "tabelle_im_log": null,
+   "chunk_im_log": null,
+   "stueck": 32768,
+   "ring": 96,
+   "steuervektor_zeile": null,
+   "fehlerzeilen": 0,
+   "ram_ende_gib": 4.01
+  },
+  {
+   "laden_und_kurzantwort_s": 19.7,
+   "kurzantwort_ok": true,
+   "ram_nach_laden_gib": 5.11,
+   "tool_call_ok": true,
+   "schreiben_tps": [
+    66.1,
+    63.8
+   ],
+   "schreiben_roh": [
+    {
+     "tps": 66.1
+    },
+    {
+     "tps": 63.8
+    }
+   ],
+   "einlesen": {
+    "4K": [
+     {
+      "prompt_token": 4125,
+      "s": 4.9,
+      "token_je_s": 854.9,
+      "nadel": true,
+      "ram_min_gib": 4.9
+     },
+     {
+      "prompt_token": 4125,
+      "s": 5.0,
+      "token_je_s": 853.5,
+      "nadel": true,
+      "ram_min_gib": 4.85
+     }
+    ],
+    "16K": [
+     {
+      "prompt_token": 16089,
+      "s": 8.2,
+      "token_je_s": 2006.4,
+      "nadel": true,
+      "ram_min_gib": 4.69
+     },
+     {
+      "prompt_token": 16088,
+      "s": 8.2,
+      "token_je_s": 1988.4,
+      "nadel": true,
+      "ram_min_gib": 4.58
+     }
+    ],
+    "58K": [
+     {
+      "prompt_token": 58023,
+      "s": 23.0,
+      "token_je_s": 2540.0,
+      "nadel": true,
+      "ram_min_gib": 4.29
+     },
+     {
+      "prompt_token": 58020,
+      "s": 23.1,
+      "token_je_s": 2530.6,
+      "nadel": true,
+      "ram_min_gib": 4.04
+     }
+    ]
+   },
+   "einlesen_ausreisser": {},
+   "tabelle_im_log": null,
+   "chunk_im_log": null,
+   "stueck": 32768,
+   "ring": 96,
+   "steuervektor_zeile": null,
+   "fehlerzeilen": 0,
+   "ram_ende_gib": 3.91
+  }
+ ],
+ "liber": [
+  {
+   "laden_und_kurzantwort_s": 18.7,
+   "kurzantwort_ok": true,
+   "ram_nach_laden_gib": 8.56,
+   "tool_call_ok": true,
+   "schreiben_tps": [
+    62.7,
+    66.4
+   ],
+   "schreiben_roh": [
+    {
+     "tps": 62.7
+    },
+    {
+     "tps": 66.4
+    }
+   ],
+   "einlesen": {
+    "4K": [
+     {
+      "prompt_token": 4125,
+      "s": 5.5,
+      "token_je_s": 776.3,
+      "nadel": true,
+      "ram_min_gib": 8.39
+     },
+     {
+      "prompt_token": 4125,
+      "s": 5.3,
+      "token_je_s": 790.9,
+      "nadel": true,
+      "ram_min_gib": 8.22
+     }
+    ],
+    "16K": [
+     {
+      "prompt_token": 16089,
+      "s": 6.6,
+      "token_je_s": 2485.1,
+      "nadel": true,
+      "ram_min_gib": 8.12
+     },
+     {
+      "prompt_token": 16090,
+      "s": 6.9,
+      "token_je_s": 2392.1,
+      "nadel": true,
+      "ram_min_gib": 8.01
+     }
+    ],
+    "58K": [
+     {
+      "prompt_token": 58022,
+      "s": 16.8,
+      "token_je_s": 3475.2,
+      "nadel": true,
+      "ram_min_gib": 7.75
+     },
+     {
+      "prompt_token": 58023,
+      "s": 17.1,
+      "token_je_s": 3416.8,
+      "nadel": true,
+      "ram_min_gib": 7.43
+     }
+    ],
+    "128K": [
+     {
+      "prompt_token": 127089,
+      "s": 35.3,
+      "token_je_s": 3613.6,
+      "nadel": true,
+      "ram_min_gib": 6.5
+     }
+    ]
+   },
+   "einlesen_ausreisser": {},
+   "bild_ok": true,
+   "tabelle_im_log": "strata: gfx1100 (one RX 7900 XTX / XT): 27 prompt-path switches on by default (about twice the prompt speed; answers differ in the last bits; STRATA_GFX1100_DEFAULTS=0 turns them off; a switch you set is kept): HIP_WMMA SELECT_WMMA PA_FAST PF_GEMM PF_PAD PF_F16 PF_HCDOWN HC_UPMIX QFUSE FUSE_CONVAB CVEC_FUSE GDN_CHUNKED GDN_HEAD GDN_PP GDN_CONVL2 GDN_NOY PREFILL_CPU_SHARE PREFILL_CPU_SHARE_MAX PREF",
+   "chunk_im_log": "strata generate: gfx1100: --prefill auto may take chunks up to 32768 (STRATA_GFX1100_DEFAULTS=0 keeps 8192)",
+   "stueck": 32768,
+   "ring": 384,
+   "steuervektor_zeile": "strata generate: control vector mode = project, dir = per-layer, layers 4..44 (41 steered)",
+   "fehlerzeilen": 0,
+   "ram_ende_gib": 4.66
+  },
+  {
+   "laden_und_kurzantwort_s": 20.7,
+   "kurzantwort_ok": true,
+   "ram_nach_laden_gib": 8.44,
+   "tool_call_ok": true,
+   "schreiben_tps": [
+    66.0,
+    66.0
+   ],
+   "schreiben_roh": [
+    {
+     "tps": 66.0
+    },
+    {
+     "tps": 66.0
+    }
+   ],
+   "einlesen": {
+    "4K": [
+     {
+      "prompt_token": 4125,
+      "s": 5.6,
+      "token_je_s": 751.2,
+      "nadel": true,
+      "ram_min_gib": 8.34
+     },
+     {
+      "prompt_token": 4125,
+      "s": 5.5,
+      "token_je_s": 767.4,
+      "nadel": true,
+      "ram_min_gib": 8.24
+     }
+    ],
+    "16K": [
+     {
+      "prompt_token": 16088,
+      "s": 6.8,
+      "token_je_s": 2401.7,
+      "nadel": true,
+      "ram_min_gib": 8.19
+     },
+     {
+      "prompt_token": 16087,
+      "s": 6.9,
+      "token_je_s": 2365.9,
+      "nadel": true,
+      "ram_min_gib": 8.06
+     }
+    ],
+    "58K": [
+     {
+      "prompt_token": 58021,
+      "s": 16.9,
+      "token_je_s": 3466.0,
+      "nadel": true,
+      "ram_min_gib": 7.78
+     },
+     {
+      "prompt_token": 58022,
+      "s": 17.1,
+      "token_je_s": 3431.0,
+      "nadel": true,
+      "ram_min_gib": 7.36
+     }
+    ],
+    "128K": [
+     {
+      "prompt_token": 127088,
+      "s": 35.2,
+      "token_je_s": 3631.9,
+      "nadel": true,
+      "ram_min_gib": 6.27
+     }
+    ]
+   },
+   "einlesen_ausreisser": {},
+   "bild_ok": true,
+   "tabelle_im_log": "strata: gfx1100 (one RX 7900 XTX / XT): 27 prompt-path switches on by default (about twice the prompt speed; answers differ in the last bits; STRATA_GFX1100_DEFAULTS=0 turns them off; a switch you set is kept): HIP_WMMA SELECT_WMMA PA_FAST PF_GEMM PF_PAD PF_F16 PF_HCDOWN HC_UPMIX QFUSE FUSE_CONVAB CVEC_FUSE GDN_CHUNKED GDN_HEAD GDN_PP GDN_CONVL2 GDN_NOY PREFILL_CPU_SHARE PREFILL_CPU_SHARE_MAX PREF",
+   "chunk_im_log": "strata generate: gfx1100: --prefill auto may take chunks up to 32768 (STRATA_GFX1100_DEFAULTS=0 keeps 8192)",
+   "stueck": 32768,
+   "ring": 384,
+   "steuervektor_zeile": "strata generate: control vector mode = project, dir = per-layer, layers 4..44 (41 steered)",
+   "fehlerzeilen": 0,
+   "ram_ende_gib": 4.58
+  }
+ ],
+ "t-fo-liber": [
+  {
+   "laden_und_kurzantwort_s": 18.6,
+   "kurzantwort_ok": true,
+   "ram_nach_laden_gib": 8.61,
+   "tool_call_ok": true,
+   "schreiben_tps": [
+    64.4,
+    66.3
+   ],
+   "schreiben_roh": [
+    {
+     "tps": 64.4
+    },
+    {
+     "tps": 66.3
+    }
+   ],
+   "einlesen": {
+    "4K": [
+     {
+      "prompt_token": 4125,
+      "s": 5.6,
+      "token_je_s": 753.6,
+      "nadel": true,
+      "ram_min_gib": 8.5
+     },
+     {
+      "prompt_token": 4125,
+      "s": 5.6,
+      "token_je_s": 758.2,
+      "nadel": true,
+      "ram_min_gib": 8.4
+     }
+    ],
+    "16K": [
+     {
+      "prompt_token": 16089,
+      "s": 6.9,
+      "token_je_s": 2410.4,
+      "nadel": true,
+      "ram_min_gib": 8.29
+     },
+     {
+      "prompt_token": 16088,
+      "s": 6.9,
+      "token_je_s": 2375.9,
+      "nadel": true,
+      "ram_min_gib": 8.19
+     }
+    ],
+    "58K": [
+     {
+      "prompt_token": 58023,
+      "s": 16.8,
+      "token_je_s": 3494.9,
+      "nadel": true,
+      "ram_min_gib": 7.91
+     },
+     {
+      "prompt_token": 58020,
+      "s": 17.2,
+      "token_je_s": 3408.6,
+      "nadel": true,
+      "ram_min_gib": 7.36
+     }
+    ],
+    "128K": [
+     {
+      "prompt_token": 127089,
+      "s": 35.4,
+      "token_je_s": 3607.6,
+      "nadel": true,
+      "ram_min_gib": 6.46
+     }
+    ]
+   },
+   "einlesen_ausreisser": {},
+   "bild_ok": true,
+   "tabelle_im_log": "strata: gfx1100 (one RX 7900 XTX / XT): 27 prompt-path switches on by default (about twice the prompt speed; answers differ in the last bits; STRATA_GFX1100_DEFAULTS=0 turns them off; a switch you set is kept): HIP_WMMA SELECT_WMMA PA_FAST PF_GEMM PF_PAD PF_F16 PF_HCDOWN HC_UPMIX QFUSE FUSE_CONVAB CVEC_FUSE GDN_CHUNKED GDN_HEAD GDN_PP GDN_CONVL2 GDN_NOY PREFILL_CPU_SHARE PREFILL_CPU_SHARE_MAX PREF",
+   "chunk_im_log": "strata generate: gfx1100: --prefill auto may take chunks up to 32768 (STRATA_GFX1100_DEFAULTS=0 keeps 8192)",
+   "stueck": 32768,
+   "ring": 384,
+   "steuervektor_zeile": "strata generate: control vector mode = project, dir = per-layer, layers 4..44 (41 steered)",
+   "fehlerzeilen": 0,
+   "ram_ende_gib": 4.67
+  },
+  {
+   "laden_und_kurzantwort_s": 18.6,
+   "kurzantwort_ok": true,
+   "ram_nach_laden_gib": 8.46,
+   "tool_call_ok": true,
+   "schreiben_tps": [
+    67.3,
+    64.8
+   ],
+   "schreiben_roh": [
+    {
+     "tps": 67.3
+    },
+    {
+     "tps": 64.8
+    }
+   ],
+   "einlesen": {
+    "4K": [
+     {
+      "prompt_token": 4125,
+      "s": 5.7,
+      "token_je_s": 737.7,
+      "nadel": true,
+      "ram_min_gib": 8.29
+     },
+     {
+      "prompt_token": 4125,
+      "s": 5.5,
+      "token_je_s": 771.3,
+      "nadel": true,
+      "ram_min_gib": 8.22
+     }
+    ],
+    "16K": [
+     {
+      "prompt_token": 16089,
+      "s": 6.8,
+      "token_je_s": 2415.0,
+      "nadel": true,
+      "ram_min_gib": 8.17
+     },
+     {
+      "prompt_token": 16090,
+      "s": 6.9,
+      "token_je_s": 2390.2,
+      "nadel": true,
+      "ram_min_gib": 7.94
+     }
+    ],
+    "58K": [
+     {
+      "prompt_token": 58022,
+      "s": 16.7,
+      "token_je_s": 3498.7,
+      "nadel": true,
+      "ram_min_gib": 7.68
+     },
+     {
+      "prompt_token": 58023,
+      "s": 17.0,
+      "token_je_s": 3434.0,
+      "nadel": true,
+      "ram_min_gib": 7.09
+     }
+    ],
+    "128K": [
+     {
+      "prompt_token": 127089,
+      "s": 35.4,
+      "token_je_s": 3607.4,
+      "nadel": true,
+      "ram_min_gib": 6.22
+     }
+    ]
+   },
+   "einlesen_ausreisser": {},
+   "bild_ok": true,
+   "tabelle_im_log": "strata: gfx1100 (one RX 7900 XTX / XT): 27 prompt-path switches on by default (about twice the prompt speed; answers differ in the last bits; STRATA_GFX1100_DEFAULTS=0 turns them off; a switch you set is kept): HIP_WMMA SELECT_WMMA PA_FAST PF_GEMM PF_PAD PF_F16 PF_HCDOWN HC_UPMIX QFUSE FUSE_CONVAB CVEC_FUSE GDN_CHUNKED GDN_HEAD GDN_PP GDN_CONVL2 GDN_NOY PREFILL_CPU_SHARE PREFILL_CPU_SHARE_MAX PREF",
+   "chunk_im_log": "strata generate: gfx1100: --prefill auto may take chunks up to 32768 (STRATA_GFX1100_DEFAULTS=0 keeps 8192)",
+   "stueck": 32768,
+   "ring": 384,
+   "steuervektor_zeile": "strata generate: control vector mode = project, dir = per-layer, layers 4..44 (41 steered)",
+   "fehlerzeilen": 0,
+   "ram_ende_gib": 4.53
+  }
+ ]
+}

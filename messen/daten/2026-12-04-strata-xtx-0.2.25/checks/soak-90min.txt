@@ -1,0 +1,2 @@
+04.12. 02:05:01 Ende (Laufzeit erreicht): 1330 Anfragen, 1330 ok, 0 mal 503, 0 andere Fehler, Nadeln 190/190, Engine-Log ohne Debugzeilen: non-finite 0, NaN-Zeilen 0, Debugzeilen 0
+available RAM, minimum over 190 rounds: 5.7 GiB

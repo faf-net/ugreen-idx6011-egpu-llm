@@ -6,6 +6,27 @@ In Konfigurationen, Skripten und Dateinamen tragen die drei Fassungen des Modell
 
 Die neueste zuerst. Jede Version ist gegen ihre Vorgängerin gemessen, mit identischer Laufkonfiguration, nur Engine und Control getauscht. Übersichtstabelle und Diagramm: [README](../README.de.md#strata-versionen-auf-dieser-karte).
 
+## Nachtrag 04.12.2026: Strata 0.2.25, von meiner Release-Kette selbst geprüft und umgestellt, jetzt `0.2.25-xtx3`
+
+Engine und Control 0.1.73. Die Release-Notes nennen Neues für Ling, Intel-Karten und Inkling und nichts für Flash-Next auf dieser Karte; mein Patch greift unverändert. Es ist das erste Release, das meine Kette von Anfang bis Ende ohne mein Zutun durchlaufen hat: Release am 03.12. um 22:58, Start der Kette um 23:03, alle Tore bestanden, umgestellt um 03:33, Betriebsmessungen um 05:11 fertig.
+
+| Median | Release 0.2.25 | Vergleich |
+|---|---:|---:|
+| `strata_bench.py --long`, 3 Läufe im Wechsel: Prompt 4K / 16K / 32K, Token/s | 848 / 1.983 / 2.390 | **1.689 / 2.538 / 3.150** (`0.2.25-xtx3`); Release 0.2.24 am 02.12.: 843 / 1.989 / 2.312 |
+| dieselben Läufe: Schreiben Chat / Agent, Token/s | 75,0 / 80,6 | 76,3 / 84,0 (`0.2.25-xtx3`) |
+| eine Runde mit voller Leistung: Prompt 4K / 16K / 32K | 846 / 1.986 / 2.321 | 1.681 / 2.544 / 3.077 |
+| im Format der Release-Notes, unzensierte Fassung: Prosa / Dokument 4K, Token/s | 65,6 / 68,4 | Release 0.2.24: 65,2 / 66,2 · `0.2.25-xtx3`: 67,9 / 71,8 |
+| dasselbe mit dem Original | 69,6 / 72,5 | Release 0.2.24: 70,6 / 75,4 · `0.2.25-xtx3`: 71,3 / 78,8 |
+| Warten auf das erste Wort, Prompt 128K / 250K, s | 45 / 102 | 38 / 77 (`0.2.25-xtx3`) |
+| Aufgabensatz, bestanden von 102 | nicht bewertet | unzensierte Fassung 96, Original 97 (`0.2.25-xtx3`; `0.2.23-xtx3`: 97 / 96) |
+
+- **Gegen den laufenden Bau `0.2.23-xtx3`:** Einlesen (unzensierte Fassung 16K / 58K / 128K: 2.400 / 3.464 / 3.608 gegen 2.397 / 3.449 / 3.623 Token/s, Median zweier Runden), Werkzeugaufruf, Bildeingang und Steuervektor wie bisher, versteckte Zahlen 26 von 26; 250.000 Token in 71,0 bis 71,9 s; Selbstrettung mit der unzensierten Fassung geprüft; 90 Minuten Dauerlast mit 1.330 Anfragen ohne Fehler, 190 von 190 versteckten Zahlen. Umgestellt am 04.12. um 03:33; die Abnahme danach bestanden beide Fassungen.
+- **Langsame Ladungen:** Von den 10 Ladungen des Pakets 0.2.25 und den 10 von `0.2.25-xtx3` im Vergleichsblock schrieb keine langsamer; das Paket 0.2.24 hatte eine von 10. Ganz weg sind sie aber nicht: Das Original auf `0.2.23-xtx3` (Engine 0.1.70) schrieb in beiden Ladungen des Vergleichstests 51 bis 60 statt rund 65 Token/s (während der ersten lief auf dem NAS ein Download), und die unzensierte Fassung auf `0.2.25-xtx3` schrieb am 04.12. in späteren Tests nach vier frischen Ladungen 54,5 bis 59,1 Token/s, während eine Wiederholung von Hand 63,5 bis 67,1 ergab, eine frische Ladung eingeschlossen ([`checks/steered-after-fresh-load.json`](../messen/daten/2026-12-04-strata-xtx-0.2.25/checks/steered-after-fresh-load.json)). Es zeigt sich also auf drei Engine-Versionen; eine einfache Anlaufphase nach dem Laden erklärt es nicht. Die Ursache ist weiter offen. Die volle statt der kurzen Betriebsmessung kam von dieser einen langsamen Zeile des Vergleichstests (das Tor sah das Original bei +24 %).
+- **Nadeltest des Release:** Meine Kette fährt den alten Release-Test nicht mehr; `tools/needle_bench.py` lief deshalb nach der Umstellung auf dem unveränderten Paket (`release-0.2.25/`).
+- **Strom und Kaltstart:** Die Strommessungen des Tages ergaben 1,5 Wh je 1.000 geschriebene Token beim Original (wiederholt, gleich) und 1,4 bei der unzensierten Fassung, wie am 29.11. Kaltstart (Median, Spanne): unzensierte Fassung 18,5 s (17,5 bis 20,5 s); Original 18,6 s (18,5 bis 23,5 s, ein Lauf mit 34,5 s, wiederholt mit 18,5 s).
+- **Inkling 2 Mini auf 0.2.25:** Stratas neue Aufteilung lässt bei 128K und 256K alle Experten auf der Karte, der K/V wächst bei Bedarf. Das Pack SQ-20 schreibt jetzt bei beiden Längen rund 75 Token/s (auf 0.2.20: 9,5 und 3,2) und las einen Prompt mit 197K Token, ohne dass der Grafikspeicher ausging. [#6853](https://github.com/Niko1221/Strata/issues/6853) habe ich mit den Zahlen geschlossen. Das 125B-Modell ersetzt es hier nicht: Im Deutschen ist es schwächer. Daten: [`messen/daten/2026-12-04-inkling-0.2.25/`](../messen/daten/2026-12-04-inkling-0.2.25/README.de.md).
+- Daten: [`messen/daten/2026-12-04-strata-xtx-0.2.25/`](../messen/daten/2026-12-04-strata-xtx-0.2.25/) (README darin).
+
 ## Korrektur 03.12.2026: Erfinden von Hand nachgelesen
 
 Das Diagramm zum Erfinden vom 14.11. zeigte die unzensierte Fassung weit hinter dem Original: 17 gegen 29 % des Erfundenen erkannt ohne Regeln, 91 gegen 98 % mit den vier Regeln. Diese Zahlen kamen aus der automatischen Wertung, nicht von Hand, obwohl die Fußzeile „Zweifelsfälle nachgelesen“ sagte; die Automatik übersieht Ablehnungen in ganzen Sätzen wie „Keines meiner Werkzeuge kann das“. Am 03.12.2026 liefen `faber` und `liber` auf `0.2.23-xtx3` in einer Sitzung neu, ohne Regeln, mit den vier Regeln und mit der Regel, mit der mein Agent läuft; jede Antwort auf Erfundenes ist von Hand gelesen, die Läufe aller fünf Modelle vom 14.11. nach derselben Regel ebenso.

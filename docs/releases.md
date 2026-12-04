@@ -6,6 +6,27 @@ In configs, scripts and file names the three versions of the model go by short n
 
 Newest first. Each release was measured against the one before it with the identical run config, only engine and control swapped. Summary table and chart: [README](../README.md#strata-releases-on-this-card).
 
+## Follow-up 4 Dec 2026: Strata 0.2.25, tested and switched over by my release chain on its own, now `0.2.25-xtx3`
+
+Engine and control 0.1.73. The release notes name news for Ling, Intel cards and Inkling and nothing for Flash-Next on this card; my patch applies unchanged. It is the first release my chain ran from start to end without me stepping in: release out at 22:58 on 3 Dec, chain started at 23:03, every gate passed, switched over at 03:33, operating measurements done at 05:11.
+
+| Median | Release 0.2.25 | Comparison |
+|---|---:|---:|
+| `strata_bench.py --long`, 3 alternating runs: prompt 4K / 16K / 32K, tokens/s | 848 / 1,983 / 2,390 | **1,689 / 2,538 / 3,150** (`0.2.25-xtx3`); release 0.2.24 on 2 Dec: 843 / 1,989 / 2,312 |
+| the same runs: decode chat / agent, tokens/s | 75.0 / 80.6 | 76.3 / 84.0 (`0.2.25-xtx3`) |
+| one round at full power: prompt 4K / 16K / 32K | 846 / 1,986 / 2,321 | 1,681 / 2,544 / 3,077 |
+| in the format of the release notes, uncensored version: prose / 4K document, tokens/s | 65.6 / 68.4 | release 0.2.24: 65.2 / 66.2 · `0.2.25-xtx3`: 67.9 / 71.8 |
+| the same with the original | 69.6 / 72.5 | release 0.2.24: 70.6 / 75.4 · `0.2.25-xtx3`: 71.3 / 78.8 |
+| wait for the first word, 128K / 250K prompt, s | 45 / 102 | 38 / 77 (`0.2.25-xtx3`) |
+| task set, passed of 102 | not graded | uncensored version 96, original 97 (`0.2.25-xtx3`; `0.2.23-xtx3`: 97 / 96) |
+
+- **Against the build in use, `0.2.23-xtx3`:** reading (uncensored version 16K / 58K / 128K: 2,400 / 3,464 / 3,608 against 2,397 / 3,449 / 3,623 tokens/s, median of two rounds), tool call, image input and control vector as before, hidden numbers 26 of 26; 250,000 tokens in 71.0 to 71.9 s; self-rescue checked with the uncensored version; 90 minutes of continuous load with 1,330 requests and no errors, 190 of 190 hidden numbers. Switched over on 4 Dec at 03:33; the acceptance test afterwards passed with both versions.
+- **Slow loads:** none of the 10 loads of the 0.2.25 package and none of the 10 of `0.2.25-xtx3` in the comparison block wrote slower; the 0.2.24 package had one in 10. They are not gone for good, though: the original on `0.2.23-xtx3` (engine 0.1.70) wrote 51 to 60 instead of about 65 tokens/s in both of its loads of the build test (during the first one a download was running on the NAS), and the uncensored version on `0.2.25-xtx3` wrote 54.5 to 59.1 tokens/s after four fresh loads in later tests on 4 Dec, while a repeat by hand gave 63.5 to 67.1, one fresh load included ([`checks/steered-after-fresh-load.json`](../messen/daten/2026-12-04-strata-xtx-0.2.25/checks/steered-after-fresh-load.json)). So it shows on three engine versions; a simple warm-up after loading does not explain it. Cause still unknown. The full instead of the short operating measurement came from that one slow row of the build test (the gate saw the original at +24 %).
+- **Needle test of the release:** my chain no longer runs the old release test; I ran `tools/needle_bench.py` on the unchanged package after the switch-over (`release-0.2.25/`).
+- **Power and cold start:** The day's power runs gave 1.5 Wh per 1,000 written tokens with the original (repeated, the same) and 1.4 with the uncensored version, as on 29 Nov. Cold start (median, range): uncensored version 18.5 s (17.5 to 20.5 s); original 18.6 s (18.5 to 23.5 s, one run at 34.5 s repeated with 18.5 s).
+- **Inkling 2 Mini on 0.2.25:** Strata's new split keeps all experts on the card at 128K and 256K, and the K/V grows as needed. The SQ-20 pack now writes at about 75 tokens/s at both lengths (9.5 and 3.2 on 0.2.20) and read a 197K prompt without running out of video memory. I closed [#6853](https://github.com/Niko1221/Strata/issues/6853) with the numbers. It does not replace the 125B model here: in German it is weaker. Data: [`messen/daten/2026-12-04-inkling-0.2.25/`](../messen/daten/2026-12-04-inkling-0.2.25/).
+- Data: [`messen/daten/2026-12-04-strata-xtx-0.2.25/`](../messen/daten/2026-12-04-strata-xtx-0.2.25/) (README inside).
+
 ## Correction 3 Dec 2026: making things up, read by hand
 
 The chart on making things up from 14 Nov showed the uncensored version far behind the original: 17 against 29 % of the made-up things recognised without rules, 91 against 98 % with the four rules. Those numbers came from the automatic verdict, not from reading, although the footer said "doubtful verdicts re-read"; the automatic verdict misses rejections written as full sentences such as "none of my tools can do that". On 3 Dec 2026 `faber` and `liber` ran again on `0.2.23-xtx3` in one session, without rules, with the four rules and with the rule my agent runs on; every answer to a made-up thing was read by hand, and so were the runs of all five models from 14 Nov, by the same rule.

@@ -1,0 +1,57 @@
+{
+ "note": "Writing speed of the model with control vector on 0.2.25-xtx3 (in use) on 4 Dec 2026, from tests of another model in which the in-use model was loaded fresh between runs. Prompt: a calm story of about 600 words, 900 new tokens, temperature 0, thinking off. In the runs at 05:52 to 08:13 one warm-up answer of 300 tokens came before the first measured one; at 05:52 and 06:14 the agent's memory service was still sending requests to the model server, from 06:53 on it was paused. At about 07:16 I repeated by hand: two answers in the load of 07:12, then a load of the plain model, then a fresh load of the model with control vector.",
+ "fresh_loads": [
+  {
+   "time": "05:52",
+   "mode": "quiet",
+   "tps": [
+    57.8,
+    54.6
+   ]
+  },
+  {
+   "time": "06:14",
+   "mode": "full",
+   "tps": [
+    56.8,
+    54.5
+   ]
+  },
+  {
+   "time": "07:12",
+   "mode": "quiet",
+   "tps": [
+    55.4
+   ]
+  },
+  {
+   "time": "08:13",
+   "mode": "quiet",
+   "tps": [
+    59.1
+   ]
+  }
+ ],
+ "for_comparison": {
+  "same_script_23_nov_2026_on_0.2.20": [
+   66.1,
+   62.7
+  ]
+ },
+ "repeat_by_hand_07_16": {
+  "load_of_07_12_story_tps": [
+   67.1,
+   64.7
+  ],
+  "load_of_07_12_second_prompt_tps": [
+   70.7,
+   72.4
+  ],
+  "fresh_load_after_plain_model_story_tps": [
+   63.5
+  ],
+  "fresh_load_after_plain_model_second_prompt_tps": [
+   65.7
+  ]
+ }
+}
