@@ -323,8 +323,8 @@ def seite(sp):
     nq4 = [w["nvme_read_gb"] for r in nl if r["file"] == "UD-Q4_K_XL" for w in r["decode_900_tokens"]]
     md = lambda ordner, de_="Messdaten", en_="Measurements": f'<a href="{GH}/tree/main/messen/daten/{ordner}">{T(de_, en_)}</a>'
     A(f"<h3>{T('Fünf Alternativen, die es nicht geworden sind', 'Five alternatives that did not make it')}</h3>")
-    P(T(f"Zwei größere Quants und drei andere Modelle oder Fassungen liefen auf derselben Karte. Keine ersetzt das 125B-Modell als IQ3_XXS, das mit rund {z(min(nd('IQ3_XXS (in use)')), sp, 0)} Token je Sekunde schreibt und 95 bis 98 von 102 Aufgaben besteht.",
-        f"Two bigger quants and three other models or versions ran on the same card. None replaces the 125B model as IQ3_XXS, which writes at about {z(min(nd('IQ3_XXS (in use)')), sp, 0)} tokens per second and passes 95 to 98 of 102 tasks."))
+    P(T(f"Zwei größere Quants und drei andere Modelle oder Fassungen liefen auf derselben Karte. Keine ersetzt das 125B-Modell als IQ3_XXS, das 95 bis 98 von 102 Aufgaben besteht. Im Vergleich der Quants am 20./21.11. (Strata 0.2.17) schrieb es rund {z(min(nd('IQ3_XXS (in use)')), sp, 0)} Token je Sekunde, auf Strata 0.2.25 sind es bei langen Antworten rund {z(s['tps'], sp, 0)}.",
+        f"Two bigger quants and three other models or versions ran on the same card. None replaces the 125B model as IQ3_XXS, which passes 95 to 98 of 102 tasks. In the quant comparison of 20/21 Nov (Strata 0.2.17) it wrote at about {z(min(nd('IQ3_XXS (in use)')), sp, 0)} tokens per second; on Strata 0.2.25 long answers come at about {z(s['tps'], sp, 0)}."))
     A(tabelle([T("Kandidat", "Candidate"), T("Schreiben T/s", "Decode tok/s"), T("Woran es scheitert", "Why not"), T("Daten", "Data")], [
         [T("Quant UD-IQ4_XS (93,7 GB)", "Quant UD-IQ4_XS (93.7 GB)"), f"{z(min(nd('UD-IQ4_XS')), sp, 0)}–{z(max(nd('UD-IQ4_XS')), sp, 0)}",
          T(f"besteht eine Aufgabe weniger (im Rahmen der Streuung) und lässt nur {z(r1(nram), sp, 1)} GiB RAM frei", f"passes one task fewer (within the run-to-run spread) and leaves only {z(r1(nram), sp, 1)} GiB of RAM available"), md("2026-11-21-nvme-streaming")],

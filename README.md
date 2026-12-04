@@ -151,7 +151,7 @@ With the uncensored version in daily use (`liber`, with image input) loaded and 
 
 ### Five alternatives that did not make it
 
-Two bigger quants and three other models or versions ran on the same card from 20 Nov to 4 Dec 2026. None replaces the 125B model as IQ3_XXS, which writes at about 61 tokens/s and passes 95 to 98 of 102 tasks. Setup, numbers and raw data are in the README of each data folder.
+Two bigger quants and three other models or versions ran on the same card from 20 Nov to 4 Dec 2026. None replaces the 125B model as IQ3_XXS, which passes 95 to 98 of 102 tasks. In the quant comparison of 20/21 Nov (Strata 0.2.17) it wrote at about 61 tokens/s; on Strata 0.2.25 long answers come at about 73. Setup, numbers and raw data are in the README of each data folder.
 
 | Candidate | Writing | Why not | Details |
 |---|---:|---|---|

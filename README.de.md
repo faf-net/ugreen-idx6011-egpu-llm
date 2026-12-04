@@ -152,7 +152,7 @@ Mit geladener, ruhender unzensierter Fassung im täglichen Einsatz (`liber`, mit
 
 ### Fünf Alternativen, die es nicht geworden sind
 
-Zwei größere Quants und drei andere Modelle oder Fassungen liefen vom 20.11. bis 04.12.2026 auf derselben Karte. Keine ersetzt das 125B-Modell als IQ3_XXS, das mit rund 61 Token/s schreibt und 95 bis 98 von 102 Aufgaben besteht. Aufbau, Zahlen und Rohdaten stehen im README des jeweiligen Datenordners.
+Zwei größere Quants und drei andere Modelle oder Fassungen liefen vom 20.11. bis 04.12.2026 auf derselben Karte. Keine ersetzt das 125B-Modell als IQ3_XXS, das 95 bis 98 von 102 Aufgaben besteht. Im Vergleich der Quants am 20./21.11. (Strata 0.2.17) schrieb es rund 61 Token/s, auf Strata 0.2.25 sind es bei langen Antworten rund 73. Aufbau, Zahlen und Rohdaten stehen im README des jeweiligen Datenordners.
 
 | Kandidat | Schreiben | Woran es scheitert | Einzelheiten |
 |---|---:|---|---|
