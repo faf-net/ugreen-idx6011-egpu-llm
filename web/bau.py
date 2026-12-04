@@ -323,8 +323,8 @@ def seite(sp):
     nq4 = [w["nvme_read_gb"] for r in nl if r["file"] == "UD-Q4_K_XL" for w in r["decode_900_tokens"]]
     md = lambda ordner, de_="Messdaten", en_="Measurements": f'<a href="{GH}/tree/main/messen/daten/{ordner}">{T(de_, en_)}</a>'
     A(f"<h3>{T('Fünf Alternativen, die es nicht geworden sind', 'Five alternatives that did not make it')}</h3>")
-    P(T(f"Zwei größere Quants und drei andere Modelle oder Fassungen liefen auf derselben Karte. Keine ersetzt das 125B-Modell als IQ3_XXS, das mit rund {z(min(nd('IQ3_XXS (in use)')), sp, 0)} Token je Sekunde schreibt und 96 bis 98 von 102 Aufgaben besteht.",
-        f"Two bigger quants and three other models or versions ran on the same card. None replaces the 125B model as IQ3_XXS, which writes at about {z(min(nd('IQ3_XXS (in use)')), sp, 0)} tokens per second and passes 96 to 98 of 102 tasks."))
+    P(T(f"Zwei größere Quants und drei andere Modelle oder Fassungen liefen auf derselben Karte. Keine ersetzt das 125B-Modell als IQ3_XXS, das mit rund {z(min(nd('IQ3_XXS (in use)')), sp, 0)} Token je Sekunde schreibt und 95 bis 98 von 102 Aufgaben besteht.",
+        f"Two bigger quants and three other models or versions ran on the same card. None replaces the 125B model as IQ3_XXS, which writes at about {z(min(nd('IQ3_XXS (in use)')), sp, 0)} tokens per second and passes 95 to 98 of 102 tasks."))
     A(tabelle([T("Kandidat", "Candidate"), T("Schreiben T/s", "Decode tok/s"), T("Woran es scheitert", "Why not"), T("Daten", "Data")], [
         [T("Quant UD-IQ4_XS (93,7 GB)", "Quant UD-IQ4_XS (93.7 GB)"), f"{z(min(nd('UD-IQ4_XS')), sp, 0)}–{z(max(nd('UD-IQ4_XS')), sp, 0)}",
          T(f"besteht eine Aufgabe weniger (im Rahmen der Streuung) und lässt nur {z(r1(nram), sp, 1)} GiB RAM frei", f"passes one task fewer (within the run-to-run spread) and leaves only {z(r1(nram), sp, 1)} GiB of RAM available"), md("2026-11-21-nvme-streaming")],
@@ -335,8 +335,9 @@ def seite(sp):
          md("2026-11-22-hy4-flash") + " · " + md("2026-11-23-hy4-0.2.20", "Nachtest", "re-test")],
         [T("Unzensierte Fassung von OrcaRouter (IQ3_XXS, 85 GB)", "Uncensored version from OrcaRouter (IQ3_XXS, 85 GB)"), T("5–10 % langsamer", "5–10 % slower"),
          T("89 statt 97 von 102 Aufgaben, vor allem bei Werkzeugaufrufen und Sicherheit; braucht ein RAM-Budget", "89 instead of 97 of 102 tasks, losing mostly on tool calls and safety; needs a RAM budget"), md("2026-11-23-orcarouter")],
-        [T("Inkling 2 Mini von Thinking Machines", "Inkling 2 Mini from Thinking Machines"), T("71–73 oder 9,5", "71–73 or 9.5"),
-         T("schnell nur bis rund 100.000 Token, dann fehlt Grafikspeicher; mit der Aufteilung für lange Prompts 9,5; 94 Aufgaben, schwaches Deutsch", "fast only up to about 100,000 tokens, then video memory runs out; 9.5 with the split for long prompts; 94 tasks, weak German"), md("2026-11-23-inkling-2-mini")],
+        [T("Inkling 2 Mini von Thinking Machines", "Inkling 2 Mini from Thinking Machines"), T("rund 75 bis 256K (auf 0.2.20: 9,5)", "about 75 up to 256K (on 0.2.20: 9.5)"),
+         T("seit Strata 0.2.25 schnell und lang zugleich, 96 Aufgaben wie das 125B-Modell; im Deutschen schwächer, im blinden Vergleich 3 gegen 6 Siege", "fast and long at once since Strata 0.2.25, 96 tasks like the 125B model; weaker in German, 3 against 6 wins in a blind comparison"),
+         md("2026-12-04-inkling-0.2.25", "Messdaten 0.2.25", "Measurements 0.2.25") + " · " + md("2026-11-23-inkling-2-mini", "0.2.19/0.2.20", "0.2.19/0.2.20")],
     ], text=(2, 3)))
     A(f"<h3 id=\"warten\">{T('Wartezeiten im Alltag', 'Waiting times in everyday use')}</h3>")
     if warte and zwei:
