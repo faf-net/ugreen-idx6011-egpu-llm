@@ -619,7 +619,7 @@ def modellname(m, sp):
 
 
 def dicht_moe(d, sp):
-    """Sechs Modelle auf einer Karte: Schreibtempo gegen verdeckt benotetes Deutsch."""
+    """Modelle auf einer Karte: Schreibtempo gegen verdeckt benotetes Deutsch (seit 05.12.2026 mit Qwen4-35B-A3B)."""
     en = sp == "en"
     T = lambda de, en_: en_ if en else de
     daten = dict(json.load(open(os.path.join(d, "2026-11-14-erfinden/nacht.json"), encoding="utf-8"))["modelle"])
@@ -628,7 +628,7 @@ def dicht_moe(d, sp):
     daten["qwen35"] = {"schreiben_leise": werk["xtx-vulkan"]["schreiben_tps_median"], "deutsch_60": q["qwen35"]["deutsch_blind_60"], "punkte": {"gesamt": q["qwen35"]["bestanden_gesamt"]}}
     s = Svg()
     titel = T("Schnell und gutes Deutsch zugleich: nur die 125B-Modelle", "Fast and good German at once: only the 125B models")
-    kopf(s, T("RX 7900 XTX · sechs Modelle · 13. bis 15.11.2026", "RX 7900 XTX · six models · 13 to 15 Nov 2026"), titel)
+    kopf(s, T("RX 7900 XTX · neun Modelle und Fassungen · 13.11. bis 05.12.2026", "RX 7900 XTX · nine models and versions · 13 Nov to 5 Dec 2026"), titel)
     feld(s, L, 104, T("Deutsch (verdeckt benotet, von 60) gegen Schreibtempo", "German (graded blind, of 60) against decode speed"),
          T("weiter rechts ist schneller, weiter oben ist besser · die Deutschachse beginnt bei 30", "further right is faster, further up is better · the German axis starts at 30"))
     p = Hoch(s, L, R, 144, 504, 60, 30)
@@ -655,13 +655,24 @@ def dicht_moe(d, sp):
         ty = y - 20 if m == "liber" else y - 10 if m == "qwen27" else y + 4
         s.text(tx, ty, modellname(m, sp) + (" *" if m == "qwen35" else ""), 11, ACC if moe else INK, "sans", anker, 600)
         s.text(tx, ty + 13, f"{z(w['schreiben_leise'], sp)} tok/s · {w['deutsch_60']}/60 · {w['punkte']['gesamt']}/102", 9, MUTED, "mono", anker)
-    h = fuss(s, 566, (("punkt", ACC, T("Flash-Next 125B, auf VRAM und RAM verteilt (Strata)", "Flash-Next 125B, split between VRAM and RAM (Strata)")),
-                      ("punkt-hohl", STAHL, T("kleinere Modelle, ganz im VRAM (llama.cpp)", "smaller models, fully in VRAM (llama.cpp)")),
-                      ("ton", "salbei", T("Zielbereich: ab 50 Token/s und ab 48 von 60", "target area: from 50 tokens/s and from 48 of 60"))),
-             T("Deutsch: 12 Aufgaben, Antworten anonymisiert und verdeckt benotet · dritte Zahl: bestandene von 102 automatisch bewerteten Aufgaben · * UGREENs Werksmodell: eigene Benotungsrunde am 15.11., in der Flash-Next IQ3_XXS 47 statt 51 Punkte erhielt; sein Wert liegt auf der Skala der übrigen also eher etwas höher · Daten: messen/daten/2026-11-14-erfinden/nacht.json, 2026-11-15-betrieb/qualitaet.json",
-               "German: 12 tasks, answers anonymised and graded blind · third number: passed out of 102 auto-graded tasks · * UGREEN's stock model: separate grading round on 15 Nov in which Flash-Next IQ3_XXS got 47 instead of 51 points, so on the others' scale its value is probably a little higher · data: messen/daten/2026-11-14-erfinden/nacht.json, 2026-11-15-betrieb/qualitaet.json"))
-    return "dicht-moe", titel, T("Sechs Modelle auf einer Karte nach Schreibtempo und verdeckt benotetem Deutsch: die drei 125B-Modelle schreiben mit 62 bis 74 Token je Sekunde bei 46 bis 54 von 60 Punkten, zwei dichte Modelle mit 35 und 36 bei 38 und 52, UGREENs Qwen 3.5 mit 114 bei 37.",
-                                 "Six models on one card by decode speed and blind-graded German: the three 125B models write at 62 to 74 tokens per second with 46 to 54 of 60 points, two dense models at 35 and 36 with 38 and 52, UGREEN's Qwen 3.5 at 114 with 37."), s, h
+    # Qwen4-35B-A3B (04./05.12.2026, eigene Benotungsrunden, 256K Kontext)
+    q4 = json.load(open(os.path.join(d, QWEN4, "speed-and-tasks.json"), encoding="utf-8"))
+    for k, name, runde in (("qwen4-heretic-iq4xs", "Qwen4-35B IQ4_XS **", ""), ("qwen4-heretic-q4km", "Qwen4-35B Q4_K_M **", "_runde2"), ("qwen4-heretic-q8", "Qwen4-35B Q8_0 **", "_runde3")):
+        tps, de = q4["leise"][k]["schreiben_tps"][1], q4["deutsch_blind" + runde]["ergebnis"][k]["punkte_von_60"]
+        auf = q4["aufgabensatz"].get(k, {}).get("bestanden")
+        x, y = X(tps), p.Y(de)
+        s.punkt(x, y, PETROL, True, r=6)
+        ty = y - 22 if k == "qwen4-heretic-iq4xs" else y + 4
+        s.text(x + 14, ty, name, 11, INK, "sans", None, 600)
+        s.text(x + 14, ty + 13, f"{z(tps, sp)} tok/s · {de}/60" + (f" · {auf}/102" if auf else ""), 9, MUTED, "mono")
+    h = fuss(s, 566, (("punkt", ACC, T("Flash-Next 125B, VRAM und RAM (Strata)", "Flash-Next 125B, VRAM and RAM (Strata)")),
+                      ("punkt-hohl", STAHL, T("kleinere Modelle, ganz im VRAM", "smaller models, fully in VRAM")),
+                      ("punkt-hohl", PETROL, T("Qwen4-35B-A3B bei 256K", "Qwen4-35B-A3B at 256K")),
+                      ("ton", "salbei", T("Ziel: ab 50 Token/s und 48 von 60", "target: from 50 tokens/s and 48 of 60"))),
+             T("Deutsch: 12 Aufgaben, Antworten anonymisiert und verdeckt benotet · dritte Zahl: bestandene von 102 automatisch bewerteten Aufgaben · * UGREENs Werksmodell: eigene Benotungsrunde am 15.11., in der Flash-Next IQ3_XXS 47 statt 51 Punkte erhielt; sein Wert liegt auf der Skala der übrigen also eher etwas höher · ** Qwen4 Heretic auf llama.cpp, eigene Benotungsrunden am 04./05.12. mit 56 statt 54 Punkten für Flash-Next (unzensiert); auf der Skala der übrigen also eher etwas tiefer · Daten: messen/daten/2026-12-04-qwen4-35b-a3b/, messen/daten/2026-11-14-erfinden/nacht.json, 2026-11-15-betrieb/qualitaet.json",
+               "German: 12 tasks, answers anonymised and graded blind · third number: passed out of 102 auto-graded tasks · * UGREEN's stock model: separate grading round on 15 Nov in which Flash-Next IQ3_XXS got 47 instead of 51 points, so on the others' scale its value is probably a little higher · ** Qwen4 Heretic on llama.cpp, separate grading rounds on 4/5 Dec with 56 instead of 54 points for Flash-Next (uncensored); probably a little lower on the others' scale · data: messen/daten/2026-12-04-qwen4-35b-a3b/, messen/daten/2026-11-14-erfinden/nacht.json, 2026-11-15-betrieb/qualitaet.json"))
+    return "dicht-moe", titel, T("Sechs Modelle auf einer Karte nach Schreibtempo und verdeckt benotetem Deutsch: die drei 125B-Modelle schreiben mit 62 bis 74 Token je Sekunde bei 46 bis 54 von 60 Punkten, zwei dichte Modelle mit 35 und 36 bei 38 und 52, UGREENs Qwen 3.5 mit 114 bei 37, Qwen4-35B-A3B bei 256K Kontext als IQ4_XS, Q4_K_M und Q8_0 mit 88, 52 und 25 bei 39, 43 und 44.",
+                                 "Six models on one card by decode speed and blind-graded German: the three 125B models write at 62 to 74 tokens per second with 46 to 54 of 60 points, two dense models at 35 and 36 with 38 and 52, UGREEN's Qwen 3.5 at 114 with 37, Qwen4-35B-A3B at 256K context as IQ4_XS, Q4_K_M and Q8_0 at 88, 52 and 25 with 39, 43 and 44."), s, h
 
 
 def cloud_vergleich(d, sp):

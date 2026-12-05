@@ -13,7 +13,9 @@ pausiere den Lauf“). Zwei Fragen: Hilft ein anderes Modell auf derselben Karte
 **Dichte Modelle helfen nicht.** Qwen3.8-27B und Gemma 4 31B (je Q4, ganz im VRAM, llama.cpp Vulkan) gegen die beiden
 MoE-Modelle dieses NAS (Strata 0.2.12), alle durch dasselbe Messprogramm:
 
-![Sechs Modelle auf einer Karte: Schreibtempo gegen Deutsch](../bilder/dicht-moe-de.png)
+![Modelle auf einer Karte: Schreibtempo gegen Deutsch](../bilder/dicht-moe-de.png)
+
+Die drei Punkte für Qwen4-35B-A3B kamen am 05.12.2026 dazu ([Messdaten](../messen/daten/2026-12-04-qwen4-35b-a3b/README.de.md)); die Tabelle zeigt den Vergleich vom November.
 
 | | Aufgaben (102) | Deutsch, blind (60) | Urteil (9) | Schreiben t/s | Einlesen 32K t/s | erstes Token bei 32K |
 |---|---|---|---|---|---|---|

@@ -13,7 +13,9 @@ another model on the same card help, and what else does?
 **Dense models do not help.** Qwen3.8-27B and Gemma 4 31B (Q4 each, fully in VRAM, llama.cpp Vulkan) against the two
 MoE models of this NAS (Strata 0.2.12), all through the same benchmark:
 
-![Six models on one card: decode speed against German](../bilder/dicht-moe-en.png)
+![Models on one card: decode speed against German](../bilder/dicht-moe-en.png)
+
+The three points for Qwen4-35B-A3B were added on 5 Dec 2026 ([measurements](../messen/daten/2026-12-04-qwen4-35b-a3b/README.md)); the table shows the comparison from November.
 
 | | tasks (102) | German, blind (60) | judgement (9) | decode tok/s | prefill 32K tok/s | first token at 32K |
 |---|---|---|---|---|---|---|
