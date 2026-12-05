@@ -348,7 +348,7 @@ Stratas Engine bringt Umgebungsschalter für das Einlesen mit, die auf dieser Ka
 
 ## Strata-Versionen auf dieser Karte
 
-Jede Version seit 0.2.0-beta ist hier gegen ihre Vorgängerin gemessen, mit identischer Laufkonfiguration, nur Engine und Control getauscht. Seit dem 18.11.2026 läuft im Betrieb der Eigenbau; die Rauten im Diagramm zeigen ihn auf jeder Basis, im Wechsel mit dem Release gemessen. Die hohle rote Raute bei 0.2.19 zeigt, wo das Einlesen ohne `0.2.19-xtx3` gelandet wäre. Einzelheiten, Tabellen und Rohdaten zu jeder Version: [docs/releases.de.md](docs/releases.de.md).
+Jede Version seit 0.2.0-beta ist hier gegen ihre Vorgängerin gemessen, mit identischer Laufkonfiguration, nur Engine und Control getauscht; nur 0.2.26 nicht, weil es für dieses Modell die Engine von 0.2.25 behält. Seit dem 18.11.2026 läuft im Betrieb der Eigenbau; die Rauten im Diagramm zeigen ihn auf jeder Basis, im Wechsel mit dem Release gemessen. Die hohle rote Raute bei 0.2.19 zeigt, wo das Einlesen ohne `0.2.19-xtx3` gelandet wäre. Einzelheiten, Tabellen und Rohdaten zu jeder Version: [docs/releases.de.md](docs/releases.de.md).
 
 ![Strata-Versionen auf derselben Karte](bilder/versionen-de.png)
 
@@ -389,6 +389,7 @@ Jede Version seit 0.2.0-beta ist hier gegen ihre Vorgängerin gemessen, mit iden
 | Eigenbau strata-xtx `0.2.24-xtx3` | 02.12. | **in Betrieb** am 02.12. von 15:08 bis 18:19; alle Prüfungen bestanden, gleich schnell wie `0.2.23-xtx3`; zurückgenommen, weil 4 von 26 Ladungen 14 bis 17 % langsamer schrieben (0.2.23-xtx3: 0 von 14) | [#7694](https://github.com/Niko1221/Strata/issues/7694) |
 | 0.2.25 | 03./04.12. | als Release geprüft (Engine und Control 0.1.73; Neues für Ling, Intel-Karten und Inkling, für diese Karte nichts genannt): Einlesen 848 / 1.983 / 2.390 Token/s bei 4K / 16K / 32K (Release 0.2.24: 843 / 1.989 / 2.312); im Format der Release-Notes Prosa 65,6 gegen 65,2, Dokument 68,4 gegen 66,2 Token/s für 0.2.24 (unzensierte Fassung); keine langsame Ladung in 10 | – |
 | Eigenbau strata-xtx **`0.2.25-xtx3`** | 03./04.12. | **in Betrieb, aktuell** seit 04.12., 03:33, von meiner Release-Kette selbst umgestellt; liest **1.689 / 2.538 / 3.150** Token/s bei 4K / 16K / 32K (Release 0.2.25 in denselben Läufen: 848 / 1.983 / 2.390), 250.000 Token in 77 statt 102 s, schreibt im Chat 76,3 statt 75,0 Token/s; Aufgabensatz 97 (Original) und 96 (unzensierte Fassung); 90 Minuten Dauerlast ohne Fehler; Selbstrettung mit der unzensierten Fassung geprüft; im Vergleichsblock keine langsame Ladung (10 Ladungen), anderswo zeigten sich weiter langsame Ladungen, Ursache offen ([docs/releases.de.md](docs/releases.de.md)) | – |
+| 0.2.26 | 04.12. | nicht gemessen: für dieses Modell ändert sich nichts (die Engine bleibt 0.1.73 wie in 0.2.25, neu sind Control 0.1.74 und eine eigene Engine für Qwen4-35B-A3B); gut vier Stunden später von 0.2.27 abgelöst | – |
 
 ## Starten
 

@@ -347,7 +347,7 @@ Strata's engine ships environment switches for prompt reading that are off on th
 
 ## Strata releases on this card
 
-Every release since 0.2.0-beta was measured here against the one before it, with the identical run config and only engine and control swapped. Since 18 Nov 2026 my own build runs in production; the diamonds in the chart show it on each base, measured alternating with the release. The hollow red diamond at 0.2.19 shows where reading would have landed without `0.2.19-xtx3`. Details, tables and raw data for each one: [docs/releases.md](docs/releases.md).
+Every release since 0.2.0-beta was measured here against the one before it, with the identical run config and only engine and control swapped; only 0.2.26 was not, because it keeps the engine of 0.2.25 for this model. Since 18 Nov 2026 my own build runs in production; the diamonds in the chart show it on each base, measured alternating with the release. The hollow red diamond at 0.2.19 shows where reading would have landed without `0.2.19-xtx3`. Details, tables and raw data for each one: [docs/releases.md](docs/releases.md).
 
 ![Strata releases on the same card](bilder/versionen-en.png)
 
@@ -388,6 +388,7 @@ Every release since 0.2.0-beta was measured here against the one before it, with
 | my own build strata-xtx `0.2.24-xtx3` | 2 Dec | **in production** on 2 Dec from 15:08 to 18:19; passed every check, as fast as `0.2.23-xtx3`; taken back because 4 of 26 loads wrote 14 to 17 % slower (0.2.23-xtx3: 0 of 14) | [#7694](https://github.com/Niko1221/Strata/issues/7694) |
 | 0.2.25 | 3/4 Dec | tested as a release (engine and control 0.1.73; news for Ling, Intel cards and Inkling, nothing named for this card): reading 848 / 1,983 / 2,390 tokens/s at 4K / 16K / 32K (release 0.2.24: 843 / 1,989 / 2,312); in the format of the release notes prose 65.6 against 65.2, document 68.4 against 66.2 tokens/s for 0.2.24 (uncensored version); no slow load in 10 | – |
 | own build strata-xtx **`0.2.25-xtx3`** | 3/4 Dec | **in production, current** since 4 Dec, 03:33, switched over by my release chain itself; reads **1,689 / 2,538 / 3,150** tokens/s at 4K / 16K / 32K (release 0.2.25 in the same runs: 848 / 1,983 / 2,390), 250,000 tokens in 77 instead of 102 s, decodes at 76.3 instead of 75.0 tokens/s in chat; task set 97 (original) and 96 (uncensored version); 90 minutes of continuous load without an error; self-rescue checked with the uncensored version; no slow load in the comparison block (10 loads), slow loads still showed elsewhere, cause unknown ([docs/releases.md](docs/releases.md)) | – |
+| 0.2.26 | 4 Dec | not measured: nothing changes for this model (the engine stays 0.1.73 as in 0.2.25, new are control 0.1.74 and a separate engine for Qwen4-35B-A3B); superseded by 0.2.27 a good four hours later | – |
 
 ## Run
 
