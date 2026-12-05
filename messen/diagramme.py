@@ -1576,8 +1576,74 @@ def schalter_lang(d, sp):
     return "schalter-lang", titel, T(f"Einlesetempo langer Prompts von 70.000 bis 250.000 Token ohne und mit 28 Umgebungsschaltern, für die Variante mit Steuervektor und das Originalmodell: in beiden gut doppelt so schnell, 250.000 Token dauern {z(s_mit, sp, 0)} statt {z(s_ohne, sp, 0)} Sekunden.",
                                      f"Reading speed for long prompts from 70,000 to 250,000 tokens without and with 28 environment switches, for the variant with control vector and the original model: a good twice as fast in both, 250,000 tokens take {z(s_mit, sp, 0)} instead of {z(s_ohne, sp, 0)} seconds."), s, h
 
+QWEN4 = "2026-12-04-qwen4-35b-a3b"
 
-ALLE = (eigenbau, bremse, schalter, schalter_lang, tiefe,mtp_annahme, pool_workers, versionen, docker_image, kontext, speicher, dicht_moe, cloud_vergleich, erfinden, gegenprobe, urteil, schichten, bildmodelle, dflash2, betrieb, werksmodell, aufbau, parallel, steuervektor)
+
+def qwen4(d, sp):
+    """Qwen4-35B-A3B gegen Flash-Next 125B bei 256K Kontext: Schreibtempo und Einlesetempo nach Tiefe, llama.cpp und Strata."""
+    T = lambda de, en_: en_ if sp == "en" else de
+    w = json.load(open(os.path.join(d, QWEN4, "speed-and-tasks.json"), encoding="utf-8"))
+    FN, QS, QL, QK = "flash-next-iq3xxs-cv", "qwen4-heretic-iq4xs-strata", "qwen4-heretic-iq4xs", "qwen4-heretic-q4km"
+    reihen = ((FN, ACC, False, T("Flash-Next 125B IQ3_XXS, unzensiert (Steuervektor), Strata", "Flash-Next 125B IQ3_XXS, uncensored (control vector), Strata"), "Flash-Next"),
+              (QS, STAHL, False, "Qwen4-35B Heretic IQ4_XS, Strata 0.2.27", "Qwen4 Strata"),
+              (QL, STAHL, True, "Qwen4-35B Heretic IQ4_XS, llama.cpp", "Qwen4 llama.cpp"),
+              (QK, PETROL, False, "Qwen4-35B Heretic Q4_K_M, llama.cpp", "Qwen4 Q4_K_M"))
+    fn, he = w["tief"][FN]["200K"], w["tief"][QS]["200K"]
+    mal = fn["token_je_s"] / he["token_je_s"]
+    plus = 100 * (w["leise"][QS]["schreiben_tps"][1] / w["leise"][FN]["schreiben_tps"][1] - 1)
+    s = Svg()
+    titel = T(f"Qwen4-35B schreibt {z(plus, sp, 0)} % schneller, Flash-Next liest 200.000 Token {z(mal, sp, 1)}-mal so schnell",
+              f"Qwen4-35B writes {z(plus, sp, 0)} % faster, Flash-Next reads 200,000 tokens {z(mal, sp, 1)} times as fast")
+    kopf(s, T("RX 7900 XTX · 256K Kontext · Qwen4-35B-A3B gegen Flash-Next 125B · 04.12.2026", "RX 7900 XTX · 256K context · Qwen4-35B-A3B against Flash-Next 125B · 4 Dec 2026"), titel)
+    # A · Schreiben
+    xa1 = 404
+    feld(s, L, 104, T("A · Schreiben · Token/s", "A · Decode · tokens/s"), T("lange Antwort · leise und voll · höher ist schneller", "long answer · quiet and full · higher is faster"))
+    p = Hoch(s, L, xa1, 144, 384, 100)
+    p.achse(20, sp)
+    bw, gruppe = 27, (xa1 - L) / len(reihen)
+    for i, (k, farbe, hohl, _, kurz) in enumerate(reihen):
+        m = L + gruppe * (i + 0.5)
+        for j, modus in enumerate(("leise", "max")):
+            v = w[modus][k]["schreiben_tps"][1]
+            x = m + (j - 0.5) * (bw + 4)
+            y = p.Y(v)
+            s.rect(x - bw / 2, y, bw, 384 - y, farbe, deck=0.06 if hohl else (0.18 if j == 0 else 0.34), strich="3,2" if hohl else None)
+            s.text(x, y - 7, z(v, sp, 0), 9, farbe if i == 0 else MUTED, "mono", "middle", 600 if i == 0 else None)
+        s.text(m, 400, kurz, 9, INK, "sans", "middle")
+    s.text((L + xa1) / 2, 420, T("links leise, rechts voll", "left quiet, right full").upper(), 8, MUTED, "mono", "middle", sperr="0.14em")
+    # B · Einlesen nach Tiefe
+    xb0 = 480
+    feld(s, xb0, 104, T("B · Einlesen · Token/s", "B · Prefill · tokens/s"), T("frischer Prompt · Median aus 3 Läufen · höher ist schneller", "fresh prompt · median of 3 runs · higher is faster"))
+    p = Hoch(s, xb0, R, 144, 384, 3600)
+    p.achse(400, sp)
+    X = lambda v: xb0 + 20 + (math.log2(v) - math.log2(1000)) / (math.log2(200000) - math.log2(1000)) * (R - 150 - xb0 - 20)
+    for v, name in ((1000, "1K"), (8000, "8K"), (32000, "32K"), (128000, "128K"), (200000, "200K")):
+        s.line(X(v), 384, X(v), 388, ACHSE)
+        s.text(X(v) + (-7 if v == 128000 else 7 if v == 200000 else 0), 400, name, 9, MUTED, "mono", "middle")
+    s.text((xb0 + R - 150) / 2, 420, T("Länge des Prompts (Token)", "prompt length (tokens)").upper(), 8, MUTED, "mono", "middle", sperr="0.14em")
+    marken = []
+    for k, farbe, hohl, _, kurz in reihen:
+        werte = [(n, w["leise"][k]["einlesen"][t]["token_je_s"]) for n, t in ((1000, "1K"), (8000, "8K"), (32000, "32K"))]
+        werte += [(n, w["tief"][k][t]["token_je_s"]) for n, t in ((128000, "128K"), (200000, "200K"))]
+        pts = [(X(n), p.Y(v)) for n, v in werte]
+        s.zug(pts, farbe, 2 if not hohl else 1.4)
+        for x, y in pts:
+            s.punkt(x, y, farbe, hohl)
+        marken.append((pts[-1][1], farbe, kurz, z(werte[-1][1], sp)))
+    endmarken(s, X(200000) + 12, marken)
+    sek = [z(w["tief"][k]["200K"]["erstes_wort_s"], sp, 0) for k, *_ in reihen]
+    s.text(xb0 + 28, p.Y(3350), T(f"200.000 Token: {sek[0]} s gegen {sek[1]}, {sek[2]} und {sek[3]} s.", f"200,000 tokens: {sek[0]} s against {sek[1]}, {sek[2]} and {sek[3]} s."), 14, INK, "serif", kursiv=True)
+    a = w["aufgabensatz"]
+    d1, d2, d3 = (w["deutsch_blind" + x]["ergebnis"] for x in ("", "_runde2", "_runde3"))
+    q = [x[QL]["punkte_von_60"] for x in (d1, d2, d3)]
+    h = fuss(s, 444, tuple(("linie-hohl" if hohl else "linie", farbe, kurz) for _, farbe, hohl, _, kurz in reihen),
+             T(f"UGREEN iDX6011 Pro, 64 GB RAM, RX 7900 XTX im Dock · alle mit 262.144 Token Kontext, K/V in 8 Bit · Flash-Next IQ3_XXS, unzensiert (Steuervektor), auf strata-xtx 0.2.25 · Qwen4-35B-A3B Heretic (synthetic0x) IQ4_XS auf Strata 0.2.27 (Engine strata-q4-lite 0.1.74, ohne Bild, ohne Entwurfskopf) · dasselbe auf llama.cpp b12973 (Vulkan, Einbettungstabelle im RAM) · Q4_K_M auf llama.cpp mit den Experten von sieben Schichten im RAM · Deutsch, blind benotet, von 60: Flash-Next {d1[FN]['punkte_von_60']}, Qwen4 IQ4_XS {min(q)} bis {max(q)} (drei Runden), Q4_K_M {d2[QK]['punkte_von_60']}, Q8_0 {d3['qwen4-heretic-q8']['punkte_von_60']} · bestandene Aufgaben von 102: {a[FN]['bestanden']} / {a[QL]['bestanden']} / {a[QK]['bestanden']} · Daten: messen/daten/{QWEN4}/",
+               f"UGREEN iDX6011 Pro, 64 GB RAM, RX 7900 XTX in the dock · all with 262,144 tokens of context, K/V in 8 bits · Flash-Next IQ3_XXS, uncensored (control vector), on strata-xtx 0.2.25 · Qwen4-35B-A3B Heretic (synthetic0x) IQ4_XS on Strata 0.2.27 (engine strata-q4-lite 0.1.74, no image input, no draft head) · the same on llama.cpp b12973 (Vulkan, embedding table in RAM) · Q4_K_M on llama.cpp with the expert weights of seven layers in RAM · German, graded blind, of 60: Flash-Next {d1[FN]['punkte_von_60']}, Qwen4 IQ4_XS {min(q)} to {max(q)} (three rounds), Q4_K_M {d2[QK]['punkte_von_60']}, Q8_0 {d3['qwen4-heretic-q8']['punkte_von_60']} · tasks passed out of 102: {a[FN]['bestanden']} / {a[QL]['bestanden']} / {a[QK]['bestanden']} · data: messen/daten/{QWEN4}/"))
+    return "qwen4", titel, T(f"Schreibtempo und Einlesetempo von Qwen4-35B-A3B Heretic (IQ4_XS auf Strata und llama.cpp, Q4_K_M auf llama.cpp) gegen Flash-Next 125B IQ3_XXS bei 256K Kontext auf einer RX 7900 XTX: Qwen4 schreibt auf Strata mit {z(w['leise'][QS]['schreiben_tps'][1], sp, 0)} gegen {z(w['leise'][FN]['schreiben_tps'][1], sp, 0)} Token je Sekunde, Flash-Next liest 200.000 Token in {sek[0]} statt {sek[1]} Sekunden.",
+                             f"Decode and prefill speed of Qwen4-35B-A3B Heretic (IQ4_XS on Strata and llama.cpp, Q4_K_M on llama.cpp) against Flash-Next 125B IQ3_XXS at 256K context on an RX 7900 XTX: Qwen4 writes at {z(w['leise'][QS]['schreiben_tps'][1], sp, 0)} against {z(w['leise'][FN]['schreiben_tps'][1], sp, 0)} tokens per second on Strata, Flash-Next reads 200,000 tokens in {sek[0]} instead of {sek[1]} seconds."), s, h
+
+
+ALLE = (eigenbau, bremse, schalter, schalter_lang, tiefe,mtp_annahme, pool_workers, versionen, docker_image, kontext, speicher, dicht_moe, cloud_vergleich, erfinden, gegenprobe, urteil, schichten, bildmodelle, dflash2, betrieb, werksmodell, aufbau, parallel, steuervektor, qwen4)
 
 
 def main():

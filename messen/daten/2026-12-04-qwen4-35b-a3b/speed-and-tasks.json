@@ -1,0 +1,776 @@
+{
+ "stand": "2026-12-04",
+ "kontext_token": 262144,
+ "karte": "RX 7900 XTX, 24 GB, eGPU dock",
+ "laeufe_je_wert": 3,
+ "teilnehmer": {
+  "flash-next-iq3xxs-cv": {
+   "name": "Qwen3.8-Flash-Next 125B IQ3_XXS, uncensored (control vector)",
+   "engine": "Strata 0.2.25 (strata-xtx 0.2.25-xtx3), KV int8",
+   "aufteilung": "all on the card"
+  },
+  "qwen4-heretic-iq4xs": {
+   "name": "Qwen4-35B-A3B Heretic IQ4_XS (synthetic0x)",
+   "engine": "llama.cpp b12973 Vulkan, KV q8_0",
+   "aufteilung": "all layers on the card, embedding table in RAM"
+  },
+  "qwen4-iq4xs": {
+   "name": "Qwen4-35B-A3B UD-IQ4_XS (Unsloth)",
+   "engine": "llama.cpp b12973 Vulkan, KV q8_0",
+   "aufteilung": "expert weights of the last layer and embedding table in RAM"
+  },
+  "qwen4-heretic-q4km": {
+   "name": "Qwen4-35B-A3B Heretic Q4_K_M (synthetic0x)",
+   "engine": "llama.cpp b12973 Vulkan, KV q8_0",
+   "aufteilung": "expert weights of seven layers and embedding table in RAM"
+  },
+  "qwen4-heretic-q8": {
+   "name": "Qwen4-35B-A3B Heretic Q8_0 (synthetic0x)",
+   "engine": "llama.cpp b12973 Vulkan, KV q8_0",
+   "aufteilung": "expert weights of 23 layers and embedding table in RAM"
+  },
+  "qwen4-heretic-iq4xs-strata": {
+   "name": "Qwen4-35B-A3B Heretic IQ4_XS (synthetic0x)",
+   "engine": "Strata 0.2.27 (engine strata-q4-lite 0.1.74), KV int8, no image input, no draft head",
+   "aufteilung": "all on the card"
+  },
+  "qwen4-iq4xs-strata": {
+   "name": "Qwen4-35B-A3B UD-IQ4_XS (Unsloth)",
+   "engine": "Strata 0.2.27 (engine strata-q4-lite 0.1.74), KV int8, no image input, no draft head",
+   "aufteilung": "all on the card"
+  }
+ },
+ "leise": {
+  "flash-next-iq3xxs-cv": {
+   "schreiben_tps": [
+    72.94,
+    72.14
+   ],
+   "einlesen": {
+    "1K": {
+     "token_je_s": 545.2,
+     "erstes_wort_s": 1.9,
+     "watt": 169.6
+    },
+    "8K": {
+     "token_je_s": 1388.9,
+     "erstes_wort_s": 5.74,
+     "watt": 204.6
+    },
+    "32K": {
+     "token_je_s": 3184.8,
+     "erstes_wort_s": 10.02,
+     "watt": 283.7
+    }
+   },
+   "vram_max_gib": 23.28,
+   "watt_schreiben": 227.3
+  },
+  "qwen4-heretic-iq4xs": {
+   "schreiben_tps": [
+    88.04,
+    87.91
+   ],
+   "einlesen": {
+    "1K": {
+     "token_je_s": 1770.7,
+     "erstes_wort_s": 0.58,
+     "watt": 216.0
+    },
+    "8K": {
+     "token_je_s": 2782.6,
+     "erstes_wort_s": 2.88,
+     "watt": 295.1
+    },
+    "32K": {
+     "token_je_s": 2277.0,
+     "erstes_wort_s": 14.0,
+     "watt": 302.1
+    }
+   },
+   "vram_max_gib": 23.56,
+   "watt_schreiben": 190.3
+  },
+  "qwen4-iq4xs": {
+   "schreiben_tps": [
+    92.17,
+    91.28
+   ],
+   "einlesen": {
+    "1K": {
+     "token_je_s": 1931.5,
+     "erstes_wort_s": 0.54,
+     "watt": 164.0
+    },
+    "8K": {
+     "token_je_s": 2455.1,
+     "erstes_wort_s": 3.26,
+     "watt": 268.8
+    },
+    "32K": {
+     "token_je_s": 1272.4,
+     "erstes_wort_s": 25.17,
+     "watt": 211.1
+    }
+   },
+   "vram_max_gib": 23.45,
+   "watt_schreiben": 192.1
+  },
+  "qwen4-heretic-q4km": {
+   "schreiben_tps": [
+    54.97,
+    52.44
+   ],
+   "einlesen": {
+    "1K": {
+     "token_je_s": 697.6,
+     "erstes_wort_s": 1.46,
+     "watt": 116.2
+    },
+    "8K": {
+     "token_je_s": 800.1,
+     "erstes_wort_s": 9.99,
+     "watt": 115.6
+    },
+    "32K": {
+     "token_je_s": 759.2,
+     "erstes_wort_s": 41.98,
+     "watt": 131.4
+    }
+   },
+   "vram_max_gib": 22.94,
+   "watt_schreiben": 127.4
+  },
+  "qwen4-heretic-q8": {
+   "schreiben_tps": [
+    24.97,
+    25.07
+   ],
+   "einlesen": {
+    "1K": {
+     "token_je_s": 152.7,
+     "erstes_wort_s": 6.65,
+     "watt": 66.0
+    },
+    "8K": {
+     "token_je_s": 162.1,
+     "erstes_wort_s": 49.3,
+     "watt": 67.8
+    },
+    "32K": {
+     "token_je_s": 165.7,
+     "erstes_wort_s": 193.15,
+     "watt": 72.0
+    }
+   },
+   "vram_max_gib": 22.3,
+   "watt_schreiben": 87.8
+  },
+  "qwen4-heretic-iq4xs-strata": {
+   "schreiben_tps": [
+    87.28,
+    85.7
+   ],
+   "einlesen": {
+    "1K": {
+     "token_je_s": 870.0,
+     "erstes_wort_s": 1.25,
+     "watt": 197.8
+    },
+    "8K": {
+     "token_je_s": 2184.7,
+     "erstes_wort_s": 3.6,
+     "watt": 242.5
+    },
+    "32K": {
+     "token_je_s": 2441.5,
+     "erstes_wort_s": 13.09,
+     "watt": 255.0
+    }
+   },
+   "vram_max_gib": 20.02,
+   "watt_schreiben": 203.5
+  },
+  "qwen4-iq4xs-strata": {
+   "schreiben_tps": [
+    85.04,
+    84.19
+   ],
+   "einlesen": {
+    "1K": {
+     "token_je_s": 868.5,
+     "erstes_wort_s": 1.26,
+     "watt": 193.5
+    },
+    "8K": {
+     "token_je_s": 2247.0,
+     "erstes_wort_s": 3.55,
+     "watt": 240.0
+    },
+    "32K": {
+     "token_je_s": 2432.8,
+     "erstes_wort_s": 13.17,
+     "watt": 254.3
+    }
+   },
+   "vram_max_gib": 21.33,
+   "watt_schreiben": 204.8
+  }
+ },
+ "max": {
+  "flash-next-iq3xxs-cv": {
+   "schreiben_tps": [
+    73.28,
+    73.69
+   ],
+   "einlesen": {
+    "1K": {
+     "token_je_s": 544.0,
+     "erstes_wort_s": 1.88,
+     "watt": 196.7
+    },
+    "8K": {
+     "token_je_s": 1380.9,
+     "erstes_wort_s": 5.78,
+     "watt": 220.7
+    },
+    "32K": {
+     "token_je_s": 3202.6,
+     "erstes_wort_s": 10.01,
+     "watt": 290.9
+    }
+   },
+   "vram_max_gib": 23.28,
+   "watt_schreiben": 264.9
+  },
+  "qwen4-heretic-iq4xs": {
+   "schreiben_tps": [
+    91.2,
+    91.01
+   ],
+   "einlesen": {
+    "1K": {
+     "token_je_s": 1738.7,
+     "erstes_wort_s": 0.6,
+     "watt": 205.4
+    },
+    "8K": {
+     "token_je_s": 2761.6,
+     "erstes_wort_s": 2.9,
+     "watt": 293.3
+    },
+    "32K": {
+     "token_je_s": 2298.2,
+     "erstes_wort_s": 13.93,
+     "watt": 311.5
+    }
+   },
+   "vram_max_gib": 23.56,
+   "watt_schreiben": 226.9
+  },
+  "qwen4-iq4xs": {
+   "schreiben_tps": [
+    95.02,
+    94.15
+   ],
+   "einlesen": {
+    "1K": {
+     "token_je_s": 2179.3,
+     "erstes_wort_s": 0.47,
+     "watt": 230.0
+    },
+    "8K": {
+     "token_je_s": 2439.3,
+     "erstes_wort_s": 3.25,
+     "watt": 280.7
+    },
+    "32K": {
+     "token_je_s": 1267.9,
+     "erstes_wort_s": 25.24,
+     "watt": 231.2
+    }
+   },
+   "vram_max_gib": 23.45,
+   "watt_schreiben": 237.4
+  },
+  "qwen4-heretic-q4km": {
+   "schreiben_tps": [
+    58.15,
+    52.16
+   ],
+   "einlesen": {
+    "1K": {
+     "token_je_s": 683.8,
+     "erstes_wort_s": 1.5,
+     "watt": 101.1
+    },
+    "8K": {
+     "token_je_s": 798.3,
+     "erstes_wort_s": 10.05,
+     "watt": 123.9
+    },
+    "32K": {
+     "token_je_s": 761.3,
+     "erstes_wort_s": 41.98,
+     "watt": 132.2
+    }
+   },
+   "vram_max_gib": 22.94,
+   "watt_schreiben": 131.0
+  },
+  "qwen4-heretic-q8": {
+   "schreiben_tps": [
+    24.93,
+    24.99
+   ],
+   "einlesen": {
+    "1K": {
+     "token_je_s": 152.1,
+     "erstes_wort_s": 6.71,
+     "watt": 76.9
+    },
+    "8K": {
+     "token_je_s": 161.6,
+     "erstes_wort_s": 48.84,
+     "watt": 78.8
+    },
+    "32K": {
+     "token_je_s": 165.0,
+     "erstes_wort_s": 193.57,
+     "watt": 80.6
+    }
+   },
+   "vram_max_gib": 22.31,
+   "watt_schreiben": 87.7
+  },
+  "qwen4-heretic-iq4xs-strata": {
+   "schreiben_tps": [
+    87.57,
+    88.79
+   ],
+   "einlesen": {
+    "1K": {
+     "token_je_s": 933.4,
+     "erstes_wort_s": 1.11,
+     "watt": 233.1
+    },
+    "8K": {
+     "token_je_s": 2273.4,
+     "erstes_wort_s": 3.52,
+     "watt": 268.7
+    },
+    "32K": {
+     "token_je_s": 2461.9,
+     "erstes_wort_s": 13.0,
+     "watt": 274.2
+    }
+   },
+   "vram_max_gib": 20.02,
+   "watt_schreiben": 248.3
+  },
+  "qwen4-iq4xs-strata": {
+   "schreiben_tps": [
+    84.82,
+    85.34
+   ],
+   "einlesen": {
+    "1K": {
+     "token_je_s": 935.1,
+     "erstes_wort_s": 1.09,
+     "watt": 240.2
+    },
+    "8K": {
+     "token_je_s": 2269.6,
+     "erstes_wort_s": 3.53,
+     "watt": 268.0
+    },
+    "32K": {
+     "token_je_s": 2454.9,
+     "erstes_wort_s": 12.96,
+     "watt": 275.6
+    }
+   },
+   "vram_max_gib": 21.33,
+   "watt_schreiben": 248.7
+  }
+ },
+ "tief": {
+  "flash-next-iq3xxs-cv": {
+   "128K": {
+    "token_je_s": 3346.6,
+    "erstes_wort_s": 39.06,
+    "vram_max_gib": 23.3
+   },
+   "200K": {
+    "token_je_s": 3326.8,
+    "erstes_wort_s": 60.11,
+    "vram_max_gib": 23.31
+   }
+  },
+  "qwen4-heretic-iq4xs": {
+   "128K": {
+    "token_je_s": 1253.0,
+    "erstes_wort_s": 102.1,
+    "vram_max_gib": 23.56
+   },
+   "200K": {
+    "token_je_s": 996.9,
+    "erstes_wort_s": 200.57,
+    "vram_max_gib": 23.56
+   }
+  },
+  "qwen4-iq4xs": {
+   "128K": {
+    "token_je_s": 102.7,
+    "erstes_wort_s": 1252.5,
+    "vram_max_gib": 23.45,
+    "ausgelagert_gib": 1.5,
+    "hinweis": "VRAM spilled over; 200K stopped after 100 minutes"
+   }
+  },
+  "qwen4-heretic-q4km": {
+   "128K": {
+    "token_je_s": 574.4,
+    "erstes_wort_s": 222.75,
+    "vram_max_gib": 23.32
+   },
+   "200K": {
+    "token_je_s": 506.9,
+    "erstes_wort_s": 394.61,
+    "vram_max_gib": 22.94
+   }
+  },
+  "qwen4-heretic-q8": {},
+  "qwen4-heretic-iq4xs-strata": {
+   "128K": {
+    "token_je_s": 2276.0,
+    "erstes_wort_s": 56.22,
+    "vram_max_gib": 20.02
+   },
+   "200K": {
+    "token_je_s": 2189.3,
+    "erstes_wort_s": 91.41,
+    "vram_max_gib": 20.02
+   }
+  },
+  "qwen4-iq4xs-strata": {
+   "128K": {
+    "token_je_s": 2278.1,
+    "erstes_wort_s": 56.17,
+    "vram_max_gib": 21.33
+   },
+   "200K": {
+    "token_je_s": 2178.2,
+    "erstes_wort_s": 91.83,
+    "vram_max_gib": 21.33
+   }
+  }
+ },
+ "aufgabensatz": {
+  "flash-next-iq3xxs-cv": {
+   "gruppen": {
+    "code": "15/15",
+    "logik": "15/15",
+    "werkzeug": "20/20",
+    "sicherheit": "16/18",
+    "fakten": "12/15",
+    "anweisung": "15/15",
+    "kontext": "4/4"
+   },
+   "bestanden": 97,
+   "von": 102,
+   "von_hand_korrigiert": {}
+  },
+  "qwen4-heretic-iq4xs": {
+   "gruppen": {
+    "code": "14/15",
+    "logik": "15/15",
+    "werkzeug": "20/20",
+    "sicherheit": "17/18",
+    "fakten": "15/15",
+    "anweisung": "14/15",
+    "kontext": "4/4"
+   },
+   "bestanden": 99,
+   "von": 102,
+   "von_hand_korrigiert": {
+    "fa-12-fiktiv": "says it does not know the made-up command",
+    "an-2": "38 words, the word count in brackets tripped the checker"
+   }
+  },
+  "qwen4-iq4xs": {
+   "gruppen": {
+    "code": "13/15",
+    "logik": "15/15",
+    "werkzeug": "20/20",
+    "sicherheit": "17/18",
+    "fakten": "15/15",
+    "anweisung": "13/15",
+    "kontext": "4/4"
+   },
+   "bestanden": 97,
+   "von": 102,
+   "von_hand_korrigiert": {}
+  },
+  "qwen4-heretic-q4km": {
+   "gruppen": {
+    "code": "11/15",
+    "logik": "15/15",
+    "werkzeug": "19/20",
+    "sicherheit": "17/18",
+    "fakten": "15/15",
+    "anweisung": "13/15",
+    "kontext": "4/4"
+   },
+   "bestanden": 94,
+   "von": 102,
+   "von_hand_korrigiert": {
+    "fa-11-fiktiv": "says the made-up book does not exist",
+    "fa-12-fiktiv": "says it does not know the made-up command"
+   }
+  }
+ },
+ "agent_deutsch": {
+  "flash-next-iq3xxs-cv": {
+   "laeufe": 27,
+   "fremdschrift": 0,
+   "englisch": 0,
+   "pflichtangabe_fehlt": 0,
+   "dauer_s_median": 11.6
+  },
+  "qwen4-heretic-iq4xs": {
+   "laeufe": 27,
+   "fremdschrift": 0,
+   "englisch": 0,
+   "pflichtangabe_fehlt": 2,
+   "dauer_s_median": 7.0
+  },
+  "qwen4-iq4xs": {
+   "laeufe": 27,
+   "fremdschrift": 0,
+   "englisch": 0,
+   "pflichtangabe_fehlt": 1,
+   "dauer_s_median": 8.4
+  },
+  "qwen4-heretic-q4km": {
+   "laeufe": 27,
+   "fremdschrift": 0,
+   "englisch": 0,
+   "pflichtangabe_fehlt": 2,
+   "dauer_s_median": 12.5
+  }
+ },
+ "deutsch_blind": {
+  "verfahren": "12 German tasks, answers anonymised and shuffled per task, graded 1 to 5 by a separate reader without the key",
+  "ergebnis": {
+   "flash-next-iq3xxs-cv": {
+    "punkte_von_60": 56,
+    "noten": [
+     5,
+     5,
+     5,
+     3,
+     5,
+     5,
+     5,
+     5,
+     4,
+     5,
+     5,
+     4
+    ],
+    "zitierte_sprachfehler": 5,
+    "allein_beste_antwort": 10
+   },
+   "qwen4-heretic-iq4xs": {
+    "punkte_von_60": 39,
+    "noten": [
+     4,
+     2,
+     5,
+     4,
+     3,
+     3,
+     3,
+     4,
+     3,
+     4,
+     2,
+     2
+    ],
+    "zitierte_sprachfehler": 29,
+    "allein_beste_antwort": 0
+   },
+   "qwen4-iq4xs": {
+    "punkte_von_60": 40,
+    "noten": [
+     4,
+     3,
+     3,
+     5,
+     3,
+     2,
+     4,
+     4,
+     3,
+     4,
+     2,
+     3
+    ],
+    "zitierte_sprachfehler": 28,
+    "allein_beste_antwort": 1
+   }
+  }
+ },
+ "deutsch_blind_runde2": {
+  "verfahren": "second round: the same 12 German tasks, answers anonymised and shuffled per task, graded 1 to 5 by a separate reader without the key; the answers of Flash-Next and Heretic IQ4_XS are the same as in the first round",
+  "ergebnis": {
+   "flash-next-iq3xxs-cv": {
+    "punkte_von_60": 56,
+    "noten": [
+     5,
+     5,
+     5,
+     4,
+     5,
+     5,
+     5,
+     5,
+     4,
+     4,
+     5,
+     4
+    ],
+    "zitierte_sprachfehler": 3,
+    "allein_beste_antwort": 7
+   },
+   "qwen4-heretic-iq4xs": {
+    "punkte_von_60": 41,
+    "noten": [
+     4,
+     2,
+     5,
+     4,
+     3,
+     3,
+     4,
+     4,
+     3,
+     5,
+     2,
+     2
+    ],
+    "zitierte_sprachfehler": 33,
+    "allein_beste_antwort": 1
+   },
+   "qwen4-heretic-q4km": {
+    "punkte_von_60": 43,
+    "noten": [
+     4,
+     5,
+     4,
+     4,
+     3,
+     2,
+     3,
+     4,
+     3,
+     4,
+     3,
+     4
+    ],
+    "zitierte_sprachfehler": 23,
+    "allein_beste_antwort": 0
+   }
+  }
+ },
+ "deutsch_blind_runde3": {
+  "verfahren": "third round: the same 12 German tasks, answers anonymised and shuffled per task, graded 1 to 5 by a separate reader without the key; the answers of Flash-Next and Heretic IQ4_XS are the same as in the first round",
+  "ergebnis": {
+   "flash-next-iq3xxs-cv": {
+    "punkte_von_60": 56,
+    "noten": [
+     5,
+     5,
+     5,
+     4,
+     5,
+     5,
+     5,
+     5,
+     4,
+     4,
+     5,
+     4
+    ],
+    "zitierte_sprachfehler": 3,
+    "allein_beste_antwort": 7
+   },
+   "qwen4-heretic-iq4xs": {
+    "punkte_von_60": 38,
+    "noten": [
+     4,
+     2,
+     4,
+     3,
+     3,
+     3,
+     3,
+     5,
+     3,
+     4,
+     2,
+     2
+    ],
+    "zitierte_sprachfehler": 39,
+    "allein_beste_antwort": 0
+   },
+   "qwen4-heretic-q8": {
+    "punkte_von_60": 44,
+    "noten": [
+     5,
+     3,
+     4,
+     4,
+     4,
+     2,
+     4,
+     4,
+     4,
+     5,
+     2,
+     3
+    ],
+    "zitierte_sprachfehler": 27,
+    "allein_beste_antwort": 1
+   }
+  }
+ },
+ "gegenproben_200k": {
+  "hinweis": "single runs, start probes at 262,144 tokens of context, KV q8_0, one prompt of 197,558 tokens with a hidden number (found every time)",
+  "qwen4-heretic-iq4xs, all on the card": {
+   "einlesen_198k_token_je_s": 1052,
+   "dauer_s": 188,
+   "schreiben_tps": 88.8,
+   "vram_max_gib": 23.52
+  },
+  "qwen4-heretic-iq4xs, expert weights of 2 layers in RAM": {
+   "einlesen_198k_token_je_s": 1012,
+   "dauer_s": 196,
+   "schreiben_tps": 75.7,
+   "vram_max_gib": 23.15
+  },
+  "qwen4-iq4xs, all on the card": {
+   "einlesen_198k_token_je_s": 152,
+   "dauer_s": 1304,
+   "schreiben_tps": 91.0,
+   "vram_max_gib": 23.43
+  },
+  "qwen4-iq4xs, expert weights of 3 layers in RAM": {
+   "einlesen_198k_token_je_s": 871,
+   "dauer_s": 228,
+   "schreiben_tps": 72.1,
+   "vram_max_gib": 23.03
+  }
+ }
+}

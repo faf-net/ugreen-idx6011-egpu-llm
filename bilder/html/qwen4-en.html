@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qwen4-35B writes 19 % faster, Flash-Next reads 200,000 tokens 1.5 times as fast</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #efeae1; color: #2a2724; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 16px; }
+    .frame { max-width: 1100px; width: 100%; min-width: 0; }
+    .scroll { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 960px; display: block; font-variant-numeric: tabular-nums; }
+    @media print { .scroll { overflow: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame"><div class="scroll">
+    <svg viewBox="0 0 960 584" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="qwen4-en-title qwen4-en-desc">
+      <title id="qwen4-en-title">Qwen4-35B writes 19 % faster, Flash-Next reads 200,000 token</title>
+      <desc id="qwen4-en-desc">Decode and prefill speed of Qwen4-35B-A3B Heretic (IQ4_XS on Strata and llama.cpp, Q4_K_M on llama.cpp) against Flash-Next 125B IQ3_XXS at 256K context on an RX 7900 XTX: Qwen4 writes at 86 against 72 tokens per second on Strata, Flash-Next reads 200,000 tokens in 60 instead of 91 seconds.</desc>
+      <rect width="960" height="584" fill="#efeae1"/>
+      <text x="72.0" y="36.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" font-weight="500" letter-spacing="0.16em">RX 7900 XTX · 256K CONTEXT · QWEN4-35B-A3B AGAINST FLASH-NEXT 125B · 4 DEC 2026</text>
+      <text x="72.0" y="68.0" fill="#171512" font-size="25" font-family="'Instrument Serif', Georgia, serif">Qwen4-35B writes 19 % faster, Flash-Next reads 200,000 tokens 1.5 times as fast</text>
+      <text x="72.0" y="104.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" font-weight="500" letter-spacing="0.14em">A · DECODE · TOKENS/S</text>
+      <text x="72.0" y="120.0" fill="#6a6258" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif">long answer · quiet and full · higher is faster</text>
+      <text x="64.0" y="387.0" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">0</text>
+      <line x1="72.0" y1="336.0" x2="404.0" y2="336.0" stroke="#2a2724" stroke-opacity="0.08" stroke-width="0.8"/>
+      <text x="64.0" y="339.0" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">20</text>
+      <line x1="72.0" y1="288.0" x2="404.0" y2="288.0" stroke="#2a2724" stroke-opacity="0.08" stroke-width="0.8"/>
+      <text x="64.0" y="291.0" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">40</text>
+      <line x1="72.0" y1="240.0" x2="404.0" y2="240.0" stroke="#2a2724" stroke-opacity="0.08" stroke-width="0.8"/>
+      <text x="64.0" y="243.0" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">60</text>
+      <line x1="72.0" y1="192.0" x2="404.0" y2="192.0" stroke="#2a2724" stroke-opacity="0.08" stroke-width="0.8"/>
+      <text x="64.0" y="195.0" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">80</text>
+      <line x1="72.0" y1="144.0" x2="404.0" y2="144.0" stroke="#2a2724" stroke-opacity="0.08" stroke-width="0.8"/>
+      <text x="64.0" y="147.0" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">100</text>
+      <line x1="72.0" y1="144.0" x2="72.0" y2="384.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <line x1="72.0" y1="384.0" x2="404.0" y2="384.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <rect x="84.5" y="210.9" width="27.0" height="173.1" fill="#975b34" fill-opacity="0.18" stroke="#975b34" stroke-width="1"/>
+      <text x="98.0" y="203.9" fill="#975b34" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle" font-weight="600">72</text>
+      <rect x="115.5" y="207.1" width="27.0" height="176.9" fill="#975b34" fill-opacity="0.34" stroke="#975b34" stroke-width="1"/>
+      <text x="129.0" y="200.1" fill="#975b34" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle" font-weight="600">74</text>
+      <text x="113.5" y="400.0" fill="#2a2724" font-size="9" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" text-anchor="middle">Flash-Next</text>
+      <rect x="167.5" y="178.3" width="27.0" height="205.7" fill="#456579" fill-opacity="0.18" stroke="#456579" stroke-width="1"/>
+      <text x="181.0" y="171.3" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">86</text>
+      <rect x="198.5" y="170.9" width="27.0" height="213.1" fill="#456579" fill-opacity="0.34" stroke="#456579" stroke-width="1"/>
+      <text x="212.0" y="163.9" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">89</text>
+      <text x="196.5" y="400.0" fill="#2a2724" font-size="9" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" text-anchor="middle">Qwen4 Strata</text>
+      <rect x="250.5" y="173.0" width="27.0" height="211.0" fill="#456579" fill-opacity="0.06" stroke="#456579" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="264.0" y="166.0" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">88</text>
+      <rect x="281.5" y="165.6" width="27.0" height="218.4" fill="#456579" fill-opacity="0.06" stroke="#456579" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="295.0" y="158.6" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">91</text>
+      <text x="279.5" y="400.0" fill="#2a2724" font-size="9" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" text-anchor="middle">Qwen4 llama.cpp</text>
+      <rect x="333.5" y="258.1" width="27.0" height="125.9" fill="#4e716a" fill-opacity="0.18" stroke="#4e716a" stroke-width="1"/>
+      <text x="347.0" y="251.1" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">52</text>
+      <rect x="364.5" y="258.8" width="27.0" height="125.2" fill="#4e716a" fill-opacity="0.34" stroke="#4e716a" stroke-width="1"/>
+      <text x="378.0" y="251.8" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">52</text>
+      <text x="362.5" y="400.0" fill="#2a2724" font-size="9" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" text-anchor="middle">Qwen4 Q4_K_M</text>
+      <text x="238.0" y="420.0" fill="#6a6258" font-size="8" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.14em">LEFT QUIET, RIGHT FULL</text>
+      <text x="480.0" y="104.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace" font-weight="500" letter-spacing="0.14em">B · PREFILL · TOKENS/S</text>
+      <text x="480.0" y="120.0" fill="#6a6258" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif">fresh prompt · median of 3 runs · higher is faster</text>
+      <text x="472.0" y="387.0" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">0</text>
+      <line x1="480.0" y1="357.3" x2="928.0" y2="357.3" stroke="#2a2724" stroke-opacity="0.08" stroke-width="0.8"/>
+      <text x="472.0" y="360.3" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">400</text>
+      <line x1="480.0" y1="330.7" x2="928.0" y2="330.7" stroke="#2a2724" stroke-opacity="0.08" stroke-width="0.8"/>
+      <text x="472.0" y="333.7" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">800</text>
+      <line x1="480.0" y1="304.0" x2="928.0" y2="304.0" stroke="#2a2724" stroke-opacity="0.08" stroke-width="0.8"/>
+      <text x="472.0" y="307.0" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">1,200</text>
+      <line x1="480.0" y1="277.3" x2="928.0" y2="277.3" stroke="#2a2724" stroke-opacity="0.08" stroke-width="0.8"/>
+      <text x="472.0" y="280.3" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">1,600</text>
+      <line x1="480.0" y1="250.7" x2="928.0" y2="250.7" stroke="#2a2724" stroke-opacity="0.08" stroke-width="0.8"/>
+      <text x="472.0" y="253.7" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">2,000</text>
+      <line x1="480.0" y1="224.0" x2="928.0" y2="224.0" stroke="#2a2724" stroke-opacity="0.08" stroke-width="0.8"/>
+      <text x="472.0" y="227.0" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">2,400</text>
+      <line x1="480.0" y1="197.3" x2="928.0" y2="197.3" stroke="#2a2724" stroke-opacity="0.08" stroke-width="0.8"/>
+      <text x="472.0" y="200.3" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">2,800</text>
+      <line x1="480.0" y1="170.7" x2="928.0" y2="170.7" stroke="#2a2724" stroke-opacity="0.08" stroke-width="0.8"/>
+      <text x="472.0" y="173.7" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">3,200</text>
+      <line x1="480.0" y1="144.0" x2="928.0" y2="144.0" stroke="#2a2724" stroke-opacity="0.08" stroke-width="0.8"/>
+      <text x="472.0" y="147.0" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="end">3,600</text>
+      <line x1="480.0" y1="144.0" x2="480.0" y2="384.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <line x1="480.0" y1="384.0" x2="928.0" y2="384.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <line x1="500.0" y1="384.0" x2="500.0" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="500.0" y="400.0" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">1K</text>
+      <line x1="609.1" y1="384.0" x2="609.1" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="609.1" y="400.0" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">8K</text>
+      <line x1="681.8" y1="384.0" x2="681.8" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="681.8" y="400.0" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">32K</text>
+      <line x1="754.6" y1="384.0" x2="754.6" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="747.6" y="400.0" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">128K</text>
+      <line x1="778.0" y1="384.0" x2="778.0" y2="388.0" stroke="#2a2724" stroke-opacity="0.3" stroke-width="1"/>
+      <text x="785.0" y="400.0" fill="#6a6258" font-size="9" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">200K</text>
+      <text x="629.0" y="420.0" fill="#6a6258" font-size="8" font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.14em">PROMPT LENGTH (TOKENS)</text>
+      <polyline points="500.0,347.7 609.1,291.4 681.8,171.7 754.6,160.9 778.0,162.2" fill="none" stroke="#975b34" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="500.0" cy="347.7" r="4" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="609.1" cy="291.4" r="4" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="681.8" cy="171.7" r="4" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="754.6" cy="160.9" r="4" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <circle cx="778.0" cy="162.2" r="4" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <polyline points="500.0,326.0 609.1,238.4 681.8,221.2 754.6,232.3 778.0,238.0" fill="none" stroke="#456579" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="500.0" cy="326.0" r="4" fill="#456579" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="609.1" cy="238.4" r="4" fill="#456579" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="681.8" cy="221.2" r="4" fill="#456579" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="754.6" cy="232.3" r="4" fill="#456579" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="778.0" cy="238.0" r="4" fill="#456579" stroke="#456579" stroke-width="1.6"/>
+      <polyline points="500.0,266.0 609.1,198.5 681.8,232.2 754.6,300.5 778.0,317.5" fill="none" stroke="#456579" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="500.0" cy="266.0" r="4" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="609.1" cy="198.5" r="4" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="681.8" cy="232.2" r="4" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="754.6" cy="300.5" r="4" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <circle cx="778.0" cy="317.5" r="4" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <polyline points="500.0,337.5 609.1,330.7 681.8,333.4 754.6,345.7 778.0,350.2" fill="none" stroke="#4e716a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="500.0" cy="337.5" r="4" fill="#4e716a" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="609.1" cy="330.7" r="4" fill="#4e716a" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="681.8" cy="333.4" r="4" fill="#4e716a" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="754.6" cy="345.7" r="4" fill="#4e716a" stroke="#4e716a" stroke-width="1.6"/>
+      <circle cx="778.0" cy="350.2" r="4" fill="#4e716a" stroke="#4e716a" stroke-width="1.6"/>
+      <text x="790.0" y="161.2" fill="#975b34" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" font-weight="600">Flash-Next</text>
+      <text x="790.0" y="172.2" fill="#975b34" font-size="9" font-family="'JetBrains Mono', Consolas, monospace">3,327</text>
+      <text x="790.0" y="237.0" fill="#456579" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" font-weight="600">Qwen4 Strata</text>
+      <text x="790.0" y="248.0" fill="#456579" font-size="9" font-family="'JetBrains Mono', Consolas, monospace">2,189</text>
+      <text x="790.0" y="316.5" fill="#456579" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" font-weight="600">Qwen4 llama.cpp</text>
+      <text x="790.0" y="327.5" fill="#456579" font-size="9" font-family="'JetBrains Mono', Consolas, monospace">997</text>
+      <text x="790.0" y="349.2" fill="#4e716a" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif" font-weight="600">Qwen4 Q4_K_M</text>
+      <text x="790.0" y="360.2" fill="#4e716a" font-size="9" font-family="'JetBrains Mono', Consolas, monospace">507</text>
+      <text x="508.0" y="160.7" fill="#2a2724" font-size="14" font-family="'Instrument Serif', Georgia, serif" font-style="italic">200,000 tokens: 60 s against 91, 201 and 395 s.</text>
+      <line x1="40.0" y1="444.0" x2="920.0" y2="444.0" stroke="#2a2724" stroke-opacity="0.14" stroke-width="0.8"/>
+      <polyline points="72.0,466.0 88.0,466.0" fill="none" stroke="#975b34" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="80.0" cy="466.0" r="3" fill="#975b34" stroke="#975b34" stroke-width="1.6"/>
+      <text x="96.0" y="470.0" fill="#2a2724" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif">Flash-Next</text>
+      <polyline points="179.0,466.0 195.0,466.0" fill="none" stroke="#456579" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="187.0" cy="466.0" r="3" fill="#456579" stroke="#456579" stroke-width="1.6"/>
+      <text x="203.0" y="470.0" fill="#2a2724" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif">Qwen4 Strata</text>
+      <polyline points="297.0,466.0 313.0,466.0" fill="none" stroke="#456579" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="305.0" cy="466.0" r="3" fill="#efeae1" stroke="#456579" stroke-width="1.6"/>
+      <text x="321.0" y="470.0" fill="#2a2724" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif">Qwen4 llama.cpp</text>
+      <polyline points="431.5,466.0 447.5,466.0" fill="none" stroke="#4e716a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="439.5" cy="466.0" r="3" fill="#4e716a" stroke="#4e716a" stroke-width="1.6"/>
+      <text x="455.5" y="470.0" fill="#2a2724" font-size="10" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif">Qwen4 Q4_K_M</text>
+      <text x="72.0" y="492.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">UGREEN iDX6011 Pro, 64 GB RAM, RX 7900 XTX in the dock · all with 262,144 tokens of context, K/V in 8 bits</text>
+      <text x="72.0" y="506.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">Flash-Next IQ3_XXS, uncensored (control vector), on strata-xtx 0.2.25</text>
+      <text x="72.0" y="520.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">Qwen4-35B-A3B Heretic (synthetic0x) IQ4_XS on Strata 0.2.27 (engine strata-q4-lite 0.1.74, no image input, no draft head)</text>
+      <text x="72.0" y="534.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">the same on llama.cpp b12973 (Vulkan, embedding table in RAM) · Q4_K_M on llama.cpp with the expert weights of seven layers in RAM</text>
+      <text x="72.0" y="548.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">German, graded blind, of 60: Flash-Next 56, Qwen4 IQ4_XS 38 to 41 (three rounds), Q4_K_M 43, Q8_0 44 · tasks passed out of 102: 97 / 99 / 94</text>
+      <text x="72.0" y="562.0" fill="#6a6258" font-size="8.5" font-family="'JetBrains Mono', Consolas, monospace">data: messen/daten/2026-12-04-qwen4-35b-a3b/</text>
+    </svg>
+  </div></div>
+</body>
+</html>

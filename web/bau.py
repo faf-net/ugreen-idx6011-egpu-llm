@@ -322,9 +322,9 @@ def seite(sp):
     nram = min(r["ram_available_after_load_gib"] for r in nl if r["file"] != "IQ3_XXS (in use)")
     nq4 = [w["nvme_read_gb"] for r in nl if r["file"] == "UD-Q4_K_XL" for w in r["decode_900_tokens"]]
     md = lambda ordner, de_="Messdaten", en_="Measurements": f'<a href="{GH}/tree/main/messen/daten/{ordner}">{T(de_, en_)}</a>'
-    A(f"<h3>{T('Fünf Alternativen, die es nicht geworden sind', 'Five alternatives that did not make it')}</h3>")
-    P(T(f"Zwei größere Quants und drei andere Modelle oder Fassungen liefen auf derselben Karte. Keine ersetzt das 125B-Modell als IQ3_XXS, das 95 bis 98 von 102 Aufgaben besteht. Im Vergleich der Quants am 20./21.11. (Strata 0.2.17) schrieb es rund {z(min(nd('IQ3_XXS (in use)')), sp, 0)} Token je Sekunde, auf Strata 0.2.25 sind es bei langen Antworten rund {z(s['tps'], sp, 0)}.",
-        f"Two bigger quants and three other models or versions ran on the same card. None replaces the 125B model as IQ3_XXS, which passes 95 to 98 of 102 tasks. In the quant comparison of 20/21 Nov (Strata 0.2.17) it wrote at about {z(min(nd('IQ3_XXS (in use)')), sp, 0)} tokens per second; on Strata 0.2.25 long answers come at about {z(s['tps'], sp, 0)}."))
+    A(f"<h3>{T('Sechs Alternativen, die es nicht geworden sind', 'Six alternatives that did not make it')}</h3>")
+    P(T(f"Zwei größere Quants und vier andere Modelle oder Fassungen liefen auf derselben Karte. Keine ersetzt das 125B-Modell als IQ3_XXS, das 95 bis 98 von 102 Aufgaben besteht. Im Vergleich der Quants am 20./21.11. (Strata 0.2.17) schrieb es rund {z(min(nd('IQ3_XXS (in use)')), sp, 0)} Token je Sekunde, auf Strata 0.2.25 sind es bei langen Antworten rund {z(s['tps'], sp, 0)}.",
+        f"Two bigger quants and four other models or versions ran on the same card. None replaces the 125B model as IQ3_XXS, which passes 95 to 98 of 102 tasks. In the quant comparison of 20/21 Nov (Strata 0.2.17) it wrote at about {z(min(nd('IQ3_XXS (in use)')), sp, 0)} tokens per second; on Strata 0.2.25 long answers come at about {z(s['tps'], sp, 0)}."))
     A(tabelle([T("Kandidat", "Candidate"), T("Schreiben T/s", "Decode tok/s"), T("Woran es scheitert", "Why not"), T("Daten", "Data")], [
         [T("Quant UD-IQ4_XS (93,7 GB)", "Quant UD-IQ4_XS (93.7 GB)"), f"{z(min(nd('UD-IQ4_XS')), sp, 0)}–{z(max(nd('UD-IQ4_XS')), sp, 0)}",
          T(f"besteht eine Aufgabe weniger (im Rahmen der Streuung) und lässt nur {z(r1(nram), sp, 1)} GiB RAM frei", f"passes one task fewer (within the run-to-run spread) and leaves only {z(r1(nram), sp, 1)} GiB of RAM available"), md("2026-11-21-nvme-streaming")],
@@ -338,7 +338,11 @@ def seite(sp):
         [T("Inkling 2 Mini von Thinking Machines", "Inkling 2 Mini from Thinking Machines"), T("rund 75 bis 256K (auf 0.2.20: 9,5)", "about 75 up to 256K (on 0.2.20: 9.5)"),
          T("seit Strata 0.2.25 schnell und lang zugleich, 96 Aufgaben wie das 125B-Modell; im Deutschen schwächer, im blinden Vergleich 3 gegen 6 Siege", "fast and long at once since Strata 0.2.25, 96 tasks like the 125B model; weaker in German, 3 against 6 wins in a blind comparison"),
          md("2026-12-04-inkling-0.2.25", "Messdaten 0.2.25", "Measurements 0.2.25") + " · " + md("2026-11-23-inkling-2-mini", "0.2.19/0.2.20", "0.2.19/0.2.20")],
+        [T("Qwen4-35B-A3B bei 256K Kontext (Heretic und Original; IQ4_XS, Q4_K_M, Q8_0; llama.cpp und Strata 0.2.27)", "Qwen4-35B-A3B at 256K context (Heretic and original; IQ4_XS, Q4_K_M, Q8_0; llama.cpp and Strata 0.2.27)"), T("84–94 als IQ4_XS", "84–94 as IQ4_XS"),
+         T("im Deutschen deutlich schwächer: 38 bis 44 gegen 56 von 60 Punkten im blinden Vergleich, auch als Q4_K_M und Q8_0, englische und falsch gebildete Wörter; liest 200.000 Token auf Strata 0.2.27 in 91, auf llama.cpp in 201 statt 60 Sekunden; im Aufgabensatz gleichauf (94 bis 99)", "clearly weaker in German: 38 to 44 against 56 of 60 points in a blind comparison, as Q4_K_M and Q8_0 too, English and wrongly formed words; reads 200,000 tokens in 91 seconds on Strata 0.2.27 and 201 on llama.cpp instead of 60; level on the task set (94 to 99)"),
+         md("2026-12-04-qwen4-35b-a3b")],
     ], text=(2, 3)))
+    A(bild(D.qwen4, sp))
     A(f"<h3 id=\"warten\">{T('Wartezeiten im Alltag', 'Waiting times in everyday use')}</h3>")
     if warte and zwei:
         A(bild(D.wartezeit, sp))
