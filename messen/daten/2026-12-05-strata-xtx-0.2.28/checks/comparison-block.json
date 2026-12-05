@@ -1,0 +1,568 @@
+{
+ "xtx-liber leise": {
+  "ladungen": 4,
+  "ladungen_mit_fehler": 0,
+  "prosa": {
+   "median": 68.6,
+   "median_mit_ausreissern": 68.6,
+   "n": 16,
+   "ausreisser": 0,
+   "spanne": [
+    64.6,
+    83.4
+   ]
+  },
+  "dokument": {
+   "median": 70.8,
+   "median_mit_ausreissern": 70.8,
+   "n": 8,
+   "ausreisser": 0,
+   "spanne": [
+    63.8,
+    77.6
+   ],
+   "einlesen_median": 997.3
+  },
+  "einlesen": {
+   "16K": {
+    "median": 2372.3,
+    "median_mit_ausreissern": 2372.3,
+    "ausreisser": 0,
+    "nadeln": "8/8"
+   },
+   "32K": {
+    "median": 3215.4,
+    "median_mit_ausreissern": 3215.4,
+    "ausreisser": 0,
+    "nadeln": "8/8"
+   }
+  },
+  "laden_median_s": 19.6,
+  "prosa_je_ladung": [
+   67.6,
+   68.2,
+   68.7,
+   68.8
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": true
+ },
+ "neu-liber leise": {
+  "ladungen": 4,
+  "ladungen_mit_fehler": 0,
+  "prosa": {
+   "median": 65.3,
+   "median_mit_ausreissern": 65.3,
+   "n": 16,
+   "ausreisser": 0,
+   "spanne": [
+    62.3,
+    70.9
+   ]
+  },
+  "dokument": {
+   "median": 67.0,
+   "median_mit_ausreissern": 67.0,
+   "n": 8,
+   "ausreisser": 0,
+   "spanne": [
+    61.9,
+    76.8
+   ],
+   "einlesen_median": 763.2
+  },
+  "einlesen": {
+   "16K": {
+    "median": 1988.4,
+    "median_mit_ausreissern": 1988.4,
+    "ausreisser": 0,
+    "nadeln": "8/8"
+   },
+   "32K": {
+    "median": 2531.5,
+    "median_mit_ausreissern": 2531.5,
+    "ausreisser": 0,
+    "nadeln": "8/8"
+   }
+  },
+  "laden_median_s": 18.6,
+  "prosa_je_ladung": [
+   67.2,
+   65.1,
+   63.6,
+   66.1
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": true
+ },
+ "alt-liber leise": {
+  "ladungen": 4,
+  "ladungen_mit_fehler": 0,
+  "prosa": {
+   "median": 65.4,
+   "median_mit_ausreissern": 65.1,
+   "n": 16,
+   "ausreisser": 1,
+   "spanne": [
+    55.5,
+    67.4
+   ]
+  },
+  "dokument": {
+   "median": 66.2,
+   "median_mit_ausreissern": 66.2,
+   "n": 8,
+   "ausreisser": 0,
+   "spanne": [
+    60.3,
+    77.4
+   ],
+   "einlesen_median": 765.3
+  },
+  "einlesen": {
+   "16K": {
+    "median": 1984.9,
+    "median_mit_ausreissern": 1984.9,
+    "ausreisser": 0,
+    "nadeln": "8/8"
+   },
+   "32K": {
+    "median": 2530.9,
+    "median_mit_ausreissern": 2530.9,
+    "ausreisser": 0,
+    "nadeln": "8/8"
+   }
+  },
+  "laden_median_s": 18.6,
+  "prosa_je_ladung": [
+   66.0,
+   61.1,
+   65.2,
+   65.7
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": true
+ },
+ "xtx-faber leise": {
+  "ladungen": 4,
+  "ladungen_mit_fehler": 0,
+  "prosa": {
+   "median": 71.2,
+   "median_mit_ausreissern": 71.1,
+   "n": 16,
+   "ausreisser": 1,
+   "spanne": [
+    67.4,
+    83.1
+   ]
+  },
+  "dokument": {
+   "median": 79.8,
+   "median_mit_ausreissern": 79.8,
+   "n": 8,
+   "ausreisser": 0,
+   "spanne": [
+    69.9,
+    87.5
+   ],
+   "einlesen_median": 1073.7
+  },
+  "einlesen": {
+   "16K": {
+    "median": 2561.8,
+    "median_mit_ausreissern": 2561.8,
+    "ausreisser": 0,
+    "nadeln": "8/8"
+   },
+   "32K": {
+    "median": 3240.5,
+    "median_mit_ausreissern": 3240.5,
+    "ausreisser": 0,
+    "nadeln": "8/8"
+   }
+  },
+  "laden_median_s": 19.7,
+  "prosa_je_ladung": [
+   74.6,
+   72.3,
+   69.0,
+   71.2
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": true
+ },
+ "neu-faber leise": {
+  "ladungen": 4,
+  "ladungen_mit_fehler": 0,
+  "prosa": {
+   "median": 68.5,
+   "median_mit_ausreissern": 68.5,
+   "n": 16,
+   "ausreisser": 0,
+   "spanne": [
+    63.2,
+    80.7
+   ]
+  },
+  "dokument": {
+   "median": 71.6,
+   "median_mit_ausreissern": 71.6,
+   "n": 8,
+   "ausreisser": 0,
+   "spanne": [
+    68.3,
+    76.4
+   ],
+   "einlesen_median": 828.2
+  },
+  "einlesen": {
+   "16K": {
+    "median": 2008.2,
+    "median_mit_ausreissern": 2008.2,
+    "ausreisser": 0,
+    "nadeln": "8/8"
+   },
+   "32K": {
+    "median": 2433.9,
+    "median_mit_ausreissern": 2433.9,
+    "ausreisser": 0,
+    "nadeln": "8/8"
+   }
+  },
+  "laden_median_s": 19.6,
+  "prosa_je_ladung": [
+   69.5,
+   69.0,
+   68.2,
+   68.7
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": true
+ },
+ "alt-faber leise": {
+  "ladungen": 4,
+  "ladungen_mit_fehler": 0,
+  "prosa": {
+   "median": 69.3,
+   "median_mit_ausreissern": 69.3,
+   "n": 16,
+   "ausreisser": 0,
+   "spanne": [
+    54.7,
+    85.0
+   ]
+  },
+  "dokument": {
+   "median": 69.7,
+   "median_mit_ausreissern": 69.7,
+   "n": 8,
+   "ausreisser": 0,
+   "spanne": [
+    55.2,
+    79.2
+   ],
+   "einlesen_median": 824.1
+  },
+  "einlesen": {
+   "16K": {
+    "median": 2006.3,
+    "median_mit_ausreissern": 2006.3,
+    "ausreisser": 0,
+    "nadeln": "8/8"
+   },
+   "32K": {
+    "median": 2429.8,
+    "median_mit_ausreissern": 2429.8,
+    "ausreisser": 0,
+    "nadeln": "8/8"
+   }
+  },
+  "laden_median_s": 19.6,
+  "prosa_je_ladung": [
+   70.3,
+   69.8,
+   56.7,
+   71.7
+  ],
+  "langsame_ladungen": 1,
+  "kurzantwort_ok": true
+ },
+ "xtx-liber max": {
+  "ladungen": 1,
+  "ladungen_mit_fehler": 0,
+  "prosa": {
+   "median": 71.0,
+   "median_mit_ausreissern": 71.0,
+   "n": 4,
+   "ausreisser": 0,
+   "spanne": [
+    69.9,
+    76.4
+   ]
+  },
+  "dokument": {
+   "median": 73.1,
+   "median_mit_ausreissern": 73.1,
+   "n": 2,
+   "ausreisser": 0,
+   "spanne": [
+    71.7,
+    74.5
+   ],
+   "einlesen_median": 993.6
+  },
+  "einlesen": {
+   "16K": {
+    "median": 2390.3,
+    "median_mit_ausreissern": 2390.3,
+    "ausreisser": 0,
+    "nadeln": "2/2"
+   },
+   "32K": {
+    "median": 3224.5,
+    "median_mit_ausreissern": 3224.5,
+    "ausreisser": 0,
+    "nadeln": "2/2"
+   }
+  },
+  "laden_median_s": 19.3,
+  "prosa_je_ladung": [
+   71.0
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": true
+ },
+ "neu-liber max": {
+  "ladungen": 1,
+  "ladungen_mit_fehler": 0,
+  "prosa": {
+   "median": 65.0,
+   "median_mit_ausreissern": 65.0,
+   "n": 4,
+   "ausreisser": 0,
+   "spanne": [
+    63.5,
+    69.7
+   ]
+  },
+  "dokument": {
+   "median": 66.5,
+   "median_mit_ausreissern": 66.5,
+   "n": 2,
+   "ausreisser": 0,
+   "spanne": [
+    61.1,
+    72.0
+   ],
+   "einlesen_median": 757.2
+  },
+  "einlesen": {
+   "16K": {
+    "median": 1961.5,
+    "median_mit_ausreissern": 1961.5,
+    "ausreisser": 0,
+    "nadeln": "2/2"
+   },
+   "32K": {
+    "median": 2516.2,
+    "median_mit_ausreissern": 2516.2,
+    "ausreisser": 0,
+    "nadeln": "2/2"
+   }
+  },
+  "laden_median_s": 18.6,
+  "prosa_je_ladung": [
+   65.0
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": true
+ },
+ "alt-liber max": {
+  "ladungen": 1,
+  "ladungen_mit_fehler": 0,
+  "prosa": {
+   "median": 65.0,
+   "median_mit_ausreissern": 65.0,
+   "n": 4,
+   "ausreisser": 0,
+   "spanne": [
+    63.3,
+    65.7
+   ]
+  },
+  "dokument": {
+   "median": 64.1,
+   "median_mit_ausreissern": 64.1,
+   "n": 2,
+   "ausreisser": 0,
+   "spanne": [
+    62.6,
+    65.6
+   ],
+   "einlesen_median": 770.1
+  },
+  "einlesen": {
+   "16K": {
+    "median": 1985.3,
+    "median_mit_ausreissern": 1985.3,
+    "ausreisser": 0,
+    "nadeln": "2/2"
+   },
+   "32K": {
+    "median": 2532.2,
+    "median_mit_ausreissern": 2532.2,
+    "ausreisser": 0,
+    "nadeln": "2/2"
+   }
+  },
+  "laden_median_s": 18.9,
+  "prosa_je_ladung": [
+   65.0
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": true
+ },
+ "xtx-faber max": {
+  "ladungen": 1,
+  "ladungen_mit_fehler": 0,
+  "prosa": {
+   "median": 72.9,
+   "median_mit_ausreissern": 72.9,
+   "n": 4,
+   "ausreisser": 0,
+   "spanne": [
+    66.3,
+    75.1
+   ]
+  },
+  "dokument": {
+   "median": 79.1,
+   "median_mit_ausreissern": 79.1,
+   "n": 2,
+   "ausreisser": 0,
+   "spanne": [
+    74.4,
+    83.8
+   ],
+   "einlesen_median": 1076.2
+  },
+  "einlesen": {
+   "16K": {
+    "median": 2553.8,
+    "median_mit_ausreissern": 2553.8,
+    "ausreisser": 0,
+    "nadeln": "2/2"
+   },
+   "32K": {
+    "median": 3231.6,
+    "median_mit_ausreissern": 3231.6,
+    "ausreisser": 0,
+    "nadeln": "2/2"
+   }
+  },
+  "laden_median_s": 19.6,
+  "prosa_je_ladung": [
+   72.9
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": true
+ },
+ "neu-faber max": {
+  "ladungen": 1,
+  "ladungen_mit_fehler": 0,
+  "prosa": {
+   "median": 69.3,
+   "median_mit_ausreissern": 69.3,
+   "n": 4,
+   "ausreisser": 0,
+   "spanne": [
+    68.4,
+    72.1
+   ]
+  },
+  "dokument": {
+   "median": 73.5,
+   "median_mit_ausreissern": 73.5,
+   "n": 2,
+   "ausreisser": 0,
+   "spanne": [
+    72.0,
+    75.0
+   ],
+   "einlesen_median": 827.8
+  },
+  "einlesen": {
+   "16K": {
+    "median": 1996.5,
+    "median_mit_ausreissern": 1996.5,
+    "ausreisser": 0,
+    "nadeln": "2/2"
+   },
+   "32K": {
+    "median": 2420.3,
+    "median_mit_ausreissern": 2420.3,
+    "ausreisser": 0,
+    "nadeln": "2/2"
+   }
+  },
+  "laden_median_s": 19.6,
+  "prosa_je_ladung": [
+   69.3
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": true
+ },
+ "alt-faber max": {
+  "ladungen": 1,
+  "ladungen_mit_fehler": 0,
+  "prosa": {
+   "median": 74.7,
+   "median_mit_ausreissern": 70.3,
+   "n": 4,
+   "ausreisser": 1,
+   "spanne": [
+    68.7,
+    82.7
+   ]
+  },
+  "dokument": {
+   "median": 73.2,
+   "median_mit_ausreissern": 73.2,
+   "n": 2,
+   "ausreisser": 0,
+   "spanne": [
+    71.8,
+    74.7
+   ],
+   "einlesen_median": 826.7
+  },
+  "einlesen": {
+   "16K": {
+    "median": 1991.8,
+    "median_mit_ausreissern": 1991.8,
+    "ausreisser": 0,
+    "nadeln": "2/2"
+   },
+   "32K": {
+    "median": 2423.3,
+    "median_mit_ausreissern": 2423.3,
+    "ausreisser": 0,
+    "nadeln": "2/2"
+   }
+  },
+  "laden_median_s": 19.6,
+  "prosa_je_ladung": [
+   74.7
+  ],
+  "langsame_ladungen": 0,
+  "kurzantwort_ok": true
+ },
+ "fehlerzeilen_engine_logs": {
+  "xtx-liber": {},
+  "neu-liber": {},
+  "alt-liber": {},
+  "xtx-faber": {},
+  "neu-faber": {},
+  "alt-faber": {}
+ }
+}

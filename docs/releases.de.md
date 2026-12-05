@@ -6,6 +6,26 @@ In Konfigurationen, Skripten und Dateinamen tragen die drei Fassungen des Modell
 
 Die neueste zuerst. Jede Version ist gegen ihre Vorgängerin gemessen, mit identischer Laufkonfiguration, nur Engine und Control getauscht. Übersichtstabelle und Diagramm: [README](../README.de.md#strata-versionen-auf-dieser-karte).
 
+## Nachtrag 05.12.2026: Strata 0.2.27 und 0.2.28 ohne neue Engine für dieses Modell, der Eigenbau läuft jetzt als `0.2.28-xtx3`
+
+Control 0.1.75.0, kein neues Engine-Paket für die RX 7900: Die Engine für dieses Modell bleibt 0.1.73, wie in 0.2.25, 0.2.26 und 0.2.27. Die Release-Notes nennen einen Download-Dienst, eigene Modelldateien und Änderungen für Qwen4 und nichts für Flash-Next auf dieser Karte; mein Patch greift unverändert auf dem Quelltext von 0.2.28. „Release 0.2.28“ heißt hier also: Engine-Paket aus 0.2.25, Control aus 0.2.28.
+
+| Median | Release 0.2.28 | Vergleich |
+|---|---:|---:|
+| `strata_bench.py --long`, 3 Läufe im Wechsel: Prompt 4K / 16K / 32K, Token/s | 846 / 1.993 / 2.395 | **1.686 / 2.518 / 3.163** (`0.2.28-xtx3`); Release 0.2.25 am 04.12.: 848 / 1.983 / 2.390 |
+| dieselben Läufe: Schreiben Chat / Agent, Token/s | 72,7 / 78,9 | 78,6 / 81,8 (`0.2.28-xtx3`) |
+| eine Runde mit voller Leistung: Prompt 4K / 16K / 32K | 847 / 1.993 / 2.395 | 1.673 / 2.540 / 3.212 |
+| im Format der Release-Notes, unzensierte Fassung: Prosa / Dokument 4K, Token/s | 65,3 / 67,0 | Release 0.2.27: 65,4 / 66,2 · `0.2.28-xtx3`: 68,6 / 70,8 |
+| dasselbe mit dem Original | 68,5 / 71,6 | Release 0.2.27: 69,3 / 69,7 · `0.2.28-xtx3`: 71,2 / 79,8 |
+| Warten auf das erste Wort, Prompt 128K / 250K, s | 45 / 102 (am 04.12. gemessen, dieselbe Engine) | 33 / 76 (`0.2.28-xtx3`) |
+| Aufgabensatz, bestanden von 102 | nicht bewertet | unzensierte Fassung 98, Original 94 (`0.2.28-xtx3`; `0.2.25-xtx3`: 96 / 97) |
+
+- **Gegen den laufenden Bau `0.2.25-xtx3`:** Einlesen (unzensierte Fassung 16K / 58K / 128K: 2.388 / 3.400 / 3.516 gegen 2.425 / 3.384 / 3.550 Token/s, Median zweier Runden), Werkzeugaufruf, Bildeingang und Steuervektor wie bisher, versteckte Zahlen 26 von 26; 250.000 Token in 72,7 bis 73,2 s; Selbstrettung mit der unzensierten Fassung geprüft; 90 Minuten Dauerlast mit 1.288 Anfragen ohne Fehler, 184 von 184 versteckten Zahlen. Umgestellt am 05.12. um 17:40; die Abnahme danach bestanden beide Fassungen.
+- **Langsame Ladungen, zweimal an einem Tag:** Meine Kette stellt nur um, wenn der Eigenbau im Vergleichsblock keine langsame Ladung zeigt. In der Nacht hielt das `0.2.27-xtx3` auf (je zwei langsame Ladungen bei beiden Fassungen), am Nachmittag zuerst auch `0.2.28-xtx3`: Die unzensierte Fassung schrieb in zwei von vier Ladungen 56,8 und 59,8 statt rund 68 Token/s, das unveränderte Paket 0.2.27 im selben Lauf in drei von vier. Die Wiederholung des Blocks 40 Minuten später zeigte bei `0.2.28-xtx3` und beim Paket 0.2.28 keine in je 10 Ladungen, beim Paket 0.2.27 eine. Es trifft also weiter Eigenbau und Release gleichermaßen und kommt und geht zwischen zwei Läufen derselben Programme. Die Ursache ist offen.
+- **Aufgabensatz:** Das Original bestand diesmal 94 statt 97 Aufgaben; durchgefallen sind zwei Code-Aufgaben und eine zur Prompt-Injektion, die es vorher bestanden hatte. Die unzensierte Fassung kam auf 98. Über meine Bauten seit 0.2.15 landen beide je nach Lauf bei 94 bis 98; einen Unterschied zwischen den Versionen lese ich daraus nicht.
+- **Strom und Kaltstart:** Beide Fassungen kommen auf 1,5 Wh je 1.000 geschriebene Token. Beim Einlesen schwankt der USV-Wert von Lauf zu Lauf (493 und 445 W, am 04.12. 411 und 484 W), die Karte allein zieht jedes Mal 287 bis 299 W. Kaltstart (Median, Spanne): unzensierte Fassung 18,5 s (18,5 bis 19,5 s); Original 19,5 s (19,5 bis 20,5 s); je ein längerer Lauf (21,5 und 22,5 s) ist wiederholt.
+- Daten: [`messen/daten/2026-12-05-strata-xtx-0.2.28/`](../messen/daten/2026-12-05-strata-xtx-0.2.28/) (README darin).
+
 ## Nachtrag 04.12.2026: Strata 0.2.25, von meiner Release-Kette selbst geprüft und umgestellt, jetzt `0.2.25-xtx3`
 
 Engine und Control 0.1.73. Die Release-Notes nennen Neues für Ling, Intel-Karten und Inkling und nichts für Flash-Next auf dieser Karte; mein Patch greift unverändert. Es ist das erste Release, das meine Kette von Anfang bis Ende ohne mein Zutun durchlaufen hat: Release am 03.12. um 22:58, Start der Kette um 23:03, alle Tore bestanden, umgestellt um 03:33, Betriebsmessungen um 05:11 fertig.

@@ -1,0 +1,36 @@
+{
+ "model": "faber",
+ "beginn": "2026-12-05T18:08:06",
+ "laeufe": [
+  {
+   "platte_kalt": true,
+   "erste_antwort_s": 20.46
+  },
+  {
+   "platte_kalt": false,
+   "erste_antwort_s": 19.46
+  },
+  {
+   "platte_kalt": false,
+   "erste_antwort_s": 19.47
+  },
+  {
+   "platte_kalt": false,
+   "erste_antwort_s": 19.46
+  },
+  {
+   "platte_kalt": false,
+   "erste_antwort_s": 19.46,
+   "wiederholung": true
+  }
+ ],
+ "ausreisser_laeufe": [
+  {
+   "platte_kalt": false,
+   "erste_antwort_s": 22.48,
+   "ausreisser": true
+  }
+ ],
+ "warm_median_s": 19.46,
+ "warm_median_mit_ausreissern_s": 19.46
+}

@@ -6,6 +6,26 @@ In configs, scripts and file names the three versions of the model go by short n
 
 Newest first. Each release was measured against the one before it with the identical run config, only engine and control swapped. Summary table and chart: [README](../README.md#strata-releases-on-this-card).
 
+## Follow-up 5 Dec 2026: Strata 0.2.27 and 0.2.28 without a new engine for this model, my own build now runs as `0.2.28-xtx3`
+
+Control 0.1.75.0, no new engine package for the RX 7900: the engine for this model stays 0.1.73, as in 0.2.25, 0.2.26 and 0.2.27. The release notes name a download service, using model files of your own and changes for Qwen4, and nothing for Flash-Next on this card; my patch applies unchanged to the 0.2.28 source. So "release 0.2.28" here means the engine package from 0.2.25 with the control from 0.2.28.
+
+| Median | Release 0.2.28 | Comparison |
+|---|---:|---:|
+| `strata_bench.py --long`, 3 alternating runs: prompt 4K / 16K / 32K, tokens/s | 846 / 1,993 / 2,395 | **1,686 / 2,518 / 3,163** (`0.2.28-xtx3`); release 0.2.25 on 4 Dec: 848 / 1,983 / 2,390 |
+| the same runs: decode chat / agent, tokens/s | 72.7 / 78.9 | 78.6 / 81.8 (`0.2.28-xtx3`) |
+| one round at full power: prompt 4K / 16K / 32K | 847 / 1,993 / 2,395 | 1,673 / 2,540 / 3,212 |
+| in the format of the release notes, uncensored version: prose / 4K document, tokens/s | 65.3 / 67.0 | release 0.2.27: 65.4 / 66.2 · `0.2.28-xtx3`: 68.6 / 70.8 |
+| the same with the original | 68.5 / 71.6 | release 0.2.27: 69.3 / 69.7 · `0.2.28-xtx3`: 71.2 / 79.8 |
+| waiting for the first word, prompt 128K / 250K, s | 45 / 102 (measured on 4 Dec, the same engine) | 33 / 76 (`0.2.28-xtx3`) |
+| task set, passed of 102 | not graded | uncensored version 98, original 94 (`0.2.28-xtx3`; `0.2.25-xtx3`: 96 / 97) |
+
+- **Against the build in use, `0.2.25-xtx3`:** reading (uncensored version 16K / 58K / 128K: 2,388 / 3,400 / 3,516 against 2,425 / 3,384 / 3,550 tokens/s, median of two rounds), tool call, image input and control vector as before, hidden numbers 26 of 26; 250,000 tokens in 72.7 to 73.2 s; self-rescue checked with the uncensored version; 90 minutes of continuous load with 1,288 requests and no errors, 184 of 184 hidden numbers. Switched over on 5 Dec at 17:40; both versions passed the acceptance test afterwards.
+- **Slow loads, twice in one day:** My chain switches over only when my own build shows no slow load in the comparison block. In the night that stopped `0.2.27-xtx3` (two slow loads each for both versions), and in the afternoon at first `0.2.28-xtx3` too: the uncensored version wrote 56.8 and 59.8 instead of about 68 tokens/s in two of four loads, the unchanged 0.2.27 package in three of four in the same run. The repeat of the block 40 minutes later showed none in 10 loads each for `0.2.28-xtx3` and the 0.2.28 package, and one for the 0.2.27 package. So it still hits my build and the release alike, and it comes and goes between two runs of the same binaries. Cause unknown.
+- **Task set:** The original passed 94 instead of 97 tasks this time; it failed two code tasks and one on prompt injection that it had passed before. The uncensored version scored 98. Over my builds since 0.2.15 both land between 94 and 98 from run to run; I do not read a difference between the releases from that.
+- **Power and cold start:** Both versions come to 1.5 Wh per 1,000 written tokens. While reading prompts the UPS reading differs from run to run (493 and 445 W, on 4 Dec 411 and 484 W), the card alone draws 287 to 299 W every time. Cold start (median, range): uncensored version 18.5 s (18.5 to 19.5 s); original 19.5 s (19.5 to 20.5 s); one longer run each (21.5 and 22.5 s) was repeated.
+- Data: [`messen/daten/2026-12-05-strata-xtx-0.2.28/`](../messen/daten/2026-12-05-strata-xtx-0.2.28/) (README inside).
+
 ## Follow-up 4 Dec 2026: Strata 0.2.25, tested and switched over by my release chain on its own, now `0.2.25-xtx3`
 
 Engine and control 0.1.73. The release notes name news for Ling, Intel cards and Inkling and nothing for Flash-Next on this card; my patch applies unchanged. It is the first release my chain ran from start to end without me stepping in: release out at 22:58 on 3 Dec, chain started at 23:03, every gate passed, switched over at 03:33, operating measurements done at 05:11.
