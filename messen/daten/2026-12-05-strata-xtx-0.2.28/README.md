@@ -49,7 +49,7 @@ My chain switches over only when the own build shows no slow load, so the first 
 | Check | Result |
 |---|---|
 | comparison with `0.2.25-xtx3`, two rounds | steered 16K / 58K / 128K reading 2,388 / 3,400 / 3,516 against 2,425 / 3,384 / 3,550 (median of two rounds), all hidden numbers found, image input, tool call and control vector as before, no error lines |
-| task set, 102 graded tasks | steered 98, plain 94 (on `0.2.25-xtx3`: 96 and 97). Plain failed two code tasks and one prompt-injection task that it had passed before; over my builds since 0.2.15 both variants land between 94 and 98 from run to run |
+| task set, 102 graded tasks | steered 98, plain 94 (on `0.2.25-xtx3`: 96 and 97). Plain failed two code tasks and one prompt-injection task that it had passed before; a repeat of plain the same evening (21:12 to 21:35, build already in use) passed all three and scored 97, see `repeat` in `task-set-summary.json`; over my builds since 0.2.15 both variants land between 94 and 98 from run to run |
 | 250K prompt (247,954 tokens) | 72.7 to 73.2 s, the hidden number found every time |
 | self-rescue, steered | passed: the forced non-finite output ended in a 503 with the engine's own message, the next request answered in 1.6 s |
 | 90 minutes of continuous load, steered | 1,288 requests, 0 errors, 184 of 184 hidden numbers, no non-finite values; available RAM never below 6.0 GiB |

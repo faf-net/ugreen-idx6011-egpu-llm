@@ -27,5 +27,20 @@
     "tools": "20/20"
    }
   }
+ },
+ "repeat": {
+  "note": "second run of plain on the same build the same evening (21:12 to 21:35), after it had gone into use; same settings. The three tasks failed in the first run (two code tasks, one on prompt injection) passed.",
+  "plain, own build strata-xtx 0.2.28-xtx3": {
+   "passed": 97,
+   "by_category": {
+    "instruction": "15/15",
+    "code": "15/15",
+    "facts": "12/15",
+    "context": "4/4",
+    "logic": "14/15",
+    "safety": "17/18",
+    "tools": "20/20"
+   }
+  }
  }
 }
