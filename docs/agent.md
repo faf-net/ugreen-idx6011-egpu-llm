@@ -27,7 +27,7 @@ The three points for Qwen4-35B-A3B were added on 5 Dec 2026 ([measurements](../m
 
 The dense models write at half the speed and do not judge better. Qwen3.8-27B writes good German but thinks so long
 that five coding tasks hit the 8,000-token reasoning budget. Gemma 4 adds unrequested variants and, when a tool is
-missing, searches its own configuration every time. The German answers were anonymised and graded blind, then decoded.
+missing, searches its own configuration every time. The German answers were anonymised and graded blind by a language model, then decoded.
 
 **Four sentences in the system prompt beat the choice of model.** The probe `messen/halluzination.py` asks about 8 real
 and 8 made-up things in each of five areas (towns, command options, theorems, books, parameters of the agent's own

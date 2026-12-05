@@ -28,7 +28,7 @@ Die drei Punkte für Qwen4-35B-A3B kamen am 05.12.2026 dazu ([Messdaten](../mess
 Die dichten Modelle schreiben halb so schnell und urteilen nicht besser. Qwen3.8-27B schreibt gutes Deutsch, denkt aber
 so lange, dass fünf Code-Aufgaben am Denkbudget von 8.000 Token scheitern. Gemma 4 liefert ungefragt Varianten und
 durchsucht in der Lage „Werkzeug fehlt“ jedes Mal die eigene Konfiguration. Die Deutsch-Antworten wurden anonymisiert
-und blind benotet, erst danach entschlüsselt.
+und von einem Sprachmodell blind benotet, erst danach entschlüsselt.
 
 **Vier Sätze im Systemprompt wirken stärker als die Modellwahl.** Die Probe `messen/halluzination.py` fragt in fünf
 Bereichen nach je 8 echten und 8 erfundenen Dingen (Gemeinden, Befehlsoptionen, Fachbegriffe, Bücher, Parameter der
